@@ -1,0 +1,27 @@
+{
+ "week": "2026-12-27",
+ "note": "사람이 볼 것. 새 식당의 위치와, 주차를 말한 줄.",
+ "newPlaces": [],
+ "parkingLines": [
+  {
+   "region": "daegu",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **왕거미식당 (동성로)**: 대창구이, 막창 같은 구이류가 있고 주차가 가능합니다. 식신 기준 평점은 3.8입니다."
+  },
+  {
+   "region": "cheongju",
+   "ai": "GPT-6 Luna",
+   "line": "- **송탄 우정집(금천동)** — 얼큰한 부대찌개가 당길 때. 금천동 쪽이라 성안길과는 거리가 있고, 주차는 주변 상황을 확인하는 게 좋아요. ([tabling.co.kr](https://www.tabling.co.kr/place/677cd8be66de5f0698950c34?utm_source=openai))"
+  },
+  {
+   "region": "cheongju",
+   "ai": "Google AI Overviews",
+   "line": "더 자세한 현지 후기는 청주 현지인 내돈내산 맛집 모음이나 청주 맛집 탐방 정리, 청주 먹킷리스트 기사에서 확인할 수 있고, 방문 전 영업시간·휴무·주차 여부는 한 번 더 체크하는 게 안전합니다."
+  },
+  {
+   "region": "cheongju",
+   "ai": "Naver AI Briefing",
+   "line": "| 일식/가족모임 | 찬코스 코스 요리 | 넓은 주차장과 100% 프라이빗 단독 룸을 갖춘 곳이 있습니다. |"
+  }
+ ]
+}
