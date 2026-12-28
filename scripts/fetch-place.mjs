@@ -11,6 +11,7 @@ const DISTRICTS = {
   daegu: ['27110', '27140', '27170', '27200', '27230', '27260', '27290', '27710'],
   cheongju: ['43111', '43112', '43113', '43114'],
 };
+const GU = { 43111: '상당구', 43112: '서원구', 43113: '흥덕구', 43114: '청원구', 52111: '완산구', 52113: '덕진구', 27110: '중구', 27140: '동구', 27170: '서구', 27200: '남구', 27230: '북구', 27260: '수성구', 27290: '달서구', 27710: '달성군' };
 const plain = (s) => String(s || '').normalize('NFC').replace(/[\s()·.,&-]/g, '').toLowerCase();
 const { places } = JSON.parse(await readFile(new URL('data/matches.json', root), 'utf8'));
 const only = process.argv[2];
@@ -32,6 +33,14 @@ for (const [region, codes] of Object.entries(DISTRICTS)) {
       .map((s) => ({ bizesId: s.bizesId, name: s.bizesNm, branch: s.brchNm, kind: s.indsSclsNm, address: s.rdnmAdr || s.lnoAdr, lat: Number(s.lat), lon: Number(s.lon) }))
       .slice(0, 40);
     console.log(`  ${p.name}: 후보 ${out[`${region}-${p.id}`].length}곳`);
+  }
+  // 이름으로 못 찾은 곳은 확인한 주소에 등록된 다른 가게의 좌표를 쓴다
+  for (const p of places.filter((x) => x.region === region && x.address && x.lat === null)) {
+    const code = codes.find((c) => p.address.includes(GU[c]));
+    const all = code ? await storesInDistrict(code) : [];
+    out[`${region}-${p.id}@address`] = all.filter((s) => s.rdnmAdr === p.address)
+      .map((s) => ({ bizesId: s.bizesId, name: s.bizesNm, branch: s.brchNm, kind: s.indsSclsNm, address: s.rdnmAdr, lat: Number(s.lat), lon: Number(s.lon) }));
+    console.log(`  ${p.name}, ${p.address}: 같은 주소 ${out[`${region}-${p.id}@address`].length}곳`);
   }
   await writeFile(new URL(`data/place-candidates/${region}.json`, root), JSON.stringify(out, null, 1) + '\n');
 }

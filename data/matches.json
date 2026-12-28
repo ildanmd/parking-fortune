@@ -6,7 +6,13 @@
    "id": "hankookjip",
    "name": "한국집",
    "short": "한국집",
-   "mentions": 17
+   "mentions": 17,
+   "status": "확인됨",
+   "bizesId": "MA010120220810207572",
+   "storeName": "한국집",
+   "address": "전북특별자치도 전주시 완산구 어진길 119",
+   "lat": 35.8165259062849,
+   "lon": 127.148220514737
   },
   {
    "region": "jeonju",
@@ -14,7 +20,13 @@
    "id": "sambaekjip",
    "name": "삼백집 전주본점",
    "short": "삼백집",
-   "mentions": 12
+   "mentions": 12,
+   "status": "확인됨",
+   "bizesId": "MA010120220807280122",
+   "storeName": "삼백집",
+   "address": "전북특별자치도 전주시 완산구 전주객사2길 22",
+   "lat": 35.8179133552439,
+   "lon": 127.141141143834
   },
   {
    "region": "jeonju",
@@ -22,7 +34,13 @@
    "id": "jojeomrye",
    "name": "조점례남문피순대",
    "short": "조점례남문피순대",
-   "mentions": 13
+   "mentions": 13,
+   "status": "확인됨",
+   "bizesId": "MA010120220807245013",
+   "storeName": "조점례남문피순대",
+   "address": "전북특별자치도 전주시 완산구 풍남문2길 39",
+   "lat": 35.8125796983079,
+   "lon": 127.147150959418
   },
   {
    "region": "jeonju",
@@ -30,7 +48,14 @@
    "id": "jamaegalbi",
    "name": "자매갈비전골",
    "short": "자매갈비전골",
-   "mentions": 9
+   "mentions": 9,
+   "status": "확인됨",
+   "bizesId": "MA0101202309A0049188",
+   "storeName": "자매갈비전골별관",
+   "address": "전북특별자치도 전주시 완산구 한지길 16",
+   "lat": 35.8196202725676,
+   "lon": 127.152984553014,
+   "note": "상가정보에는 같은 골목의 별관으로 등록돼 있음"
   },
   {
    "region": "jeonju",
@@ -38,7 +63,13 @@
    "id": "ttosuni",
    "name": "또순이네집",
    "short": "또순이네집",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220813651611",
+   "storeName": "또순이네집",
+   "address": "전북특별자치도 전주시 완산구 전주객사3길 11-8",
+   "lat": 35.8177502951212,
+   "lon": 127.141849048785
   },
   {
    "region": "jeonju",
@@ -46,7 +77,13 @@
    "id": "hyundaiok-jeonju",
    "name": "현대옥 전주본점",
    "short": "현대옥 전주본점",
-   "mentions": 9
+   "mentions": 9,
+   "status": "확인됨",
+   "bizesId": "MA0101202309A0077523",
+   "storeName": "현대옥중화산점,본점 직영점",
+   "address": "전북특별자치도 전주시 완산구 화산천변2길 7-4",
+   "lat": 35.8197416582676,
+   "lon": 127.117142654372
   },
   {
    "region": "jeonju",
@@ -54,7 +91,13 @@
    "id": "veteran",
    "name": "베테랑 칼국수",
    "short": "베테랑 칼국수",
-   "mentions": 9
+   "mentions": 9,
+   "status": "확인됨",
+   "bizesId": "MA010120220807288637",
+   "storeName": "베테랑",
+   "address": "전북특별자치도 전주시 완산구 경기전길 135",
+   "lat": 35.8134304229363,
+   "lon": 127.151556368686
   },
   {
    "region": "jeonju",
@@ -62,7 +105,13 @@
    "id": "gajok",
    "name": "가족회관",
    "short": "가족회관",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220807225329",
+   "storeName": "가족회관",
+   "address": "전북특별자치도 전주시 완산구 전라감영5길 17",
+   "lat": 35.8170694368966,
+   "lon": 127.145953112031
   },
   {
    "region": "jeonju",
@@ -70,7 +119,13 @@
    "id": "hyundaiok-nambu",
    "name": "현대옥 남부시장점",
    "short": "현대옥 남부시장점",
-   "mentions": 6
+   "mentions": 6,
+   "status": "확인됨",
+   "bizesId": "MA010120220812689974",
+   "storeName": "현대옥남부 시장점",
+   "address": "전북특별자치도 전주시 완산구 풍남문2길 63",
+   "lat": 35.8124091215274,
+   "lon": 127.146608470367
   },
   {
    "region": "jeonju",
@@ -78,7 +133,13 @@
    "id": "waengi",
    "name": "왱이집",
    "short": "왱이집",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220807231831",
+   "storeName": "왱이집",
+   "address": "전북특별자치도 전주시 완산구 동문길 88",
+   "lat": 35.8182731700341,
+   "lon": 127.149175403687
   },
   {
    "region": "daegu",
@@ -166,7 +227,11 @@
    "id": "bongyong",
    "name": "봉용불고기",
    "short": "봉용불고기",
-   "mentions": 7
+   "mentions": 7,
+   "status": "주소로 찾는 중",
+   "address": "충청북도 청주시 청원구 중앙로 108",
+   "lat": null,
+   "lon": null
   },
   {
    "region": "cheongju",
@@ -174,7 +239,13 @@
    "id": "baeksong",
    "name": "백송식당",
    "short": "백송식당",
-   "mentions": 7
+   "mentions": 7,
+   "status": "확인됨",
+   "bizesId": "MA010120220805548352",
+   "storeName": "백송식당",
+   "address": "충청북도 청주시 흥덕구 옥산면 청주역로 635",
+   "lat": 36.6642334897272,
+   "lon": 127.375149403727
   },
   {
    "region": "cheongju",
@@ -182,7 +253,13 @@
    "id": "baekro",
    "name": "백로식당 본점",
    "short": "백로식당",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220805008632",
+   "storeName": "백로식당",
+   "address": "충청북도 청주시 흥덕구 1순환로 418",
+   "lat": 36.6535580740125,
+   "lon": 127.47075314505
   },
   {
    "region": "cheongju",
@@ -190,7 +267,13 @@
    "id": "sangdang",
    "name": "상당집",
    "short": "상당집",
-   "mentions": 4
+   "mentions": 4,
+   "status": "확인됨",
+   "bizesId": "MA0101202412A0054449",
+   "storeName": "상당집",
+   "address": "충청북도 청주시 상당구 성내로118번길 1",
+   "lat": 36.6635443421496,
+   "lon": 127.542366087917
   },
   {
    "region": "cheongju",
@@ -198,7 +281,13 @@
    "id": "gyeongju",
    "name": "경주집",
    "short": "경주집",
-   "mentions": 2
+   "mentions": 2,
+   "status": "확인됨",
+   "bizesId": "MA010120220806325485",
+   "storeName": "경주집",
+   "address": "충청북도 청주시 상당구 남사로93번길 21",
+   "lat": 36.6329256975255,
+   "lon": 127.485609949157
   },
   {
    "region": "cheongju",
@@ -206,7 +295,13 @@
    "id": "daesan",
    "name": "대산보리밥",
    "short": "대산보리밥",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220808153753",
+   "storeName": "대산보리밥",
+   "address": "충청북도 청주시 서원구 2순환로 1461-1",
+   "lat": 36.6093864909166,
+   "lon": 127.444474589438
   },
   {
    "region": "cheongju",
@@ -214,7 +309,13 @@
    "id": "gaesin",
    "name": "개신동해장국",
    "short": "개신동해장국",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220806273483",
+   "storeName": "개신동해장국",
+   "address": "충청북도 청주시 서원구 모충로 16",
+   "lat": 36.6246782951634,
+   "lon": 127.465814926786
   },
   {
    "region": "cheongju",
@@ -222,7 +323,11 @@
    "id": "hobak",
    "name": "호박꽃 청주점",
    "short": "호박꽃",
-   "mentions": 2
+   "mentions": 2,
+   "status": "확인 필요",
+   "lat": null,
+   "lon": null,
+   "note": "이름이 비슷한 가게가 세 곳이라 AI가 말한 곳을 가려내지 못함"
   },
   {
    "region": "cheongju",
@@ -230,7 +335,13 @@
    "id": "danpung",
    "name": "단풍나무 석갈비",
    "short": "단풍나무 석갈비",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220814321759",
+   "storeName": "단풍나무",
+   "address": "충청북도 청주시 서원구 대림로 414",
+   "lat": 36.6075230581314,
+   "lon": 127.441535470583
   },
   {
    "region": "cheongju",
@@ -238,7 +349,11 @@
    "id": "oriental",
    "name": "오리엔탈시티",
    "short": "오리엔탈시티",
-   "mentions": 4
+   "mentions": 4,
+   "status": "주소로 찾는 중",
+   "address": "충청북도 청주시 상당구 중앙로 5-8",
+   "lat": null,
+   "lon": null
   }
  ]
 }
