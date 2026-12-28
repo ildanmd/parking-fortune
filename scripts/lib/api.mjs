@@ -35,7 +35,7 @@ async function getJson(name, url, headers = {}) {
 let lastCall = 0;
 export async function genrank(path, params = {}) {
   const key = need('GENRANK_API_KEY');
-  await sleep(Math.max(0, lastCall + 6500 - Date.now()));
+  await sleep(Math.max(0, lastCall + (Number(process.env.GAP_MS) || 6500) - Date.now()));
   lastCall = Date.now();
   return getJson('GenRank', `${GENRANK}${path}?${new URLSearchParams({ language: 'ko', ...params })}`, { authorization: `Bearer ${key}` });
 }

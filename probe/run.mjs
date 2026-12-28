@@ -1,16 +1,18 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+// 전국 식당 지역 질문 264개의 이번 주 답에서 "주차"가 나온 줄과 이름 수만 모은다
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { genrank } from '../scripts/lib/api.mjs';
 await mkdir('probe/out', { recursive: true });
-const save = (n, x) => writeFile(`probe/out/${n}.json`, JSON.stringify(x, null, 1));
-const t = async (n, p, q) => { try { const r = await genrank(p, q); await save(n, r); console.log(n, 'ok'); return r; } catch (e) { console.log(n, e.message); } };
-const reg = await t('regions', '/regions');
-await t('cat', '/categories/places-dining');
-await t('runs', '/runs', { scope: 'regional' });
-await t('models', '/models', { scope: 'regional' });
-const r = await t('jeonju', '/questions/places-dining--jeonju/results');
-const e = r?.entities?.[0];
-if (e) { await t('entity', `/entities/${e.id}`); await t('overview', `/entities/${e.id}/overview`); }
-await t('history', '/questions/places-dining--jeonju/history', { weeks: 26 });
-await t('q', '/categories/places-dining/questions', { limit: 200 });
-const rid = reg?.regions?.find((x) => x.slug === 'jeonju')?.id;
-if (rid) { await t('rank-region', '/categories/places-dining/rankings', { region_id: rid }); await t('q-region', '/categories/places-dining/questions', { region_id: rid }); await t('overview-region', `/entities/${e.id}/overview`, { region_id: rid }); }
+try { await writeFile('probe/out/methodology.json', JSON.stringify(await genrank('/methodology'), null, 1)); } catch (e) { console.log(e.message); }
+const { regions } = JSON.parse(await readFile('probe/out/regions.json', 'utf8'));
+const slugs = regions.flatMap((g) => g.leaves.filter((l) => l.key.startsWith('places-dining') && l.published).map((l) => ({ slug: `${l.key}--${g.slug}`, region: g.slug, name: g.name_ko, id: g.id })));
+const out = [];
+let n = 0;
+for (const s of slugs) {
+  try {
+    const r = await genrank(`/questions/${s.slug}/results`);
+    const ai = new Map(r.models.map((m) => [m.model_id, m.name]));
+    out.push({ ...s, text: r.question.text, week: r.week_start, answers: r.responses.map((x) => ({ ai: ai.get(x.model_id), status: x.status, len: (x.response_text || '').length, names: x.entities.map((e) => e.name), lines: (x.response_text || '').split('\n').filter((l) => /주차|발렛|발레파킹|파킹/.test(l)) })) });
+  } catch (e) { console.log(s.slug, e.message); }
+  if (++n % 20 === 0) console.log(n);
+}
+await writeFile('probe/out/all-dining.json', JSON.stringify(out));
