@@ -165,6 +165,7 @@ ${others('only-m')}`,
     return {
       no: 4, title: '생일로 내 기운 찾기 | 오늘의 주차운',
       left: `${h1('생일로 내 기운 찾기')}<p class="sub">양력으로 입력해 주세요. 생일은 이 브라우저에만 남고, 어디에도 보내지 않아요.</p>
+<p class="sub">태어난 날의 일간으로 봐요. 센 기운이나 태어난 달로 본 기운과는 다를 수 있어요.</p>
 <label for="birthday">태어난 날 (양력)</label><input id="birthday" type="text" inputmode="numeric" data-ui="birthday" value="${esc(c.ui.birthday)}" placeholder="1990. 03. 04." autocomplete="bday" maxlength="14" aria-describedby="bmsg"${error ? ' aria-invalid="true"' : ''}>
 <div id="bmsg" aria-live="polite">${error ? `<p class="error"><span aria-hidden="true">!</span>${error}</p>` : ''}<div class="only-m">${result}</div></div>
 <div id="bgo">${ok ? link(c, paths.place(c.placeKey, b.element), '점괘 펼치기', 'btn main') : button('need-birthday', '점괘 펼치기', 'btn main')}</div>
