@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       region: { description: '지역 하나만', type: choice, options: [cheongju, jeonju, daegu] }
+      mode: { description: '이름 또는 주소', type: choice, options: [name, address] }
   push:
     paths: [.github/workflows/places.yml]
 permissions:
@@ -10,13 +11,13 @@ permissions:
 jobs:
   places:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       # 공공데이터포털은 가끔 접속이 안 된다. 안 되면 이 작업만 다시 실행한다
-      - run: node scripts/fetch-place.mjs ${{ inputs.region || 'cheongju' }}
+      - run: node scripts/fetch-place.mjs ${{ inputs.region || 'daegu' }} ${{ inputs.mode || 'address' }}
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - run: sh scripts/save-data.sh

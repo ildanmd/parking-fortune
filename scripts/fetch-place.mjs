@@ -1,5 +1,5 @@
 // 상가(상권)정보에서 추천 식당과 이름이 맞는 가게를 찾아 후보로 적는다.
-// 사용법: node scripts/fetch-place.mjs [jeonju|daegu|cheongju]
+// 사용법: node scripts/fetch-place.mjs [jeonju|daegu|cheongju] [address]
 // 고르는 일은 사람이 하고, 고른 결과는 data/matches.json에 적는다.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { storesInDistrict } from './lib/api.mjs';
@@ -13,19 +13,24 @@ const DISTRICTS = {
 };
 const GU = { 43111: '상당구', 43112: '서원구', 43113: '흥덕구', 43114: '청원구', 52111: '완산구', 52113: '덕진구', 27110: '중구', 27140: '동구', 27170: '서구', 27200: '남구', 27230: '북구', 27260: '수성구', 27290: '달서구', 27710: '달성군' };
 const plain = (s) => String(s || '').normalize('NFC').replace(/[\s()·.,&-]/g, '').toLowerCase();
+// "696-8"과 "696길 8"처럼 적는 법이 갈리는 주소를 같게 본다
+const sameRoad = (s) => String(s || '').replace(/번?길 ?/g, '-').replace(/\s/g, '');
 const { places } = JSON.parse(await readFile(new URL('data/matches.json', root), 'utf8'));
 const only = process.argv[2];
+const byAddress = process.argv[3] === 'address'; // 주소로 찾는 것만 다시 한다
 await mkdir(new URL('data/place-candidates/', root), { recursive: true });
 for (const [region, codes] of Object.entries(DISTRICTS)) {
   if (only && only !== region) continue;
   const out = {};
+  const file = new URL(`data/place-candidates/${region}.json`, root);
   const lists = [];
-  for (const code of codes) {
+  if (byAddress) Object.assign(out, JSON.parse(await readFile(file, 'utf8')));
+  else for (const code of codes) {
     const s = await storesInDistrict(code, { indsLclsCd: 'I2' });
     console.log(`${region} ${code}: 음식점 ${s.length}곳`);
     lists.push(...s);
   }
-  for (const p of places.filter((x) => x.region === region)) {
+  for (const p of byAddress ? [] : places.filter((x) => x.region === region)) {
     // "현대옥 전주본점"처럼 지점이 붙은 이름은 앞부분으로 넓게 찾는다
     const keys = [plain(p.name), plain(p.short), plain(p.name.split(' ')[0])];
     out[`${region}-${p.id}`] = lists
@@ -38,9 +43,9 @@ for (const [region, codes] of Object.entries(DISTRICTS)) {
   for (const p of places.filter((x) => x.region === region && x.address && x.lat === null)) {
     const code = codes.find((c) => p.address.includes(GU[c]));
     const all = code ? await storesInDistrict(code) : [];
-    out[`${region}-${p.id}@address`] = all.filter((s) => s.rdnmAdr === p.address)
+    out[`${region}-${p.id}@address`] = all.filter((s) => sameRoad(s.rdnmAdr) === sameRoad(p.address))
       .map((s) => ({ bizesId: s.bizesId, name: s.bizesNm, branch: s.brchNm, kind: s.indsSclsNm, address: s.rdnmAdr, lat: Number(s.lat), lon: Number(s.lon) }));
     console.log(`  ${p.name}, ${p.address}: 같은 주소 ${out[`${region}-${p.id}@address`].length}곳`);
   }
-  await writeFile(new URL(`data/place-candidates/${region}.json`, root), JSON.stringify(out, null, 1) + '\n');
+  await writeFile(file, JSON.stringify(out, null, 1) + '\n');
 }

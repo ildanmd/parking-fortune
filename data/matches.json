@@ -1,4 +1,6 @@
 {
+ "week": "2026-12-27",
+ "note": "식당 위치는 상가(상권)정보에서 상호와 주소로 확인했다. 이름으로 못 찾은 곳은 같은 도로명주소에 등록된 가게의 좌표를 쓴다. 순위와 언급 수는 GenRank.com 질문 페이지의 2026-12-27 주 값이다.",
  "places": [
   {
    "region": "jeonju",
@@ -147,7 +149,11 @@
    "id": "wanggeomi",
    "name": "왕거미식당",
    "short": "왕거미식당",
-   "mentions": 13
+   "mentions": 13,
+   "status": "주소로 찾는 중",
+   "address": "대구광역시 중구 국채보상로 696-8",
+   "lat": null,
+   "lon": null
   },
   {
    "region": "daegu",
@@ -155,7 +161,13 @@
    "id": "miseongbogeo",
    "name": "미성복어불고기 들안길본점",
    "short": "미성복어불고기",
-   "mentions": 6
+   "mentions": 6,
+   "status": "확인됨",
+   "bizesId": "MA010120220809584186",
+   "storeName": "미성복어불고기주",
+   "address": "대구광역시 수성구 들안로 87",
+   "lat": 35.837767021471,
+   "lon": 128.61638178536
   },
   {
    "region": "daegu",
@@ -163,7 +175,13 @@
    "id": "hyomokgol",
    "name": "효목골막창",
    "short": "효목골막창",
-   "mentions": 3
+   "mentions": 3,
+   "status": "확인됨",
+   "bizesId": "MA0101202406A0266074",
+   "storeName": "효목골막창",
+   "address": "대구광역시 동구 효목로 27-1",
+   "lat": 35.8758896125045,
+   "lon": 128.639333658607
   },
   {
    "region": "daegu",
@@ -171,7 +189,11 @@
    "id": "uyaji",
    "name": "우야지막창",
    "short": "우야지막창",
-   "mentions": 4
+   "mentions": 4,
+   "status": "확인 필요",
+   "lat": null,
+   "lon": null,
+   "note": "대구에 지점이 열한 곳이라 AI가 말한 곳을 가려내지 못함"
   },
   {
    "region": "daegu",
@@ -179,7 +201,13 @@
    "id": "miseongdang",
    "name": "미성당 본점",
    "short": "미성당",
-   "mentions": 6
+   "mentions": 6,
+   "status": "확인됨",
+   "bizesId": "MA010120220809043430",
+   "storeName": "미성당",
+   "address": "대구광역시 중구 명덕로 93",
+   "lat": 35.8574522687519,
+   "lon": 128.580849202293
   },
   {
    "region": "daegu",
@@ -187,7 +215,13 @@
    "id": "kkangine",
    "name": "깡이네막창",
    "short": "깡이네막창",
-   "mentions": 4
+   "mentions": 4,
+   "status": "확인됨",
+   "bizesId": "MA010120220806527753",
+   "storeName": "깡이네막창",
+   "address": "대구광역시 남구 앞산순환로 379",
+   "lat": 35.8322613975837,
+   "lon": 128.567379644385
   },
   {
    "region": "daegu",
@@ -195,7 +229,13 @@
    "id": "gukil",
    "name": "국일따로국밥",
    "short": "국일따로국밥",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220812621028",
+   "storeName": "국일따로국밥",
+   "address": "대구광역시 중구 국채보상로 571",
+   "lat": 35.8711306648609,
+   "lon": 128.593200053391
   },
   {
    "region": "daegu",
@@ -203,7 +243,13 @@
    "id": "janggeumi",
    "name": "장금이 국시집",
    "short": "장금이 국시집",
-   "mentions": 3
+   "mentions": 3,
+   "status": "확인됨",
+   "bizesId": "MA0101202505A0071177",
+   "storeName": "장금이",
+   "address": "대구광역시 중구 큰장로26길 25",
+   "lat": 35.8688149723754,
+   "lon": 128.579536002033
   },
   {
    "region": "daegu",
@@ -211,7 +257,13 @@
    "id": "beonggeul",
    "name": "벙글벙글찜갈비",
    "short": "벙글벙글찜갈비",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220808265328",
+   "storeName": "벙글벙글찜갈비",
+   "address": "대구광역시 중구 동덕로36길 9-12",
+   "lat": 35.8709717916014,
+   "lon": 128.60513202146
   },
   {
    "region": "daegu",
@@ -219,7 +271,13 @@
    "id": "jungang",
    "name": "중앙떡볶이",
    "short": "중앙떡볶이",
-   "mentions": 5
+   "mentions": 5,
+   "status": "확인됨",
+   "bizesId": "MA010120220809055711",
+   "storeName": "중앙떡볶이",
+   "address": "대구광역시 중구 동성로2길 81",
+   "lat": 35.8695396999691,
+   "lon": 128.596965678853
   },
   {
    "region": "cheongju",
