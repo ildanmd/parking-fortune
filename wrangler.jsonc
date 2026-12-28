@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 정적 자산 설정. 저장소를 연결하면 main에 올릴 때마다 다시 배포된다.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "parking-fortune",
+  "compatibility_date": "2026-12-27",
+  // 배포 주소가 정해지면 "SITE_URL=https://주소 npm run build"로 바꾼다. 대표 주소와 sitemap이 생긴다.
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./site", "not_found_handling": "404-page" }
+}

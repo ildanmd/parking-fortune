@@ -25,7 +25,11 @@ npm start        # site/를 만들고 http://localhost:4173 에서 열어요
 npm test         # 운 계산, 주차장 고르기, 화면 숫자 시험
 ```
 
-배포할 때는 `SITE_URL=https://내주소 npm run build`로 만든 `site/` 폴더를 올리면 돼요. 정적 파일이라 서버가 필요 없어요.
+### 배포
+
+Cloudflare Workers에 이 저장소를 연결하면 `main`에 올릴 때마다 다시 배포돼요. 설정은 `wrangler.jsonc`에 있고, 빌드도 배포할 때 저절로 돌아요. 배포 명령은 기본값인 `npx wrangler deploy` 그대로예요.
+
+배포 주소가 정해지면 `wrangler.jsonc`의 빌드 명령을 `SITE_URL=https://주소 npm run build`로 바꿔요. 그러면 대표 주소와 sitemap이 함께 만들어져요. 정적 파일이라 `site/` 폴더를 다른 곳에 올려도 되는데, 주소가 `/`에서 시작하는 곳이어야 해요.
 
 ### 자료 새로 받기
 
