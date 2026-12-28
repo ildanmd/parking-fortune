@@ -43,7 +43,10 @@ for (const [region, codes] of Object.entries(DISTRICTS)) {
   for (const p of places.filter((x) => x.region === region && x.address && x.lat === null)) {
     const code = codes.find((c) => p.address.includes(GU[c]));
     const all = code ? await storesInDistrict(code) : [];
-    out[`${region}-${p.id}@address`] = all.filter((s) => sameRoad(s.rdnmAdr) === sameRoad(p.address))
+    const exact = all.filter((s) => sameRoad(s.rdnmAdr) === sameRoad(p.address));
+    // 같은 건물에 등록된 가게가 없으면 같은 본번에 딸린 옆 건물들을 적어 둔다
+    const main = sameRoad(p.address).replace(/-\d+$/, '-');
+    out[`${region}-${p.id}@address`] = (exact.length ? exact : all.filter((s) => sameRoad(s.rdnmAdr).startsWith(main)))
       .map((s) => ({ bizesId: s.bizesId, name: s.bizesNm, branch: s.brchNm, kind: s.indsSclsNm, address: s.rdnmAdr, lat: Number(s.lat), lon: Number(s.lon) }));
     console.log(`  ${p.name}, ${p.address}: 같은 주소 ${out[`${region}-${p.id}@address`].length}곳`);
   }

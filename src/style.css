@@ -19,9 +19,9 @@ h1:focus { outline: none; }
 .sheet { position: relative; margin: 6px; padding: var(--pad); background: var(--paper); border: 1.5px solid var(--ink); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 54px; border: 1.5px solid var(--ink); padding-right: 6px; }
 .logo { display: flex; align-items: center; gap: 13px; align-self: stretch; font-size: 19px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.logo .p { display: grid; place-items: center; align-self: stretch; width: 52px; background: var(--blue); color: #fff; font-size: 28px; }
+.logo .p { display: flex; align-items: center; justify-content: center; align-self: stretch; width: 52px; background: var(--blue); color: #fff; font-size: 28px; }
 .top nav { display: flex; }
-.top nav a { display: grid; place-items: center; min-height: 44px; padding: 0 6px; font-size: 13px; color: var(--soft); text-decoration: none; white-space: nowrap; }
+.top nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; font-size: 13px; color: var(--soft); text-decoration: none; white-space: nowrap; }
 .ticketno { font: 12px/1.4 var(--stub); color: var(--soft); padding: 13px 0 5px; border-bottom: 2px solid var(--ink); }
 
 h1 { font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: -.02em; margin: 24px 0 10px; }
@@ -35,8 +35,8 @@ h1 em { font-style: normal; color: var(--blue); }
 .label.plain { border: 0; margin: 20px 0 0; padding: 0; }
 .label .no { margin-right: 6px; }
 
-.cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1.5px solid var(--ink); }
-.cell { position: relative; display: grid; place-items: center; min-height: 50px; padding: 4px; border: 0; border-left: 1.5px solid var(--ink); background: transparent; font-weight: 700; text-align: center; text-decoration: none; line-height: 1.25; }
+.cells { display: flex; border: 1.5px solid var(--ink); }
+.cell { position: relative; display: flex; flex: 1 1 0; min-width: 0; align-items: center; justify-content: center; min-height: 50px; padding: 4px; border: 0; border-left: 1.5px solid var(--ink); background: transparent; font-weight: 700; text-align: center; text-decoration: none; line-height: 1.25; }
 .cell:first-child { border-left: 0; }
 .cell:not(li):hover { background: #fff; color: var(--blue); }
 .cell[aria-pressed="true"], .cell[aria-current="true"] { background: var(--ink); color: #fff; }
@@ -46,7 +46,7 @@ h1 em { font-style: normal; color: var(--blue); }
 .pickrow { display: flex; align-items: center; gap: 18px; min-height: 70px; padding: 0 14px; border: 1.5px solid var(--ink); background: #fff; }
 .pickrow strong { flex: 1; font-size: 22px; line-height: 1.25; }
 .rank { color: var(--blue); font: 700 15px var(--mono); white-space: nowrap; }
-.btn { display: grid; place-items: center; min-height: 52px; padding: 8px 12px; border: 1.5px solid var(--ink); background: transparent; font-size: 15px; font-weight: 700; text-align: center; text-decoration: none; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 12px; border: 1.5px solid var(--ink); background: transparent; font-size: 15px; font-weight: 700; text-align: center; text-decoration: none; }
 .btn:hover { background: #fff; color: var(--blue); }
 .btn.main { background: var(--blue); border-color: var(--blue); color: #fff; min-height: 56px; font-size: 16px; }
 .btn.main:hover { background: var(--ink); border-color: var(--ink); }
@@ -67,11 +67,11 @@ input::placeholder { color: #6d6d67; opacity: 1; }
 #foods .sub, #open .sub { margin-top: 14px; }
 
 .error { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--red); font-size: 14px; font-weight: 700; }
-.error span { display: grid; place-items: center; flex: none; width: 20px; height: 20px; background: var(--red); color: #fff; }
+.error span { display: flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; background: var(--red); color: #fff; }
 .mine { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding: 18px 34px 18px 18px; border: 1.5px solid var(--ink); background: #fff; }
 .mine.bare { border: 0; background: none; padding: 14px 30px 14px 0; margin-top: 8px; }
 .el { font-size: 32px; font-weight: 700; line-height: 1.3; }
-.mine .stamp { width: 76px; height: 76px; padding: 0; display: grid; place-items: center; }
+.mine .stamp { width: 76px; height: 76px; padding: 0; display: flex; align-items: center; justify-content: center; }
 
 .stamp { flex: none; width: 122px; padding: 9px 5px 5px; border: 3px solid var(--red); color: var(--red); text-align: center; transform: rotate(4deg); background: var(--paper); }
 .stamp strong { display: block; font-size: 32px; line-height: 1.25; }
@@ -96,11 +96,12 @@ input::placeholder { color: #6d6d67; opacity: 1; }
 .near b { font: 700 15px var(--mono); white-space: nowrap; }
 .note { margin-top: 14px; padding: 12px 14px; border: 1.5px solid var(--ink); background: #fff; font-size: 14px; color: var(--soft); }
 .note strong { color: var(--ink); font-size: 16px; }
-.acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; margin-top: 20px; }
-.acts .btn { margin: 0; }
-.acts .main, .acts.one .btn { grid-column: 1 / -1; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-top: 20px; }
+.acts .btn { flex: 1 1 calc(50% - 4px); margin: 0; }
+.acts .main, .acts.one .btn { flex-basis: 100%; }
 
-.duels { display: grid; gap: 14px; margin-top: 24px; }
+.duels { margin-top: 24px; }
+.duelcard + .duelcard { margin-top: 14px; }
 .duelcard { position: relative; padding: 14px; border: 1.5px solid var(--ink); background: #fff; }
 .duelcard.win { border: 2.5px solid var(--blue); }
 .badge { position: absolute; top: 12px; right: 12px; padding: 4px 14px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
@@ -130,7 +131,7 @@ tbody th a { display: block; padding: 3px 0; text-underline-offset: 3px; text-de
 tbody td { padding-top: 12px; }
 .steps li { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .steps h2 { font-size: 18px; line-height: 1.5; }
-.num { display: grid; place-items: center; flex: none; width: 34px; height: 34px; background: var(--ink); color: #fff; font: 700 15px var(--mono); }
+.num { display: flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; background: var(--ink); color: #fff; font: 700 15px var(--mono); }
 .steps + .card { margin-top: 20px; }
 .ticket .srcs li { padding: 11px 0; border-bottom: 1px solid var(--line); }
 .sk i { display: block; height: 13px; margin-bottom: 11px; background: var(--off); }
