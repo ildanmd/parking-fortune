@@ -19,7 +19,7 @@ function readLog() {
     return list.filter((x) => /^\d{8}$/.test(x.d) && /^[a-z0-9-]+$/.test(x.p) && ELEMENTS[x.e] && typeof x.g === 'string' && typeof x.name === 'string').slice(0, 30);
   } catch { return []; }
 }
-const memory = { region: store.get('region'), place: store.get('place'), me: store.get('me'), log: readLog() };
+const memory = { region: store.get('region'), place: store.get('place'), log: readLog() };
 const remember = (k, v) => { memory[k] = v; store.set(k, v); };
 const ui = { q: '', food: '', birthday: store.get('birthday') || '', geo: '', pressed: false, element: null, a: null, b: null };
 
@@ -45,7 +45,6 @@ function show({ focus = false, animate = false } = {}) {
 /** 오늘 뽑은 표를 남긴다. 하루에 한 장, 다시 뽑으면 마지막 것 */
 function keep(c) {
   const f = drawFortune(c.place, c.lots, c.me, c.today);
-  remember('me', ELEMENTS[c.me].slug);
   memory.log = [{ d: c.todayKey, p: c.placeKey, e: c.me, g: f.grade, name: c.place.short, saved: f.why === 'save' ? -f.won : 0 }, ...memory.log.filter((x) => x.d !== c.todayKey)].slice(0, 30);
   c.log = memory.log;
   store.set('log', JSON.stringify(memory.log));

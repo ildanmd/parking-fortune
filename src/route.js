@@ -6,7 +6,7 @@ import { placeKey } from './view.js';
 const SCREENS = { '': 'home', regions: 'regions', pick: 'pick', birthday: 'birthday', p: 'place', duel: 'duel', g: 'gift', r: 'region', found: 'found', method: 'method', help: 'help' };
 export const elementIndex = (slug) => { const i = ELEMENTS.findIndex((e) => e.slug === slug); return i < 0 ? null : i; };
 
-/** memory: { region, place, me, log } 브라우저에 남긴 것. 서버에서는 비어 있다 */
+/** memory: { region, place, log } 브라우저에 남긴 것. 서버에서는 비어 있다 */
 export function resolve(url, live, today, memory = {}, ui = {}) {
   const q = url.searchParams;
   const seg = url.pathname.replace(/index\.html$/, '').split('/').filter(Boolean);
@@ -17,7 +17,7 @@ export function resolve(url, live, today, memory = {}, ui = {}) {
   const region = asked || regionOf(memory.region) || REGIONS[0];
   const { places, lots } = live.regions[region.id];
   const place = key ? places.find((p) => placeKey(p) === key) : (region.id === memory.region && places.find((p) => placeKey(p) === memory.place)) || places[0];
-  const base = { live, today, todayKey: toKey(today), date: today, dateKey: toKey(today), region, places, lots, ui, log: memory.log || [], me: ui.element ?? elementIndex(memory.me) };
+  const base = { live, today, todayKey: toKey(today), date: today, dateKey: toKey(today), region, places, lots, ui, log: memory.log || [], me: ui.element ?? null };
   if ((regionId && !asked) || !place || (['p', 'r'].includes(seg[0]) && !seg[1]) || (seg.length > 1 && !['p', 'r'].includes(seg[0]))) {
     return { screen: 'missing', ctx: { ...base, place: places[0], placeKey: placeKey(places[0]) } };
   }

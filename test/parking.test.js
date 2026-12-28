@@ -5,10 +5,11 @@ import { drawFortune, duel, dayType, feeForTwoHours, lotsNear, pickByDirection, 
 import { addDays } from '../src/luck.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url)));
-const { places } = read('matches.json');
+const { places, past = [] } = read('matches.json');
+const known = [...places, ...past]; // 순위에서 빠져도 확인해 둔 식당은 남는다
 const { lots } = read('parking.json');
 const DAY = { y: 2026, m: 12, d: 28 };
-const place = (id) => places.find((p) => p.id === id);
+const place = (id) => known.find((p) => p.id === id);
 const [토, 금, 수] = [2, 3, 4];
 const lot = (o) => ({ pay: '유료', baseMin: 30, baseWon: 1000, addMin: 10, addWon: 500, dayWon: null, ...o });
 
@@ -42,7 +43,7 @@ test('첫 화면 본보기는 그날 실제로 나오는 결과이고 날마다 
   let before = null;
   for (let i = 0; i < 21; i++) {
     const date = addDays(DAY, i);
-    const { place: p, f } = sampleOf([{ places, lots }], date);
+    const { place: p, f } = sampleOf([{ places: known, lots }], date);
     const real = drawFortune(p, lots, f.me, date);
     assert.deepEqual([real.grade, real.spot.lot.name, real.spot.won], [f.grade, f.spot.lot.name, f.spot.won]);
     assert.equal(f.grade, '대길');

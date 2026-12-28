@@ -256,7 +256,7 @@ ${slot}
 <section>${label('내 기운을 고르고 뽑아요', '03')}${picker(c)}${noElement(c)}</section></div>
 ${stampCard(c)}
 ${foundBlock(c, F)}
-<section class="freebies">${label('무료 주차장이 가까운 집')}${freeRows(F.here.freeList.slice(0, 6))}</section></main>
+<section class="freebies">${label('무료 주차장이 가까운 집')}${freeRows(c, F.here.freeList.slice(0, 6))}</section></main>
 <footer class="foot">${sourceStub(c, '<p class="fun">뽑기는 재미로, 자리와 요금은 등록된 자료로 정해요.</p>')}</footer>`,
     };
   },
@@ -443,7 +443,7 @@ ${old ? `<p class="note">${when(c.date)}에 뽑은 표예요. 오늘은 방향�
 <p>전주·대구·청주에서 AI가 추천한 맛집 30곳 가운데 위치를 확인한 ${H.located}곳을 등록된 주차장과 맞춰 봤어요. 그 맛집을 추천한 AI 답 ${H.answers}개 중 이 무료 주차장을 말한 답은 0개였어요.</p>
 ${bayMap(H)}
 <p class="sub">칸 하나가 AI가 말한 가게 하나예요. ${H.names}곳 중 주차가 된다고 한 파란 칸은 ${H.said.length}곳이에요.</p>
-<div class="only-m">${label('무료 주차장이 있던 집')}${freeRows(H.freeList.slice(0, 10))}</div>
+<div class="only-m">${label('무료 주차장이 있던 집')}${freeRows(c, H.freeList.slice(0, 10))}</div>
 ${label('주차가 된다고 한 두 곳은 이렇게 말했어요')}<ul class="quotes">${H.said.map((x) => `<li><b>${regionOf(x.region).name} ${esc(x.name)}</b><q>${esc(x.quote)}</q><span>${esc(shortAi(x.ai))} · ${out(questionUrl(x.region), '답 원문 ↗', 'inline')}</span></li>`).join('')}</ul>
 ${label(`전국 ${K.regions}개 지역으로 넓혀 보면`)}
 <div class="three"><div><b>${count(K.names)}곳</b><span>AI 답 ${K.answers}개에 나온 가게</span></div><div><b>${K.said}곳</b><span>주차가 된다고 한 가게 (${pct}%)</span></div><div><b>${K.won.length}곳</b><span>요금을 원으로 말한 가게</span></div></div>
@@ -452,7 +452,7 @@ ${label(`전국 ${K.regions}개 지역으로 넓혀 보면`)}
 ${label('어떻게 셌나요')}
 <ul class="how"><li>${weekText(week)} 주에 GenRank.com이 받은 “지역 이름 + 맛집 추천해 줘” 답을 API로 받아서 우리가 직접 셌어요. GenRank의 발표는 아니에요.</li><li>질문에서 주차를 묻지는 않았어요. 묻지 않으면 거의 말해 주지 않는다는 뜻이에요.</li><li>“주차”나 “발렛”이 나온 ${K.lines}줄을 하나씩 읽었어요. “주차 정보가 안내돼 있어요”처럼 흐린 말도 된다고 한 것으로 셌고, “확인해 보세요”나 “불편해요”는 뺐어요.</li><li>무료 주차장은 전국주차장정보표준데이터에 무료로 등록된 10면 이상이에요. 걷는 시간은 직선거리로 어림했고, 평일, 토요일, 공휴일 모두 여는 곳만 셌어요.</li></ul>
 <div class="only-m">${link(c, paths.home(), '내 주차권 뽑으러 가기', 'btn main')}</div>`,
-      ticket: `<div class="only-w"><p class="h">무료 주차장이 있던 집</p><p class="sub">걸어서 10분 안, 가까운 순서로 한 곳씩</p>${freeRows(H.freeList.slice(0, 10))}${link(c, paths.home(), '내 주차권 뽑으러 가기', 'btn main')}</div>`,
+      ticket: `<div class="only-w"><p class="h">무료 주차장이 있던 집</p><p class="sub">걸어서 10분 안, 가까운 순서로 한 곳씩</p>${freeRows(c, H.freeList.slice(0, 10))}${link(c, paths.home(), '내 주차권 뽑으러 가기', 'btn main')}</div>`,
       stub: sourceStub(c),
     };
   },
@@ -497,7 +497,8 @@ ${box('그 방향에 없을 때', '방향을 옮겼어요', '그 방향에 주�
   }),
 };
 
-const freeRows = (list) => `<ul class="free">${list.map((x) => `<li><a href="${esc(paths.place(x.p))}"><strong>${esc(x.name)}</strong><span>${esc(x.lot)}</span><b>${walk(x.minutes)}</b></a></li>`).join('')}</ul>`;
+/** 순위에서 빠진 식당은 화면이 없으므로 링크 없이 적는다 */
+const freeRows = (c, list) => `<ul class="free">${list.map((x) => { const on = c.live.regions[x.p.split('-')[0]]?.places.some((p) => placeKey(p) === x.p); const t = `<strong>${esc(x.name)}</strong><span>${esc(x.lot)}</span><b>${walk(x.minutes)}</b>`; return `<li>${on ? `<a href="${esc(paths.place(x.p))}">${t}</a>` : `<div>${t}</div>`}</li>`; }).join('')}</ul>`;
 /** 첫 화면에 보이는 발견 */
 function foundBlock(c, { here: H, korea: K, week }) {
   return `<section class="found" id="found">${label('AI가 말해 주지 않은 것')}

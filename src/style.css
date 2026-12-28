@@ -216,7 +216,7 @@ button.cell[aria-pressed="true"] small { color: #fff; }
 .bays.ai li.full { background: var(--blue); color: #fff; }
 .bays.ai li.full b { color: #fff; }
 #main .free { border-top: 1px solid var(--line); }
-.free a { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.free a, .free div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .free strong { font-size: 15px; }
 .free span { grid-row: 2; font-size: 13px; color: var(--soft); }
 .free b { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 700 15px var(--mono); }

@@ -1,4 +1,4 @@
-// 화면의 "발견" 숫자를 data/found.json에 적는다. 사람이 고른 주의 답을 읽고 확인한 뒤에만 돌린다.
+// 화면의 "발견" 숫자를 data/found.json에 적는다. 그 주의 답을 읽고 data/parking-said.json과 parking-lines.json을 고친 뒤에만 돌린다.
 // 새 주 자료를 받아도 이 파일은 저절로 바뀌지 않는다.
 import { readFile, writeFile } from 'node:fs/promises';
 import { REGIONS } from '../src/regions.js';
@@ -15,7 +15,10 @@ export async function countFound() {
   const { week } = said;
   const answers = await Promise.all(REGIONS.map((r) => json(`data/genrank/${week}/places-dining--${r.id}.json`)));
   const L = await json(`data/genrank/${week}/parking-lines.json`);
-  const { places } = await json('data/matches.json');
+  const m = await json('data/matches.json');
+  // 순위가 바뀐 뒤에도 그 주의 상위 10곳으로 센다
+  const known = new Map([...(m.past || []), ...m.places].map((p) => [p.slug, p]));
+  const places = answers.flatMap((a) => a.top.map((t) => known.get(t.slug)).filter(Boolean));
   const { lots } = await json('data/parking.json');
   const located = places.filter((p) => p.lat !== null);
   const freeList = located.flatMap((p) => {
