@@ -13,13 +13,12 @@ button, input { font: inherit; color: inherit; border-radius: 0; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 h1:focus { outline: none; }
-.only-w { display: none; }
-.nb { display: inline-block; }
+.nb { white-space: nowrap; }
 
 .sheet { position: relative; margin: 6px; padding: var(--pad); background: var(--paper); border: 1.5px solid var(--ink); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 54px; border: 1.5px solid var(--ink); padding-right: 6px; }
 .logo { display: flex; align-items: center; gap: 13px; align-self: stretch; font-size: 19px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.logo .p { display: flex; align-items: center; justify-content: center; align-self: stretch; width: 52px; background: var(--blue); color: #fff; font-size: 28px; }
+.logo .p { display: flex; align-items: center; justify-content: center; align-self: stretch; flex: none; width: 52px; background: var(--blue); color: #fff; font-size: 28px; }
 .top nav { display: flex; }
 .top nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; font-size: 13px; color: var(--soft); text-decoration: none; white-space: nowrap; }
 .ticketno { font: 12px/1.4 var(--stub); color: var(--soft); padding: 13px 0 5px; border-bottom: 2px solid var(--ink); }
@@ -73,12 +72,14 @@ input::placeholder { color: #6d6d67; opacity: 1; }
 .el { font-size: 32px; font-weight: 700; line-height: 1.3; }
 .mine .stamp { width: 76px; height: 76px; padding: 0; display: flex; align-items: center; justify-content: center; }
 
-.stamp { flex: none; width: 122px; padding: 9px 5px 5px; border: 3px solid var(--red); color: var(--red); text-align: center; transform: rotate(4deg); background: var(--paper); }
+.stamp { flex: none; width: 118px; padding: 9px 5px 5px; border: 3px solid var(--red); color: var(--red); text-align: center; transform: rotate(4deg); background: var(--paper); }
 .stamp strong { display: block; font-size: 32px; line-height: 1.25; }
 .stamp.long strong { font-size: 25px; line-height: 1.6; }
 .stamp span { display: block; margin-top: 4px; padding-top: 3px; border-top: 1.5px solid var(--red); font: 700 12.5px/1.5 var(--mono); }
 .headline { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .headline > div:first-child { flex: 1; min-width: 0; }
+/* 이름이 길어도 검인과 겹치지 않게 */
+.headline h1 { font-size: 25px; margin-top: 22px; }
 .headline .only-m { padding: 20px 4px 0 0; }
 .date { font: 14px/1.6 var(--mono); color: var(--soft); }
 .dir { color: var(--blue); font-size: 50px; font-weight: 700; line-height: 1.25; letter-spacing: -.03em; margin-top: 4px; }
@@ -97,7 +98,7 @@ input::placeholder { color: #6d6d67; opacity: 1; }
 .note { margin-top: 14px; padding: 12px 14px; border: 1.5px solid var(--ink); background: #fff; font-size: 14px; color: var(--soft); }
 .note strong { color: var(--ink); font-size: 16px; }
 .acts { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-top: 20px; }
-.acts .btn { flex: 1 1 calc(50% - 4px); margin: 0; }
+.acts .btn { flex: 1 1 45%; margin: 0; }
 .acts .main, .acts.one .btn { flex-basis: 100%; }
 
 .duels { margin-top: 24px; }
@@ -116,6 +117,7 @@ input::placeholder { color: #6d6d67; opacity: 1; }
 .card { padding: 16px; border: 1.5px solid var(--ink); background: #fff; }
 .card h2, .card h3 { font-size: 18px; line-height: 1.4; }
 .card .btn { width: 100%; min-height: 46px; margin-top: 14px; }
+.giftcard .headline { margin-bottom: 8px; }
 .giftcard .headline .only-m { padding: 4px 4px 0 0; }
 .fact { padding: 16px 18px; background: var(--ink); color: #fff; }
 .fact p { font-size: 13px; }
@@ -167,21 +169,22 @@ tbody td { padding-top: 12px; }
 .printing .stamp { animation: press .95s ease-out; }
 @media (prefers-reduced-motion: reduce) { .printing .print, .printing .stamp { animation: none; } }
 
+@media (max-width: 959px) {
+  .only-w { display: none !important; }
+}
 @media (min-width: 640px) and (max-width: 959px) {
   .sheet { max-width: 600px; margin: 28px auto; --pad: 28px; }
 }
 @media (min-width: 960px) {
-  .only-w { display: block; }
-  .headline.only-w { display: flex; }
-  span.only-w { display: inline; }
   .only-m { display: none !important; }
-  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 0 clamp(48px, 7vw, 92px); max-width: 1280px; margin: 0 auto; padding: 34px 64px 56px; border: 0; background: #fff; }
-  .top { grid-column: 1 / -1; height: 74px; padding: 0 0 20px; border: 0; border-bottom: 2px solid var(--ink); margin-bottom: 34px; }
+  .sheet { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; max-width: 1280px; margin: 0 auto; padding: 34px 64px 56px; border: 0; background: #fff; }
+  .left { width: 50%; }
+  .top { width: 100%; height: 74px; padding: 0 0 20px; border: 0; border-bottom: 2px solid var(--ink); margin-bottom: 34px; }
   .logo { font-size: 20px; }
   .logo .p { width: 54px; font-size: 30px; }
   .top nav a { padding: 0 8px; font-size: 14px; }
   .top nav a:last-child { padding-right: 0; }
-  h1 { font-size: 40px; margin-top: 0; }
+  h1, .headline h1 { font-size: 40px; margin-top: 0; }
   .home h1 { font-size: 42px; }
   .label { margin-top: 30px; }
   .label.plain { margin-top: 26px; }
@@ -191,7 +194,7 @@ tbody td { padding-top: 12px; }
   .dir { font-size: 54px; }
   .lot { font-size: 24px; }
   .left .print { border: 0; margin: 0; }
-  .ticket { --pad: 28px; align-self: start; display: flex; flex-direction: column; min-height: 620px; padding: var(--pad); background: var(--paper); border: 1.5px solid var(--ink); }
+  .ticket { --pad: 28px; width: 43%; display: flex; flex-direction: column; min-height: 620px; padding: var(--pad); background: var(--paper); border: 1.5px solid var(--ink); }
   .ticket .body { flex: 1; }
   .home .ticket .body, .printing .ticket .body { flex: none; }
   .home .stub, .printing .stub { flex: 1; }

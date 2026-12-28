@@ -137,6 +137,7 @@ function locate() {
   }, denied, { timeout: 10000, maximumAge: 600000 });
 }
 function chooseRegion(id) {
+  turn++; // 앞서 그리던 화면이 지역을 되돌리지 않게 한다
   if (memory.region !== id) remember('place', '');
   remember('region', id);
 }

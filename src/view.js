@@ -78,6 +78,9 @@ const factRows = (f) => rows(
   ...(f.spot ? [row('걷는 시간', walk(f.spot.minutes)), row('2시간 요금', won(f.spot.won), true)] : []),
   row('행운의 칸', `끝자리 ${luckyDigit(f.date)}번`),
 );
+/** 요금을 모르는 주차장의 전화번호 */
+const asks = (f) => (f.why !== 'no-fee' ? '' : [...new Set([f.nearest, f.spot].filter((x) => x.won === null).map((x) => x.lot))].filter((x) => x.phone)
+  .map((x) => `<p class="sub">${esc(x.name)} 요금 문의: <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></p>`).join(''));
 const aiLine = (p) => p.aiParking || '이번 주 AI 답 6개에 이 집의 주차 이야기는 없었어요.';
 
 const sourceStub = (c, extra = '') => `${extra}<div class="src"><div><p>출처: GenRank.com</p><p>${MEASURED} 측정</p><p class="red">실시간 빈자리는 보여주지 않아요.</p></div>
@@ -200,10 +203,10 @@ ${movedNote(f)}
 <p class="bar">${costText(f)}</p>
 ${none ? `<p class="sub">${f.why === 'no-place' ? '지점이 여러 곳이거나 이름이 비슷한 가게가 있어 아직 자리를 못 정했어요. 식당에 먼저 물어보세요.' : `${name} 근처 700m 안에 10면이 넘는 등록 주차장이 없어요. 식당에 먼저 물어보세요.`}</p>`
         : `${label('제일 가까운 곳')}<div class="near"><strong>${esc(f.nearest.lot.name)}</strong><b>${walk(f.nearest.minutes)} · ${won(f.nearest.won)}</b></div><p class="sub under">${f.why === 'nearest' ? '오늘은 운도 여기를 골랐어요.' : '운을 안 믿으면 여기로 가면 돼요.'}</p>`}
-${f.why === 'no-fee' && f.spot.lot.phone ? `<p class="sub">요금 문의: <a href="tel:${esc(f.spot.lot.phone)}">${esc(f.spot.lot.phone)}</a></p>` : ''}</div>
+${asks(f)}</div>
 <div class="acts">${none ? link(c, paths.pick(r.id), '다른 식당 고르기', 'btn main') : out(mapLink(f.spot.lot), '길 찾기 →', 'btn main')}
-${none ? '' : link(c, paths.duel(c.placeKey, me), '동승자랑 겨루기')}${button('share-gift', '점괘 보내기')}${none ? '' : link(c, paths.pick(r.id), '식당 바꾸기')}</div>
-<section>${label('다른 기운으로 다시 뽑기')}${elementCells(c, me, (i) => paths.place(c.placeKey, i), '다른 기운')}</section>`,
+${none ? '' : link(c, paths.duel(c.placeKey, me), '동승자랑 겨루기')}${button('share-gift', '점괘 보내기')}</div>
+<section>${label('다른 기운으로 다시 뽑기')}${elementCells(c, me, (i) => paths.place(c.placeKey, i), '다른 기운')}</section>${none ? '' : link(c, paths.pick(r.id), '식당 바꾸기', 'btn wide')}`,
       ticket: `<div class="only-w headline"><div><p class="h">${name}</p><p class="sub">${c.today.m}.${two(c.today.d)} ${weekdayOf(c.today)}요일 · ${ELEMENTS[me].name} 기운</p></div>${gradeStamp(f, dir)}</div>`,
       stub: `<div class="only-w print">${spotBlock(f, 'p')}${factRows(f)}</div>${sourceStub(c, '<p class="fun">뽑기는 재미로, 자리와 요금은 등록된 자료로 정해요.</p>')}`,
     };
