@@ -6,7 +6,7 @@ const MODULES = ['luck', 'parking', 'regions', 'view', 'route', 'card'];
 
 /** og: 공유 그림이 있는 이름들. 식당 그림이 없으면 지역 그림, 그것도 없으면 첫 그림을 쓴다 */
 export function ogImage(screen, ctx, og) {
-  const name = { place: ctx.placeKey, gift: ctx.placeKey, duel: 'duel', region: `r-${ctx.region.id}`, pick: `r-${ctx.region.id}`, found: 'found' }[screen] || 'home';
+  const name = { place: ctx.placeKey, gift: ctx.placeKey, duel: 'duel', region: `r-${ctx.region.id}`, pick: `r-${ctx.region.id}`, found: 'found', method: 'method', help: 'help' }[screen] || 'home';
   return [name, `r-${ctx.region.id}`, 'home'].find((n) => og.includes(n)) || 'home';
 }
 const CANONICAL = { home: () => '/', place: (c) => `/p/${c.placeKey}/`, region: (c) => `/r/${c.region.id}/`, found: () => '/found/', method: () => '/method/', help: () => '/help/' };

@@ -23,6 +23,8 @@ const jobs = {
   home: { small: '맛집 정하고 시동 걸기 전', big: 'AI가 맛집은 알려 줬는데,<br><span>차는 어디에 대죠?</span>', line: '오늘의 운으로 주차장 한 곳을 뽑아 드려요', mark: stamp('대길', '아주 좋아요') },
   found: { small: '전주·대구·청주 AI 추천 맛집', big: `${H.located}곳 중 <span>${H.free}곳</span>은 10분 안에 무료 주차장이 있어요`, line: `AI 답 ${H.answers}개는 한 번도 말하지 않았어요`, mark: stamp('무료', '걸어서 10분') },
   duel: { small: '운전자와 동승자', big: '맛집 갈 때<br><span>누구 운으로 댈까?</span>', line: '돈이 덜 드는 쪽이 이겨요', mark: stamp('승?', '진 사람이 커피') },
+  method: { small: '재미로 뽑고, 자료로 정해요', big: '대길과 흉은<br><span>요금과 거리로 찍어요</span>', line: '방향은 날마다 바뀌는 재미용 규칙이에요', mark: stamp('방법', '이렇게 뽑아요') },
+  help: { small: '가 봤더니 꽉 찼을 때', big: '안 되면<br><span>이렇게 해 보세요</span>', line: '표마다 다음으로 갈 주차장이 적혀 있어요', mark: stamp('도움', '다음에 할 일') },
 };
 for (const r of REGIONS) {
   const { places, lots } = live.regions[r.id];
