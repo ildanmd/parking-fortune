@@ -1,32 +1,54 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { drawFortune, duel, dayType, feeForTwoHours, lotsNear, pickByDirection, gradeOf } from '../src/parking.js';
+import { drawFortune, duel, dayType, feeForTwoHours, lotsNear, pickByDirection, gradeOf, sampleOf } from '../src/parking.js';
+import { addDays } from '../src/luck.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url)));
 const { places } = read('matches.json');
 const { lots } = read('parking.json');
 const DAY = { y: 2026, m: 12, d: 28 };
 const place = (id) => places.find((p) => p.id === id);
-const [목, 화, 토, 금, 수] = [0, 1, 2, 3, 4];
+const [토, 금, 수] = [2, 3, 4];
 const lot = (o) => ({ pay: '유료', baseMin: 30, baseWon: 1000, addMin: 10, addWon: 500, dayWon: null, ...o });
 
-test('한국집, 12월 28일, 토 기운은 기획서의 예와 같다', () => {
-  const f = drawFortune(place('hankookjip'), lots, 토, DAY);
+test('한국집, 12월 28일, 금 기운은 북쪽 오거리로 간다', () => {
+  const f = drawFortune(place('hankookjip'), lots, 금, DAY);
   assert.equal(f.grade, '대길');
-  assert.match(f.spot.lot.name, /고사동 전주영화제작소 옆/);
-  assert.deepEqual([f.spot.minutes, f.spot.won], [10, 0]);
+  assert.equal(f.spot.lot.name, '오거리');
+  assert.deepEqual([f.spot.minutes, f.spot.won], [12, 3600]);
   assert.equal(f.nearest.lot.name, '한옥마을2');
   assert.deepEqual([f.nearest.minutes, f.nearest.won], [9, 4800]);
-  assert.deepEqual([f.minutes, f.won, f.moved], [1, -4800, false]);
+  assert.deepEqual([f.minutes, f.won, f.moved], [3, -1200, false]);
 });
 
-test('한국집에서 겨루면 토가 화를 이긴다', () => {
-  const a = drawFortune(place('hankookjip'), lots, 토, DAY), b = drawFortune(place('hankookjip'), lots, 화, DAY);
-  assert.deepEqual([b.spot.lot.name, b.minutes, b.won, b.grade], ['전주천', 3, -2000, '대길']);
-  assert.equal(duel(a, b), -1);
-  assert.equal(duel(b, a), 1);
+test('한국집에서 겨루면 수가 금을 이긴다', () => {
+  const a = drawFortune(place('hankookjip'), lots, 금, DAY), b = drawFortune(place('hankookjip'), lots, 수, DAY);
+  assert.deepEqual([b.spot.lot.name, b.won, b.grade], ['전주천', -2000, '대길']);
+  assert.equal(duel(a, b), 1);
+  assert.equal(duel(b, a), -1);
   assert.equal(duel(a, a), 0);
+});
+
+test('꽉 찼을 때 갈 곳은 뽑힌 곳이 아닌 제일 가까운 주차장이다', () => {
+  for (const p of places) for (let me = 0; me < 5; me++) {
+    const f = drawFortune(p, lots, me, DAY);
+    const others = lotsNear(p, lots, DAY).filter((x) => x.lot !== f.spot?.lot);
+    assert.equal(f.backup?.lot, f.spot ? others[0]?.lot : undefined, p.name);
+  }
+});
+
+test('첫 화면 본보기는 그날 실제로 나오는 결과이고 날마다 다른 식당으로 넘어간다', () => {
+  let before = null;
+  for (let i = 0; i < 21; i++) {
+    const date = addDays(DAY, i);
+    const { place: p, f } = sampleOf([{ places, lots }], date);
+    const real = drawFortune(p, lots, f.me, date);
+    assert.deepEqual([real.grade, real.spot.lot.name, real.spot.won], [f.grade, f.spot.lot.name, f.spot.won]);
+    assert.equal(f.grade, '대길');
+    assert.notEqual(p, before);
+    before = p;
+  }
 });
 
 test('요금이 비면 0원으로 보지 않는다', () => {
@@ -77,6 +99,7 @@ test('등록된 곳이 없거나 식당 위치를 모르면 빈 점괘다', () =
   assert.equal(drawFortune(place('uyaji'), lots, 토, DAY).why, 'no-place');
 });
 
+// 새 주에 모르는 식당이 너무 많이 들어오면 여기서 걸려, 자동 갱신이 공개되지 않는다
 test('세 지역은 여는 기준을 넘는다: 10곳 중 5곳 이상에서 주차장 3곳 이상', () => {
   for (const r of ['jeonju', 'daegu', 'cheongju']) {
     const list = places.filter((p) => p.region === r);

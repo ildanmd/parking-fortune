@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ELEMENTS, DIRECTIONS, dayPillar, directionOf, luckyDigit, luckyNumbers, readBirthday, parseDate, todayInKorea, weekdayOf } from '../src/luck.js';
+import { addDays, ELEMENTS, DIRECTIONS, dayPillar, directionOf, luckyDigit, luckyNumbers, readBirthday, parseDate, todayInKorea, weekdayOf } from '../src/luck.js';
 
 const D = (y, m, d) => ({ y, m, d });
 
 test('기획서의 25칸 표와 같다', () => {
-  const table = { // 오늘이 목, 화, 토, 금, 수일 때
+  const table = { // 간지 차례를 5로 나눈 나머지가 0, 1, 2, 3, 4일 때
     목: ['동', '북', '서', '가운데', '남'],
     화: ['가운데', '남', '동', '북', '서'],
     토: ['북', '서', '가운데', '남', '동'],
@@ -15,6 +15,14 @@ test('기획서의 25칸 표와 같다', () => {
   ELEMENTS.forEach((e, me) => {
     assert.deepEqual([0, 1, 2, 3, 4].map((today) => DIRECTIONS[directionOf(today, me)].short), table[e.name], e.name);
   });
+});
+
+test('방향은 날마다 바뀐다', () => {
+  for (let i = 0; i < 70; i++) for (let me = 0; me < 5; me++) {
+    const a = addDays(D(2026, 12, 28), i), b = addDays(a, 1);
+    assert.notEqual(directionOf(dayPillar(a).order, me), directionOf(dayPillar(b).order, me));
+  }
+  assert.deepEqual(addDays(D(2026, 12, 31), 1), D(2027, 1, 1));
 });
 
 test('같은 날 다섯 기운은 모두 다른 방향으로 갈린다', () => {

@@ -1,15 +1,18 @@
 {
   "name": "parking-fortune",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "오늘의 주차운: AI가 맛집은 알려 줬는데, 차는 어디에 대죠?",
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",
-    "parking": "node scripts/build-parking.mjs",
     "build": "node scripts/build.mjs",
-    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "data": "node scripts/build-data.mjs",
+    "found": "node scripts/build-found.mjs && node scripts/build-data.mjs",
+    "parking": "node scripts/build-parking.mjs",
+    "update": "node --env-file-if-exists=.env scripts/update.mjs",
     "fetch:genrank": "node --env-file=.env scripts/fetch-genrank.mjs",
     "fetch:place": "node --env-file=.env scripts/fetch-place.mjs"
   }

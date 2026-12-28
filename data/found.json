@@ -1,0 +1,608 @@
+{
+ "week": "2026-12-27",
+ "here": {
+  "answers": 18,
+  "names": 137,
+  "said": [
+   {
+    "region": "daegu",
+    "name": "왕거미식당",
+    "ai": "Claude Haiku 5.5",
+    "quote": "주차가 가능합니다"
+   },
+   {
+    "region": "cheongju",
+    "name": "찬코스",
+    "ai": "Naver AI Briefing",
+    "quote": "넓은 주차장과 100% 프라이빗 단독 룸을 갖춘 곳이 있습니다"
+   }
+  ],
+  "located": 28,
+  "free": 19,
+  "freeList": [
+   {
+    "p": "cheongju-sangdang",
+    "name": "상당집",
+    "lot": "낙원장부근",
+    "minutes": 0
+   },
+   {
+    "p": "daegu-kkangine",
+    "name": "깡이네막창",
+    "lot": "앞산맛둘레길제3공영주차장",
+    "minutes": 1
+   },
+   {
+    "p": "jeonju-jamaegalbi",
+    "name": "자매갈비전골",
+    "lot": "남노송동 주차장(기린대로변)",
+    "minutes": 2
+   },
+   {
+    "p": "jeonju-ttosuni",
+    "name": "또순이네집",
+    "lot": "고사동 전주영화제작소 옆",
+    "minutes": 2
+   },
+   {
+    "p": "cheongju-gaesin",
+    "name": "개신동해장국",
+    "lot": "빌라부근",
+    "minutes": 2
+   },
+   {
+    "p": "jeonju-sambaekjip",
+    "name": "삼백집",
+    "lot": "고사동 전주영화제작소 옆",
+    "minutes": 3
+   },
+   {
+    "p": "daegu-miseongbogeo",
+    "name": "미성복어불고기",
+    "lot": "두산동 공영주차장",
+    "minutes": 3
+   },
+   {
+    "p": "cheongju-baekro",
+    "name": "백로식당",
+    "lot": "노외주차장",
+    "minutes": 3
+   },
+   {
+    "p": "jeonju-hyundaiok-jeonju",
+    "name": "현대옥 전주본점",
+    "lot": "중화산2동 공영주차장",
+    "minutes": 4
+   },
+   {
+    "p": "cheongju-bongyong",
+    "name": "봉용불고기",
+    "lot": "공한지주차장",
+    "minutes": 4
+   },
+   {
+    "p": "jeonju-gajok",
+    "name": "가족회관",
+    "lot": "고사동 전주영화제작소 옆",
+    "minutes": 6
+   },
+   {
+    "p": "cheongju-gyeongju",
+    "name": "경주집",
+    "lot": "구 남궁병원~남사교",
+    "minutes": 6
+   },
+   {
+    "p": "jeonju-jojeomrye",
+    "name": "조점례남문피순대",
+    "lot": "서학동 예술마을",
+    "minutes": 8
+   },
+   {
+    "p": "jeonju-hyundaiok-nambu",
+    "name": "현대옥 남부시장점",
+    "lot": "서학동 예술마을",
+    "minutes": 8
+   },
+   {
+    "p": "jeonju-waengi",
+    "name": "왱이집",
+    "lot": "남노송동 주차장(기린대로변)",
+    "minutes": 9
+   },
+   {
+    "p": "cheongju-daesan",
+    "name": "대산보리밥",
+    "lot": "KBS부근",
+    "minutes": 9
+   },
+   {
+    "p": "cheongju-oriental",
+    "name": "오리엔탈시티",
+    "lot": "서문교, 남사교 사이",
+    "minutes": 9
+   },
+   {
+    "p": "jeonju-hankookjip",
+    "name": "한국집",
+    "lot": "고사동 전주영화제작소 옆",
+    "minutes": 10
+   },
+   {
+    "p": "jeonju-veteran",
+    "name": "베테랑 칼국수",
+    "lot": "서학동 예술마을",
+    "minutes": 10
+   }
+  ]
+ },
+ "korea": {
+  "regions": 75,
+  "answers": 450,
+  "names": 3619,
+  "said": 111,
+  "lines": 180,
+  "won": [
+   {
+    "region": "seoul-mapo",
+    "regionName": "마포",
+    "name": "모연 마포본점",
+    "what": "발렛 3,000원",
+    "ai": "Google AI Overviews",
+    "quote": "발렛파킹(3,000원)"
+   }
+  ],
+  "byRegion": [
+   {
+    "slug": "seoul-gangnam",
+    "name": "강남",
+    "names": 60,
+    "said": 6
+   },
+   {
+    "slug": "seoul-mapo",
+    "name": "마포",
+    "names": 45,
+    "said": 6
+   },
+   {
+    "slug": "daejeon-dunsan",
+    "name": "둔산",
+    "names": 45,
+    "said": 5
+   },
+   {
+    "slug": "seoul-gangdong",
+    "name": "강동",
+    "names": 58,
+    "said": 4
+   },
+   {
+    "slug": "seoul-gangseo",
+    "name": "강서",
+    "names": 36,
+    "said": 4
+   },
+   {
+    "slug": "gg-gimpo",
+    "name": "김포",
+    "names": 47,
+    "said": 4
+   },
+   {
+    "slug": "incheon-bupyeong",
+    "name": "부평",
+    "names": 53,
+    "said": 4
+   },
+   {
+    "slug": "gg-siheung",
+    "name": "시흥",
+    "names": 45,
+    "said": 4
+   },
+   {
+    "slug": "seoul-jongno",
+    "name": "종로",
+    "names": 59,
+    "said": 4
+   },
+   {
+    "slug": "changwon",
+    "name": "창원",
+    "names": 49,
+    "said": 4
+   },
+   {
+    "slug": "gg-anyang",
+    "name": "평촌",
+    "names": 53,
+    "said": 4
+   },
+   {
+    "slug": "gangneung",
+    "name": "강릉",
+    "names": 50,
+    "said": 3
+   },
+   {
+    "slug": "seoul-yangcheon",
+    "name": "목동",
+    "names": 50,
+    "said": 3
+   },
+   {
+    "slug": "seoul-seongbuk",
+    "name": "성북",
+    "names": 44,
+    "said": 3
+   },
+   {
+    "slug": "seoul-geumcheon",
+    "name": "가산",
+    "names": 38,
+    "said": 2
+   },
+   {
+    "slug": "gwangju",
+    "name": "광주",
+    "names": 46,
+    "said": 2
+   },
+   {
+    "slug": "gg-namyangju",
+    "name": "다산",
+    "names": 49,
+    "said": 2
+   },
+   {
+    "slug": "gg-bucheon",
+    "name": "부천",
+    "names": 63,
+    "said": 2
+   },
+   {
+    "slug": "gwangju-sangmu",
+    "name": "상무지구",
+    "names": 40,
+    "said": 2
+   },
+   {
+    "slug": "sejong",
+    "name": "세종",
+    "names": 48,
+    "said": 2
+   },
+   {
+    "slug": "seoul-songpa",
+    "name": "송파",
+    "names": 52,
+    "said": 2
+   },
+   {
+    "slug": "daegu-suseong",
+    "name": "수성구",
+    "names": 50,
+    "said": 2
+   },
+   {
+    "slug": "seoul-gangbuk",
+    "name": "수유",
+    "names": 55,
+    "said": 2
+   },
+   {
+    "slug": "seoul-gwanak",
+    "name": "신림",
+    "names": 40,
+    "said": 2
+   },
+   {
+    "slug": "ulsan",
+    "name": "울산",
+    "names": 46,
+    "said": 2
+   },
+   {
+    "slug": "cheonan",
+    "name": "천안",
+    "names": 50,
+    "said": 2
+   },
+   {
+    "slug": "seoul-dongdaemun",
+    "name": "청량리",
+    "names": 43,
+    "said": 2
+   },
+   {
+    "slug": "gg-paju",
+    "name": "파주",
+    "names": 46,
+    "said": 2
+   },
+   {
+    "slug": "gg-pyeongtaek",
+    "name": "평택",
+    "names": 58,
+    "said": 2
+   },
+   {
+    "slug": "seoul-gwangjin",
+    "name": "건대",
+    "names": 53,
+    "said": 1
+   },
+   {
+    "slug": "gg-gwangmyeong",
+    "name": "광명",
+    "names": 43,
+    "said": 1
+   },
+   {
+    "slug": "seoul-nowon",
+    "name": "노원",
+    "names": 42,
+    "said": 1
+   },
+   {
+    "slug": "daegu",
+    "name": "대구",
+    "names": 48,
+    "said": 1
+   },
+   {
+    "slug": "seoul-dobong",
+    "name": "도봉",
+    "names": 45,
+    "said": 1
+   },
+   {
+    "slug": "gg-dongtan",
+    "name": "동탄",
+    "names": 54,
+    "said": 1
+   },
+   {
+    "slug": "mokpo",
+    "name": "목포",
+    "names": 42,
+    "said": 1
+   },
+   {
+    "slug": "gg-bundang",
+    "name": "분당",
+    "names": 54,
+    "said": 1
+   },
+   {
+    "slug": "seoul-dongjak",
+    "name": "사당",
+    "names": 57,
+    "said": 1
+   },
+   {
+    "slug": "seoul-seocho",
+    "name": "서초",
+    "names": 50,
+    "said": 1
+   },
+   {
+    "slug": "incheon-songdo",
+    "name": "송도",
+    "names": 52,
+    "said": 1
+   },
+   {
+    "slug": "suncheon",
+    "name": "순천",
+    "names": 40,
+    "said": 1
+   },
+   {
+    "slug": "asan",
+    "name": "아산",
+    "names": 47,
+    "said": 1
+   },
+   {
+    "slug": "yeosu",
+    "name": "여수",
+    "names": 54,
+    "said": 1
+   },
+   {
+    "slug": "seoul-yongsan",
+    "name": "용산",
+    "names": 50,
+    "said": 1
+   },
+   {
+    "slug": "gg-uijeongbu",
+    "name": "의정부",
+    "names": 51,
+    "said": 1
+   },
+   {
+    "slug": "iksan",
+    "name": "익산",
+    "names": 49,
+    "said": 1
+   },
+   {
+    "slug": "incheon",
+    "name": "인천",
+    "names": 50,
+    "said": 1
+   },
+   {
+    "slug": "gg-ilsan",
+    "name": "일산",
+    "names": 47,
+    "said": 1
+   },
+   {
+    "slug": "cheongju",
+    "name": "청주",
+    "names": 43,
+    "said": 1
+   },
+   {
+    "slug": "chuncheon",
+    "name": "춘천",
+    "names": 49,
+    "said": 1
+   },
+   {
+    "slug": "gg-hanam",
+    "name": "하남",
+    "names": 48,
+    "said": 1
+   },
+   {
+    "slug": "busan-haeundae",
+    "name": "해운대",
+    "names": 33,
+    "said": 1
+   },
+   {
+    "slug": "seoul-guro",
+    "name": "구로",
+    "names": 47,
+    "said": 0
+   },
+   {
+    "slug": "gg-guri",
+    "name": "구리",
+    "names": 42,
+    "said": 0
+   },
+   {
+    "slug": "gumi",
+    "name": "구미",
+    "names": 50,
+    "said": 0
+   },
+   {
+    "slug": "gimhae",
+    "name": "김해",
+    "names": 57,
+    "said": 0
+   },
+   {
+    "slug": "daejeon",
+    "name": "대전",
+    "names": 46,
+    "said": 0
+   },
+   {
+    "slug": "busan",
+    "name": "부산",
+    "names": 56,
+    "said": 0
+   },
+   {
+    "slug": "gg-gunpo",
+    "name": "산본",
+    "names": 44,
+    "said": 0
+   },
+   {
+    "slug": "busan-seomyeon",
+    "name": "서면",
+    "names": 49,
+    "said": 0
+   },
+   {
+    "slug": "seoul-seongdong",
+    "name": "성수",
+    "names": 46,
+    "said": 0
+   },
+   {
+    "slug": "gg-suwon",
+    "name": "수원",
+    "names": 43,
+    "said": 0
+   },
+   {
+    "slug": "seoul-seodaemun",
+    "name": "신촌",
+    "names": 36,
+    "said": 0
+   },
+   {
+    "slug": "gg-ansan",
+    "name": "안산",
+    "names": 48,
+    "said": 0
+   },
+   {
+    "slug": "yangsan",
+    "name": "양산",
+    "names": 59,
+    "said": 0
+   },
+   {
+    "slug": "seoul-yeongdeungpo",
+    "name": "영등포",
+    "names": 44,
+    "said": 0
+   },
+   {
+    "slug": "gg-yongin",
+    "name": "용인",
+    "names": 45,
+    "said": 0
+   },
+   {
+    "slug": "wonju",
+    "name": "원주",
+    "names": 52,
+    "said": 0
+   },
+   {
+    "slug": "seoul-eunpyeong",
+    "name": "은평",
+    "names": 45,
+    "said": 0
+   },
+   {
+    "slug": "seoul-jung",
+    "name": "을지로",
+    "names": 53,
+    "said": 0
+   },
+   {
+    "slug": "jeonju",
+    "name": "전주",
+    "names": 46,
+    "said": 0
+   },
+   {
+    "slug": "jeju",
+    "name": "제주",
+    "names": 63,
+    "said": 0
+   },
+   {
+    "slug": "seoul-jungnang",
+    "name": "중랑",
+    "names": 39,
+    "said": 0
+   },
+   {
+    "slug": "jinju",
+    "name": "진주",
+    "names": 46,
+    "said": 0
+   },
+   {
+    "slug": "pohang",
+    "name": "포항",
+    "names": 44,
+    "said": 0
+   }
+  ]
+ }
+}

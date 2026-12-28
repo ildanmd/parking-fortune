@@ -32,12 +32,18 @@ const num = (s) => (s === '' || Number.isNaN(Number(s)) ? null : Number(s));
 
 const places = JSON.parse(await readFile(new URL('data/matches.json', root), 'utf8')).places.filter((p) => p.lat !== null);
 const lots = [];
+/** 요일별 운영 시간. 자료에 0시부터 0시로 적힌 날은 시간을 모르는 것으로 둔다 */
+const hours = (r) => Object.fromEntries([['평일', '평일'], ['토요일', '토요일'], ['공휴일', '공휴일']].flatMap(([key, col]) => {
+  const from = r[`${col}운영시작시각`], to = r[`${col}운영종료시각`];
+  if (!r['운영요일'].includes(key) || !/^\d\d:\d\d$/.test(from) || !/^\d\d:\d\d$/.test(to) || from === to) return [];
+  return [[key, from === '00:00' && /^(23:59|24:00)$/.test(to) ? '하루 종일' : `${from}~${to === '23:59' ? '24:00' : to}`]];
+}));
 for (const r of rows) {
   const lat = num(r['위도']), lon = num(r['경도']);
   if (!(lat > 33 && lat < 39 && lon > 124 && lon < 132)) continue;
   const lot = {
     id: r['주차장관리번호'], name: r['주차장명'], address: r['소재지도로명주소'] || r['소재지지번주소'],
-    spots: num(r['주차구획수']) || 0, days: r['운영요일'], pay: r['요금정보'],
+    spots: num(r['주차구획수']) || 0, days: r['운영요일'], hours: hours(r), pay: r['요금정보'],
     baseMin: num(r['주차기본시간']), baseWon: num(r['주차기본요금']), addMin: num(r['추가단위시간']), addWon: num(r['추가단위요금']),
     dayWon: num(r['1일주차권요금']), memo: r['특기사항'], phone: r['전화번호'], lat, lon, asOf: r['데이터기준일자'],
   };

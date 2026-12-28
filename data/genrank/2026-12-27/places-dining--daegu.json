@@ -4,6 +4,48 @@
  "slug": "places-dining--daegu",
  "week": "2026-12-27",
  "methodology": "7.3",
+ "top": [
+  {
+   "name": "왕거미식당",
+   "slug": "왕거미식당-daegu"
+  },
+  {
+   "name": "미성복어불고기 들안길본점",
+   "slug": "미성복어불고기-들안길본점-daegu"
+  },
+  {
+   "name": "효목골막창",
+   "slug": "효목골막창-daegu"
+  },
+  {
+   "name": "우야지막창",
+   "slug": "우야지막창-daegu"
+  },
+  {
+   "name": "미성당 본점",
+   "slug": "미성당-본점-daegu"
+  },
+  {
+   "name": "깡이네막창",
+   "slug": "깡이네막창-daegu"
+  },
+  {
+   "name": "국일따로국밥",
+   "slug": "국일따로국밥-daegu"
+  },
+  {
+   "name": "장금이 국시집",
+   "slug": "장금이-국시집-daegu"
+  },
+  {
+   "name": "벙글벙글찜갈비",
+   "slug": "벙글벙글찜갈비-daegu"
+  },
+  {
+   "name": "중앙떡볶이",
+   "slug": "중앙떡볶이-daegu"
+  }
+ ],
  "answers": [
   {
    "ai": "Claude Haiku 5.5",
@@ -109,6 +151,7 @@
  "mentions4w": {
   "from": "2026-12-06",
   "to": "2026-12-27",
+  "trials": 24,
   "counts": {
    "왕거미식당": 13,
    "미성당 본점": 6,

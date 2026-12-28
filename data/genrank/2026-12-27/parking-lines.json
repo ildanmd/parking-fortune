@@ -1,0 +1,1717 @@
+{
+ "source": "GenRank.com",
+ "week": "2026-12-27",
+ "question": "{지역} 맛집 추천해 줘",
+ "note": "75개 지역 질문의 답에서 \"주차\", \"발렛\", \"파킹\"이 나온 줄을 모두 모아 Claude로 하나씩 읽고, 차를 댈 수 있다고 한 가게만 yes에 적었다. 주차 정보가 있다고만 한 흐린 말도 넣었고, 확인하라거나 불편하다는 말은 뺐다. 가게 이름 없이 인용된 후기 3줄도 뺐다.",
+ "regions": [
+  {
+   "slug": "asan",
+   "name": "아산",
+   "answers": 6,
+   "names": 47
+  },
+  {
+   "slug": "busan",
+   "name": "부산",
+   "answers": 6,
+   "names": 56
+  },
+  {
+   "slug": "busan-haeundae",
+   "name": "해운대",
+   "answers": 6,
+   "names": 33
+  },
+  {
+   "slug": "busan-seomyeon",
+   "name": "서면",
+   "answers": 6,
+   "names": 49
+  },
+  {
+   "slug": "changwon",
+   "name": "창원",
+   "answers": 6,
+   "names": 49
+  },
+  {
+   "slug": "cheonan",
+   "name": "천안",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "cheongju",
+   "name": "청주",
+   "answers": 6,
+   "names": 43
+  },
+  {
+   "slug": "chuncheon",
+   "name": "춘천",
+   "answers": 6,
+   "names": 49
+  },
+  {
+   "slug": "daegu",
+   "name": "대구",
+   "answers": 6,
+   "names": 48
+  },
+  {
+   "slug": "daegu-suseong",
+   "name": "수성구",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "daejeon",
+   "name": "대전",
+   "answers": 6,
+   "names": 46
+  },
+  {
+   "slug": "daejeon-dunsan",
+   "name": "둔산",
+   "answers": 6,
+   "names": 45
+  },
+  {
+   "slug": "gangneung",
+   "name": "강릉",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "gg-ansan",
+   "name": "안산",
+   "answers": 6,
+   "names": 48
+  },
+  {
+   "slug": "gg-anyang",
+   "name": "평촌",
+   "answers": 6,
+   "names": 53
+  },
+  {
+   "slug": "gg-bucheon",
+   "name": "부천",
+   "answers": 6,
+   "names": 63
+  },
+  {
+   "slug": "gg-bundang",
+   "name": "분당",
+   "answers": 6,
+   "names": 54
+  },
+  {
+   "slug": "gg-dongtan",
+   "name": "동탄",
+   "answers": 6,
+   "names": 54
+  },
+  {
+   "slug": "gg-gimpo",
+   "name": "김포",
+   "answers": 6,
+   "names": 47
+  },
+  {
+   "slug": "gg-gunpo",
+   "name": "산본",
+   "answers": 6,
+   "names": 44
+  },
+  {
+   "slug": "gg-guri",
+   "name": "구리",
+   "answers": 6,
+   "names": 42
+  },
+  {
+   "slug": "gg-gwangmyeong",
+   "name": "광명",
+   "answers": 6,
+   "names": 43
+  },
+  {
+   "slug": "gg-hanam",
+   "name": "하남",
+   "answers": 6,
+   "names": 48
+  },
+  {
+   "slug": "gg-ilsan",
+   "name": "일산",
+   "answers": 6,
+   "names": 47
+  },
+  {
+   "slug": "gg-namyangju",
+   "name": "다산",
+   "answers": 6,
+   "names": 49
+  },
+  {
+   "slug": "gg-paju",
+   "name": "파주",
+   "answers": 6,
+   "names": 46
+  },
+  {
+   "slug": "gg-pyeongtaek",
+   "name": "평택",
+   "answers": 6,
+   "names": 58
+  },
+  {
+   "slug": "gg-siheung",
+   "name": "시흥",
+   "answers": 6,
+   "names": 45
+  },
+  {
+   "slug": "gg-suwon",
+   "name": "수원",
+   "answers": 6,
+   "names": 43
+  },
+  {
+   "slug": "gg-uijeongbu",
+   "name": "의정부",
+   "answers": 6,
+   "names": 51
+  },
+  {
+   "slug": "gg-yongin",
+   "name": "용인",
+   "answers": 6,
+   "names": 45
+  },
+  {
+   "slug": "gimhae",
+   "name": "김해",
+   "answers": 6,
+   "names": 57
+  },
+  {
+   "slug": "gumi",
+   "name": "구미",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "gwangju",
+   "name": "광주",
+   "answers": 6,
+   "names": 46
+  },
+  {
+   "slug": "gwangju-sangmu",
+   "name": "상무지구",
+   "answers": 6,
+   "names": 40
+  },
+  {
+   "slug": "iksan",
+   "name": "익산",
+   "answers": 6,
+   "names": 49
+  },
+  {
+   "slug": "incheon",
+   "name": "인천",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "incheon-bupyeong",
+   "name": "부평",
+   "answers": 6,
+   "names": 53
+  },
+  {
+   "slug": "incheon-songdo",
+   "name": "송도",
+   "answers": 6,
+   "names": 52
+  },
+  {
+   "slug": "jeju",
+   "name": "제주",
+   "answers": 6,
+   "names": 63
+  },
+  {
+   "slug": "jeonju",
+   "name": "전주",
+   "answers": 6,
+   "names": 46
+  },
+  {
+   "slug": "jinju",
+   "name": "진주",
+   "answers": 6,
+   "names": 46
+  },
+  {
+   "slug": "mokpo",
+   "name": "목포",
+   "answers": 6,
+   "names": 42
+  },
+  {
+   "slug": "pohang",
+   "name": "포항",
+   "answers": 6,
+   "names": 44
+  },
+  {
+   "slug": "sejong",
+   "name": "세종",
+   "answers": 6,
+   "names": 48
+  },
+  {
+   "slug": "seoul-dobong",
+   "name": "도봉",
+   "answers": 6,
+   "names": 45
+  },
+  {
+   "slug": "seoul-dongdaemun",
+   "name": "청량리",
+   "answers": 6,
+   "names": 43
+  },
+  {
+   "slug": "seoul-dongjak",
+   "name": "사당",
+   "answers": 6,
+   "names": 57
+  },
+  {
+   "slug": "seoul-eunpyeong",
+   "name": "은평",
+   "answers": 6,
+   "names": 45
+  },
+  {
+   "slug": "seoul-gangbuk",
+   "name": "수유",
+   "answers": 6,
+   "names": 55
+  },
+  {
+   "slug": "seoul-gangdong",
+   "name": "강동",
+   "answers": 6,
+   "names": 58
+  },
+  {
+   "slug": "seoul-gangnam",
+   "name": "강남",
+   "answers": 6,
+   "names": 60
+  },
+  {
+   "slug": "seoul-gangseo",
+   "name": "강서",
+   "answers": 6,
+   "names": 36
+  },
+  {
+   "slug": "seoul-geumcheon",
+   "name": "가산",
+   "answers": 6,
+   "names": 38
+  },
+  {
+   "slug": "seoul-guro",
+   "name": "구로",
+   "answers": 6,
+   "names": 47
+  },
+  {
+   "slug": "seoul-gwanak",
+   "name": "신림",
+   "answers": 6,
+   "names": 40
+  },
+  {
+   "slug": "seoul-gwangjin",
+   "name": "건대",
+   "answers": 6,
+   "names": 53
+  },
+  {
+   "slug": "seoul-jongno",
+   "name": "종로",
+   "answers": 6,
+   "names": 59
+  },
+  {
+   "slug": "seoul-jung",
+   "name": "을지로",
+   "answers": 6,
+   "names": 53
+  },
+  {
+   "slug": "seoul-jungnang",
+   "name": "중랑",
+   "answers": 6,
+   "names": 39
+  },
+  {
+   "slug": "seoul-mapo",
+   "name": "마포",
+   "answers": 6,
+   "names": 45
+  },
+  {
+   "slug": "seoul-nowon",
+   "name": "노원",
+   "answers": 6,
+   "names": 42
+  },
+  {
+   "slug": "seoul-seocho",
+   "name": "서초",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "seoul-seodaemun",
+   "name": "신촌",
+   "answers": 6,
+   "names": 36
+  },
+  {
+   "slug": "seoul-seongbuk",
+   "name": "성북",
+   "answers": 6,
+   "names": 44
+  },
+  {
+   "slug": "seoul-seongdong",
+   "name": "성수",
+   "answers": 6,
+   "names": 46
+  },
+  {
+   "slug": "seoul-songpa",
+   "name": "송파",
+   "answers": 6,
+   "names": 52
+  },
+  {
+   "slug": "seoul-yangcheon",
+   "name": "목동",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "seoul-yeongdeungpo",
+   "name": "영등포",
+   "answers": 6,
+   "names": 44
+  },
+  {
+   "slug": "seoul-yongsan",
+   "name": "용산",
+   "answers": 6,
+   "names": 50
+  },
+  {
+   "slug": "suncheon",
+   "name": "순천",
+   "answers": 6,
+   "names": 40
+  },
+  {
+   "slug": "ulsan",
+   "name": "울산",
+   "answers": 6,
+   "names": 46
+  },
+  {
+   "slug": "wonju",
+   "name": "원주",
+   "answers": 6,
+   "names": 52
+  },
+  {
+   "slug": "yangsan",
+   "name": "양산",
+   "answers": 6,
+   "names": 59
+  },
+  {
+   "slug": "yeosu",
+   "name": "여수",
+   "answers": 6,
+   "names": 54
+  }
+ ],
+ "lines": [
+  {
+   "region": "daegu",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **왕거미식당 (동성로)**: 대창구이, 막창 같은 구이류가 있고 주차가 가능합니다. 식신 기준 평점은 3.8입니다.",
+   "yes": [
+    "왕거미식당"
+   ]
+  },
+  {
+   "region": "gwangju",
+   "ai": "Google AI Overviews",
+   "line": "- 송정떡갈비 1호점: 송정동 떡갈비 골목의 대표적인 곳으로, 한돈·한우 떡갈비와 밑반찬·국물 구성을 함께 즐기기 좋습니다. 월~토 09:30~21:30 영업하며(일요일 휴무 확인 필요), 주차 공간이 있습니다.",
+   "yes": [
+    "송정떡갈비 1호점"
+   ]
+  },
+  {
+   "region": "gwangju",
+   "ai": "Naver AI Briefing",
+   "line": "| 뼈요리 | 뼈칼집 첨단본점 | 직화뼈구이, 왕뼈칼국수 | 매콤달콤한 양념과 깊은 국물 맛이 특징이며, 주차장이 편리합니다. |",
+   "yes": [
+    "뼈칼집 첨단본점"
+   ]
+  },
+  {
+   "region": "incheon",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **원조신포닭강정**: 식신 리뷰에서 주차가 가능하고 중구 동인천·차이나타운·월미도 권역에 있다고 소개됩니다. 원조신포닭강정은 현지 맛집 목록에도 꾸준히 오릅니다.",
+   "yes": [
+    "원조신포닭강정"
+   ]
+  },
+  {
+   "region": "incheon",
+   "ai": "Google AI Overviews",
+   "line": "- 인원수 및 방문 시간대 (웨이팅·주차 여부 반영)"
+  },
+  {
+   "region": "sejong",
+   "ai": "Google AI Overviews",
+   "line": "- 면·분식: 장원갑칼국수 세종본점은 5가지 코스 칼국수(11,000원)와 차돌박이 미나리 칼국수(14,500원)가 유명해 가족 모임·무료 주차 위주로 무난하고, 피크 타임엔 대기가 생길 수 있습니다.",
+   "yes": [
+    "장원갑칼국수 세종본점"
+   ]
+  },
+  {
+   "region": "sejong",
+   "ai": "Google AI Overviews",
+   "line": "- 고기·외식: 산장가든은 넓은 매장과 주차가 장점인 가족 외식용이고, (한누리대로 321 1층, 11:00~23:00·라스트오더 21:00, 연중무휴)은 평일 런치 19,900원·디너/주말 21,900원(11세 이상) 등 가성비 고기 뷔페 쪽에 가깝습니다.",
+   "yes": [
+    "산장가든"
+   ]
+  },
+  {
+   "region": "ulsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **삼호돌곱창**: 주차가 비교적 넉넉해서 단체 모임에 좋다고 해요.",
+   "yes": [
+    "삼호돌곱창"
+   ]
+  },
+  {
+   "region": "ulsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **콜프로스터스 본점**: 직접 만든 제빵들로 브루잉, 에스프레소, 빵, 샌드위치를 제공하며, 주차도 편한 편이에요.",
+   "yes": [
+    "콜프로스터스 본점"
+   ]
+  },
+  {
+   "region": "ulsan",
+   "ai": "Google AI Overviews",
+   "line": "브레이크 타임, 정기휴무, 주차 여부는 방문 전 매장에 한 번 더 확인하세요. 전체 순위나 추가 리스트는 다이닝코드 울산 맛집 Top100과 울산 맛집 베스트10 정리글에서 더 볼 수 있어요."
+  },
+  {
+   "region": "asan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **청와삼대 아산점**: 피나클랜드 근처에서 도보로 갈 만한 칼국수집입니다. 사골 육수 칼국수, 도보권·넓은 주차가 특징이고, 영업시간은 매일 10:00~20:00입니다.",
+   "yes": [
+    "청와삼대 아산점"
+   ]
+  },
+  {
+   "region": "busan-haeundae",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **금수복국 해운대본점**: 해운대에서 가장 많이 추천되는 곳입니다. 은복국(기본) 15,000원, 밀복국(기본) 22,000원이며, 카카오맵 기준 주차 가능으로 확인된 곳입니다.",
+   "yes": [
+    "금수복국 해운대본점"
+   ]
+  },
+  {
+   "region": "changwon",
+   "ai": "GPT-6 Luna",
+   "line": "- **마산 오동동 | 오동동 아구할매집** — 마산식 **건아구찜** 먹고 싶을 때. 전용 주차장이 있고, 영업시간은 안내처마다 다를 수 있어 방문 전에 확인해 보세요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=19BXb4EADU1M&utm_source=openai))",
+   "yes": [
+    "오동동 아구할매집"
+   ]
+  },
+  {
+   "region": "changwon",
+   "ai": "GPT-6 Luna",
+   "line": "- **창원 가로수길 | 언양각식당** — **석쇠불고기와 소국밥** 조합 추천. 주소는 성산구 용지로 253-1, 전용 주차장이 있다고 안내돼 있어요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=1DT58XX1cne8&utm_source=openai))",
+   "yes": [
+    "언양각식당"
+   ]
+  },
+  {
+   "region": "changwon",
+   "ai": "Google AI Overviews",
+   "line": "보배아구찜 | 마산합포구 | 건아구찜 | 마산 향토 음식, 공영주차 활용",
+   "yes": [
+    "보배아구찜"
+   ]
+  },
+  {
+   "region": "changwon",
+   "ai": "Naver AI Briefing",
+   "line": "| 양식/이탈리안 | 박말순 레스토랑 | 지역 제철 식재료를 사용하며, 전용 주차장이 있고 데이트 장소로 적합합니다. |",
+   "yes": [
+    "박말순 레스토랑"
+   ]
+  },
+  {
+   "region": "cheonan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **이담원**: 가성비 좋은 한정식집입니다. 점심특선 갈비찜정식 13,000원이고 주차장이 넓어서 주차 하기도 정말 편하고 부모님 모시고 가기 좋다는 후기가 있습니다.",
+   "yes": [
+    "이담원"
+   ]
+  },
+  {
+   "region": "cheonan",
+   "ai": "GPT-6 Luna",
+   "line": "- **돼지갈비·물갈비** — 석산장(문화동). 천안역 쪽 오래된 갈빗집으로, 돼지갈비가 유명해요. 주차 공간이 넉넉하지 않고 수요일 휴무로 안내돼 있으니 확인하고 가세요. ([tour.chungnam.go.kr](https://tour.chungnam.go.kr/prog/rst/kor/sub02_03_02/view.do?rstNo=493&utm_source=openai))"
+  },
+  {
+   "region": "cheonan",
+   "ai": "GPT-6 Luna",
+   "line": "- **푸짐하고 매콤한 고기** — 신사우물갈비 불당본점(불당동). 산더미물갈비가 대표 메뉴고, 주차와 단체 이용도 가능하다고 안내돼 있어요. ([eatrank.co.kr](https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%8B%A0%EC%82%AC%EC%9A%B0%EB%AC%BC%EA%B0%88%EB%B9%84-%EB%B6%88%EB%8B%B9%EB%B3%B8%EC%A0%90?utm_source=openai))",
+   "yes": [
+    "신사우물갈비 불당본점"
+   ]
+  },
+  {
+   "region": "cheonan",
+   "ai": "Google AI Overviews",
+   "line": "- 1인당 예산대 및 주차 필요 여부"
+  },
+  {
+   "region": "cheongju",
+   "ai": "GPT-6 Luna",
+   "line": "- **송탄 우정집(금천동)** — 얼큰한 부대찌개가 당길 때. 금천동 쪽이라 성안길과는 거리가 있고, 주차는 주변 상황을 확인하는 게 좋아요. ([tabling.co.kr](https://www.tabling.co.kr/place/677cd8be66de5f0698950c34?utm_source=openai))"
+  },
+  {
+   "region": "cheongju",
+   "ai": "Google AI Overviews",
+   "line": "더 자세한 현지 후기는 청주 현지인 내돈내산 맛집 모음이나 청주 맛집 탐방 정리, 청주 먹킷리스트 기사에서 확인할 수 있고, 방문 전 영업시간·휴무·주차 여부는 한 번 더 체크하는 게 안전합니다."
+  },
+  {
+   "region": "cheongju",
+   "ai": "Naver AI Briefing",
+   "line": "| 일식/가족모임 | 찬코스 코스 요리 | 넓은 주차장과 100% 프라이빗 단독 룸을 갖춘 곳이 있습니다. |",
+   "yes": [
+    "찬코스"
+   ]
+  },
+  {
+   "region": "chuncheon",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **통나무집닭갈비**: 주차 공간이 넓고 시설이 깔끔해서 단체 모임에 맞는다는 평가가 있습니다. 넓은 주차공간과 쾌적한 시설을 갖추어 단체 모임이 가능한 닭갈비 전문점으로 소개됩니다.",
+   "yes": [
+    "통나무집닭갈비"
+   ]
+  },
+  {
+   "region": "daegu-suseong",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **면장수**: 수성못 근처 국수집이에요. 전용 주차장이 있어 차로 가기 편해요.",
+   "yes": [
+    "면장수"
+   ]
+  },
+  {
+   "region": "daegu-suseong",
+   "ai": "Gemini 3.5 Flash-Lite",
+   "line": "대구의 대표적인 맛집 거기로, 대형 주차 공간을 갖춘 식당이 많아 가족 모임이나 단체 식사로 좋습니다."
+  },
+  {
+   "region": "daegu-suseong",
+   "ai": "GPT-6 Luna",
+   "line": "- **대륙회초밥(들안길)** — 초밥이나 회 코스로 식사하고 싶을 때. 룸과 주차 정보가 안내돼 있어 가족 모임에도 고려할 만해요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=pvIlvh3eWyhi&utm_source=openai))",
+   "yes": [
+    "대륙회초밥(들안길)"
+   ]
+  },
+  {
+   "region": "daegu-suseong",
+   "ai": "Google AI Overviews",
+   "line": "수성구 식당 후기에서는 메뉴 구성의 집중도와 모임·주차 편의성을 함께 따지는 분위기가 많습니다."
+  },
+  {
+   "region": "daejeon-dunsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **칸스테이크하우스**: 격식 있는 코스나 기념일에 어울린다는 평가예요. 주차가 가능한 곳으로 소개돼 있어요.",
+   "yes": [
+    "칸스테이크하우스"
+   ]
+  },
+  {
+   "region": "daejeon-dunsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **둔돈정원**: 셀프바에 채소가 넉넉하고, 지하주차장이 있어 주차가 편해요.",
+   "yes": [
+    "둔돈정원"
+   ]
+  },
+  {
+   "region": "daejeon-dunsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **장원갑칼국수 대전서구점**: 주차 편의성이 좋은 칼국수집으로 소개돼요.",
+   "yes": [
+    "장원갑칼국수 대전서구점"
+   ]
+  },
+  {
+   "region": "daejeon-dunsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **벽돌곱창 시청본점**: 역세권이고 주차 지원이 되는 편이라 회식에 무난해요.",
+   "yes": [
+    "벽돌곱창 시청본점"
+   ]
+  },
+  {
+   "region": "daejeon-dunsan",
+   "ai": "GPT-6 Luna",
+   "line": "여러 메뉴가 나오는 한상·정식 스타일이라 부모님 모시거나 여럿이 식사할 때 잘 맞아요. 지하 주차장도 안내돼 있습니다. ([diningcode.com](https://www.diningcode.com/profile.php?rid=unhYlCg34GzD&utm_source=openai))",
+   "yes": [
+    "담온식당"
+   ]
+  },
+  {
+   "region": "daejeon-dunsan",
+   "ai": "Naver AI Briefing",
+   "line": "*   방문 전에는 영업시간, 브레이크 타임, 주차 가능 여부 등을 전화로 확인하는 것이 가장 정확합니다.[1] [10]"
+  },
+  {
+   "region": "gangneung",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **경포동해횟집**: 대게와 모듬회 코스가 대표 메뉴이고 주차가 가능한 편입니다. 대게+모듬회 코스 (소) 200,000원, 스페셜 회 코스(소) 130,000원으로 확인됩니다.",
+   "yes": [
+    "경포동해횟집"
+   ]
+  },
+  {
+   "region": "gangneung",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **경포대송포횟집**: 회덮밥과 물회로 알려져 있고 카카오맵 기준 주차 가능으로 표시돼 있습니다.",
+   "yes": [
+    "경포대송포횟집"
+   ]
+  },
+  {
+   "region": "gangneung",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **동부감자옹심이**: 순옹심이와 들깨순옹심이가 대표 메뉴이고 주차가 가능합니다.",
+   "yes": [
+    "동부감자옹심이"
+   ]
+  },
+  {
+   "region": "gangneung",
+   "ai": "Google AI Overviews",
+   "line": "동선에 맞춰 선호 메뉴나 방문 시간대(아침·점심·야식), 일행 규모를 알려주시면 주차 여건과 대기 부담을 고려해 코스를 좁혀드릴게요."
+  },
+  {
+   "region": "gg-anyang",
+   "ai": "GPT-6 Luna",
+   "line": "- **생선구이 한식 — 어래소**: 고등어·갈치 등 생선구이와 알탕을 함께 먹고 싶을 때 추천할 만해요. 주차 정보도 안내돼 있어 가족 식사에도 무난해요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=RtVVMSpbiHJK&utm_source=openai))",
+   "yes": [
+    "어래소"
+   ]
+  },
+  {
+   "region": "gg-anyang",
+   "ai": "GPT-6 Luna",
+   "line": "- **데이트·기념일 — 라로타 파스타바**: 파스타 코스 분위기를 원할 때 후보예요. 예약과 주차가 가능하다고 안내돼 있으니 방문 전 예약 여부를 확인해 보세요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=b03rGeQpDqM2&utm_source=openai))",
+   "yes": [
+    "라로타 파스타바"
+   ]
+  },
+  {
+   "region": "gg-anyang",
+   "ai": "Naver AI Briefing",
+   "line": "| 한식/가족모임 | 건강밥상심마니 평촌점 | 해신탕, 백숙, 우대갈비찜, 보리굴비 등 건강식, 지하주차장 이용 가능 |",
+   "yes": [
+    "건강밥상심마니 평촌점"
+   ]
+  },
+  {
+   "region": "gg-anyang",
+   "ai": "Naver AI Briefing",
+   "line": "*   건강밥상심마니 평촌점은 평촌역에서 도보 5분 거리에 위치하며, 예약 시 솥밥을 바로 식사할 수 있고 지하주차장이 편리합니다.[1]",
+   "yes": [
+    "건강밥상심마니 평촌점"
+   ]
+  },
+  {
+   "region": "gg-anyang",
+   "ai": "Naver AI Briefing",
+   "line": "*   신림춘천집 평촌점은 평촌역 1번 출구에서 도보 2분 거리에 있으며, 춘천식 철판닭갈비가 주력 메뉴이고 3시간 무료 주차가 가능합니다.[3]",
+   "yes": [
+    "신림춘천집 평촌점"
+   ]
+  },
+  {
+   "region": "gg-bucheon",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **동남골 (괴안동)**: 베스트 메뉴는 돼지왕갈비이며, 숯불에 직접 구워 먹을 수 있고 뒤편에 주차장이 있습니다. 영업시간은 매일 11:30~22:30입니다.",
+   "yes": [
+    "동남골"
+   ]
+  },
+  {
+   "region": "gg-bucheon",
+   "ai": "Google AI Overviews",
+   "line": "- 이학갈비 중동점: 영양갈비탕과 소·돼지갈비로 알려진 곳으로, 주차와 단체 좌석 여건이 무난해 가족 모임에 쓰기 좋습니다. (경기도 부천시 원미구 석천로110번길 6)",
+   "yes": [
+    "이학갈비 중동점"
+   ]
+  },
+  {
+   "region": "gg-bundang",
+   "ai": "Google AI Overviews",
+   "line": "샤브·스키야키 | 화수목 | 서현역 인근, 주차 가능 | 1인 3~5만 원대, 화 휴무",
+   "yes": [
+    "화수목"
+   ]
+  },
+  {
+   "region": "gg-bundang",
+   "ai": "Google AI Overviews",
+   "line": "원하시는 동네 (서현, 정자, 수내, 판교, 야탑 등), 인원수, 예산대를 알려주시면 주차·예약 조건까지 맞춰서 더 좁혀드릴게요."
+  },
+  {
+   "region": "gg-dongtan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **샤브20 동탄2신도시점**: 좌석이 넓고 장시간 무료 주차가 가능합니다.",
+   "yes": [
+    "샤브20 동탄2신도시점"
+   ]
+  },
+  {
+   "region": "gg-dongtan",
+   "ai": "Google AI Overviews",
+   "line": "- 솔솥 동탄호수공원점: 제철·해산물 솥밥을 내며, 주차 공간이 넉넉하지 않을 수 있어 인근 공영주차장이나 예약 여부를 미리 확인하는 편이 좋습니다."
+  },
+  {
+   "region": "gg-dongtan",
+   "ai": "Google AI Overviews",
+   "line": "실제 방문 후기에서는 웨이팅·주차 같은 현실적인 변수와 함께 메뉴별 호불호가 뚜렷하게 갈립니다."
+  },
+  {
+   "region": "gg-dongtan",
+   "ai": "Google AI Overviews",
+   "line": "- 1인 예산대 및 주차 필요 여부"
+  },
+  {
+   "region": "gg-dongtan",
+   "ai": "Naver AI Briefing",
+   "line": "*   샤브샤브 뷔페인 샤브20 동탄2신도시점은 마라샹궈, 로제마라떡볶이 등 다양한 메뉴와 3시간 무료 주차를 제공합니다.[5]",
+   "yes": [
+    "샤브20 동탄2신도시점"
+   ]
+  },
+  {
+   "region": "gg-gimpo",
+   "ai": "Google AI Overviews",
+   "line": "생선·보양 | 박서방네 코다리 김포본점 | 시래기코다리찜, 코다리강정 | 월 휴무, 주차 가능",
+   "yes": [
+    "박서방네 코다리 김포본점"
+   ]
+  },
+  {
+   "region": "gg-gimpo",
+   "ai": "Google AI Overviews",
+   "line": "장어·꼼장어 | 대머리장어 | 민물장어, 볏짚꼼장어 | 화 휴무, 무료주차",
+   "yes": [
+    "대머리장어"
+   ]
+  },
+  {
+   "region": "gg-gimpo",
+   "ai": "Google AI Overviews",
+   "line": "해산물 | 아구어 구래점 | 순살아구찜, 해물칼국수 | 맵기 조절, 건물 내 주차",
+   "yes": [
+    "아구어 구래점"
+   ]
+  },
+  {
+   "region": "gg-gimpo",
+   "ai": "Google AI Overviews",
+   "line": "- 선호 메뉴나 분위기 (부모님 모임, 데이트, 혼밥, 주차 필수 등)"
+  },
+  {
+   "region": "gg-gimpo",
+   "ai": "Naver AI Briefing",
+   "line": "*   구래동 육고집은 숙성 삼겹살과 목살을 판매하며, 3시간 무료 주차장이 제공되어 방문이 편리합니다.[3]",
+   "yes": [
+    "육고집"
+   ]
+  },
+  {
+   "region": "gg-guri",
+   "ai": "Claude Haiku 5.5",
+   "line": "처음 가신다면 돌다리 곱창골목이나 돌다리집 같은 고기집에서 식사하고, 가드니아 제빵소나 레이지데이즈에서 마무리하는 동선을 추천드려요. 특정 메뉴(고기, 국밥, 면 요리 등)나 주차 여부, 인원수를 알려주시면 더 좁혀서 추천해 드릴게요."
+  },
+  {
+   "region": "gg-guri",
+   "ai": "Google AI Overviews",
+   "line": "- 1인당 예산 또는 주차 필요 여부"
+  },
+  {
+   "region": "gg-gwangmyeong",
+   "ai": "GPT-6 Luna",
+   "line": "갈비나 불고기 먹고 싶을 때 무난해요. 룸 예약이 가능하고 주차·발렛 정보도 있어 가족 모임에 편한 편입니다. ([diningcode.com](https://www.diningcode.com/profile.php?rid=l7UyNIVpdUyU&utm_source=openai))",
+   "yes": [
+    "소들녘 광명점"
+   ]
+  },
+  {
+   "region": "gg-gwangmyeong",
+   "ai": "Naver AI Briefing",
+   "line": "*   광명역 주변에서는 철판쭈꾸미나 다양한 돈가스, 피자 등을 즐길 수 있는 곳들이 있으며, 주차 공간이 넓은 곳들이 있습니다.[2]"
+  },
+  {
+   "region": "gg-gwangmyeong",
+   "ai": "Naver AI Briefing",
+   "line": "*   광명동굴 근처의 중식당들은 평일에도 웨이팅이 있을 정도로 유명하며, 무료 주차 공간이 있는 곳도 있습니다.[3]"
+  },
+  {
+   "region": "gg-hanam",
+   "ai": "Google AI Overviews",
+   "line": "- 만두집 미사점: 자극적이지 않은 만두전골과 해물파전 구성으로 모임이나 식사용으로 무난하게 꼽힙니다. 무료 주차가 가능해 차로 방문하기 편합니다.",
+   "yes": [
+    "만두집 미사점"
+   ]
+  },
+  {
+   "region": "gg-hanam",
+   "ai": "Google AI Overviews",
+   "line": "만두집 미사점 | 만두전골, 해물파전 | 무료 주차, 식사·모임용",
+   "yes": [
+    "만두집 미사점"
+   ]
+  },
+  {
+   "region": "gg-hanam",
+   "ai": "Google AI Overviews",
+   "line": "방문객 후기에서는 음식의 슴슴함·재료 조합과 함께 피크타임 대기 및 주차 여부가 자주 언급됩니다."
+  },
+  {
+   "region": "gg-hanam",
+   "ai": "Google AI Overviews",
+   "line": "- 동행 성격 (혼밥, 가족 외식, 데이트, 주차 필수)"
+  },
+  {
+   "region": "gg-ilsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **토담골**: 가족 모임이나 보양식에 좋고, 룸과 주차 공간이 여유 있다고 합니다.",
+   "yes": [
+    "토담골"
+   ]
+  },
+  {
+   "region": "gg-namyangju",
+   "ai": "GPT-6 Luna",
+   "line": "- **안돈** — 돈카츠 생각날 때. 로스카츠·히레카츠가 대표적이고, 정약용도서관 근처예요. 주차는 다소 불편할 수 있어요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=Gmas6q3o6Fc0&utm_source=openai))"
+  },
+  {
+   "region": "gg-namyangju",
+   "ai": "GPT-6 Luna",
+   "line": "- **순정한우정육식당 다산점** — 고기 외식할 때. 한우 구이와 점심 메뉴를 즐길 수 있고, 주차·예약 정보도 등록돼 있어요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=9eoXwKUtaJrX&utm_source=openai))",
+   "yes": [
+    "순정한우정육식당 다산점"
+   ]
+  },
+  {
+   "region": "gg-namyangju",
+   "ai": "Google AI Overviews",
+   "line": "- 다산각: 짜장·짬뽕·탕수육 중심의 중식당으로, 건물 내 주차와 태블릿 주문을 지원해 깔끔하게 한 끼 하기 좋아요.",
+   "yes": [
+    "다산각"
+   ]
+  },
+  {
+   "region": "gg-namyangju",
+   "ai": "Google AI Overviews",
+   "line": "- 라키 다산점: 카츠·돈까스 및 냉모밀 조합으로 꼽히는 곳으로, 주차 여건은 미리 확인하는 게 좋아요."
+  },
+  {
+   "region": "gg-namyangju",
+   "ai": "Google AI Overviews",
+   "line": "중식 | 다산각 | 담백한 중식, 건물 주차",
+   "yes": [
+    "다산각"
+   ]
+  },
+  {
+   "region": "gg-namyangju",
+   "ai": "Google AI Overviews",
+   "line": "방문 전 영업시간·브레이크타임·주차 등록 여부는 매장별 안내로 한 번 더 확인해 보세요. 더 자세한 후기나 모음은 다산동 맛집 리스트 블로그나 다산신도시 맛집 Top100에서도 비교할 수 있어요."
+  },
+  {
+   "region": "gg-paju",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **임창정 세겹살 파주야당점**: 냉동 삼겹살집으로, 반찬과 고기 모두 만족도가 높다는 평이 있습니다. 주차가 가능하고 반려견 동반도 됩니다. 주차가능, 애견동반가능 영업시간 : 매일 14:30 ~ 00:30 (라스트오더 23:10)",
+   "yes": [
+    "임창정 세겹살 파주야당점"
+   ]
+  },
+  {
+   "region": "gg-paju",
+   "ai": "Google AI Overviews",
+   "line": "- 오백년누룽지백숙: 누룽지 찹쌀이 들어간 닭죽과 닭백숙 조합으로 유명하며, 보통 10:00~21:00 운영·매장 앞 무료 주차 정보가 안내됩니다.",
+   "yes": [
+    "오백년누룽지백숙"
+   ]
+  },
+  {
+   "region": "gg-paju",
+   "ai": "Google AI Overviews",
+   "line": "오백년누룽지백숙 | 누룽지닭백숙, 막국수 | 10:00~21:00, 매장 앞 주차 안내 | 든든한 몸보신",
+   "yes": [
+    "오백년누룽지백숙"
+   ]
+  },
+  {
+   "region": "gg-paju",
+   "ai": "Google AI Overviews",
+   "line": "※ 영업시간·브레이크 타임·주차 여부는 매장 사정과 요일(특히 주말)에 따라 달라질 수 있으니 출발 전 확인하는 편이 안전합니다. 더 많은 순위 비교는 다이닝코드 파주 맛집 Top100이나 트립어드바이저 파주 음식점 순위도 참고할 수 있습니다."
+  },
+  {
+   "region": "gg-pyeongtaek",
+   "ai": "GPT-6 Luna",
+   "line": "평소와 다른 메뉴가 당기면 좋은 선택. 커리와 난을 함께 시켜 나눠 먹기 좋고, 국제중앙시장 공영주차장을 이용할 수 있어요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=J7IwLMexHu7a&utm_source=openai))",
+   "yes": [
+    "난커리"
+   ]
+  },
+  {
+   "region": "gg-pyeongtaek",
+   "ai": "GPT-6 Luna",
+   "line": "든든한 한식 한 끼를 원할 때 추천해요. 생감자전도 인기 메뉴이고, 매장 앞 주차가 가능하다고 안내돼 있어요. 평택시 고덕면 방축3길 73. ([diningcode.com](https://www.diningcode.com/profile.php?rid=s9begVqKHQMn&utm_source=openai))",
+   "yes": [
+    "일등시골집 고덕직영점"
+   ]
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "GPT-6 Luna",
+   "line": "- **든든한 한식 뷔페식:** 소풍 — 곤드레밥과 여러 반찬을 즐기고 싶을 때, 주차 편한 물왕호수 식당을 찾을 때 추천해요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=FJGU6ZF24KJ0&utm_source=openai))",
+   "yes": [
+    "소풍"
+   ]
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Google AI Overviews",
+   "line": "- 본가 만두전골전문점 물왕저수지: 물왕저수지 쪽 만두전골 맛집으로 가족 외식이나 주차 편한 곳 찾을 때 무난해요.",
+   "yes": [
+    "본가 만두전골전문점 물왕저수지"
+   ]
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Google AI Overviews",
+   "line": "가족·주차 | 본가 만두전골전문점 물왕저수지 | 넓은 주차·전골 중심",
+   "yes": [
+    "본가 만두전골전문점 물왕저수지"
+   ]
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Google AI Overviews",
+   "line": "실제 방문 후기에서는 주차 편의성, 국물·고기 퀄리티, 그리고 겨울철 제철 메뉴 만족도가 자주 거론돼요."
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Google AI Overviews",
+   "line": "“주차: 가게 앞에 50~60대 들어가는 전용주차장이 있고, 픽크타임엔 주차요뭔이 차량 인도를 해주십니다. 굴림만두는 만두...”"
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Google AI Overviews",
+   "line": "※ 브레이크 타임·휴무일·주차 여부는 변동될 수 있으니 출발 전에 한 번 더 확인해 보세요."
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Naver AI Briefing",
+   "line": "| 낙지 전문점 | 돌판낙지 비빔밥 | 물왕저수지 근처에 있으며, 전용 주차장이 마련되어 있습니다. |",
+   "yes": [
+    "맵시낙지 물왕저수지 본점"
+   ]
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Naver AI Briefing",
+   "line": "*   맵시낙지 물왕저수지 본점은 물왕저수지 대로변에 있으며, 전용 주차장이 22대 마련되어 있습니다.[4]",
+   "yes": [
+    "맵시낙지 물왕저수지 본점"
+   ]
+  },
+  {
+   "region": "gg-siheung",
+   "ai": "Naver AI Briefing",
+   "line": "*   오월얼크니손칼국수는 물왕저수지 근처에서 샤브샤브와 자가제면 칼국수를 즐길 수 있으며, 주차 공간이 넓습니다.[8]",
+   "yes": [
+    "오월얼크니손칼국수"
+   ]
+  },
+  {
+   "region": "gg-suwon",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **존앤진 피자펍(행궁동)**: 하프앤하프 피자로 유명하고, 매일 11:30~22:00에 영업해요 (주차 불가)."
+  },
+  {
+   "region": "gg-suwon",
+   "ai": "Google AI Overviews",
+   "line": "“50년 노포지만 깔끔한 내부와 주차 시설을 갖췄다. 넓은 매장은 차분한 분위기의 중국풍 인테리어로 꾸며졌다.”"
+  },
+  {
+   "region": "gg-uijeongbu",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **락궁 신시가지점**: 의정부 신시가지에서 오랫동안 사랑받고 있는 중식당입니다. 영업시간은 매일 11:00~22:30이고, 가게 앞 무료 주차가 가능합니다.",
+   "yes": [
+    "락궁 신시가지점"
+   ]
+  },
+  {
+   "region": "gg-uijeongbu",
+   "ai": "Google AI Overviews",
+   "line": "- 주차 필요 여부나 선호 분위기 (혼밥, 가족외식, 데이트)"
+  },
+  {
+   "region": "gumi",
+   "ai": "Google AI Overviews",
+   "line": "※ 영업시간과 브레이크타임, 주차 여부는 변동될 수 있으니 방문 전 전화 확인을 권장합니다."
+  },
+  {
+   "region": "gwangju-sangmu",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **가화원**: 한우 전문점으로, 전용 주차장이 넓어 차를 가져가기 편합니다.",
+   "yes": [
+    "가화원"
+   ]
+  },
+  {
+   "region": "gwangju-sangmu",
+   "ai": "GPT-6 Luna",
+   "line": "- **회·가족 모임** — **해산 상무지구 본점**: 사시미 코스와 점심 정식이 있고, 룸 좌석과 주차 지원이 있어 모임 장소로 괜찮아 보여요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=6a4ez2srISSf&utm_source=openai))",
+   "yes": [
+    "해산 상무지구 본점"
+   ]
+  },
+  {
+   "region": "gwangju-sangmu",
+   "ai": "Google AI Overviews",
+   "line": "- 1인당 예산 및 주차 필요 여부"
+  },
+  {
+   "region": "iksan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **솝리칼국수**: 바지락칼국수와 겉절이로 알려져 있고, 바지락칼국수 1인분이 10,000원입니다. 주차도 넉넉한 편입니다.",
+   "yes": [
+    "솝리칼국수"
+   ]
+  },
+  {
+   "region": "iksan",
+   "ai": "Google AI Overviews",
+   "line": "“주차: 근처 공영주차장이나 경찰서에 주차하세요. 골목은 보통 자리 없습니다. 예약: 테이블링? 있는 듯 해요. 줄서기: 웨이팅...”"
+  },
+  {
+   "region": "incheon-bupyeong",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **미담**: 간짜장이 맛있는 중화요리 전문점이며, 전용 주차장이 있어 주차가 편하다는 후기가 많습니다.",
+   "yes": [
+    "미담"
+   ]
+  },
+  {
+   "region": "incheon-bupyeong",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **베이지가든**: 모던 캐주얼 다이닝 분위기의 파스타집으로, 코아타운 공영주차장을 이용할 수 있습니다.",
+   "yes": [
+    "베이지가든"
+   ]
+  },
+  {
+   "region": "incheon-bupyeong",
+   "ai": "Google AI Overviews",
+   "line": "- 세밀 부평구청: 순살감자탕과 돈카츠 조합, 얼큰육면 등으로 캐주얼하게 즐기기 좋고 혼밥·주차 수요도 언급됩니다."
+  },
+  {
+   "region": "incheon-bupyeong",
+   "ai": "Google AI Overviews",
+   "line": "- 세븐스플로어 부평 — 파스타·피자 위주의 양식당으로 블루리본 이력과 주차 안내가 함께 언급됩니다.",
+   "yes": [
+    "세븐스플로어 부평"
+   ]
+  },
+  {
+   "region": "incheon-bupyeong",
+   "ai": "Google AI Overviews",
+   "line": "- 1인 예산 및 주차 필요 여부"
+  },
+  {
+   "region": "incheon-bupyeong",
+   "ai": "Naver AI Briefing",
+   "line": "| 해장국 | 양평신내서울해장국 부평직영점 | 건더기가 많고 주차 공간이 넉넉하며, 해장국과 해내탕을 추천합니다. |",
+   "yes": [
+    "양평신내서울해장국 부평직영점"
+   ]
+  },
+  {
+   "region": "incheon-songdo",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **돈포레스트 송도타임스페이스점**: 단체 회식과 넉넉한 주차를 원하면 고려해 볼 만합니다.",
+   "yes": [
+    "돈포레스트 송도타임스페이스점"
+   ]
+  },
+  {
+   "region": "incheon-songdo",
+   "ai": "Google AI Overviews",
+   "line": "참고로 송도 맛집 10곳 비교 가이드에서 대표 메뉴와 위치 표를 한 번 더 대조해 볼 수 있고, 영업시간·브레이크타임·주차 여부는 방문 전에 한 번 확인하는 게 안전해요."
+  },
+  {
+   "region": "mokpo",
+   "ai": "Google AI Overviews",
+   "line": "- 독천식당 (호남로) — 평점 3.7/5 (리뷰 2,199개). 목포 낙지탕탕이·연포탕·낙지비빔밥(15,000원) 등 접근성이 좋고 주차가 편한 편입니다. 매일 11:00~15:00, 17:00~21:00 운영.",
+   "yes": [
+    "독천식당"
+   ]
+  },
+  {
+   "region": "mokpo",
+   "ai": "Google AI Overviews",
+   "line": "원하시는 동선이나 구역 (목포역·근대역사관, 평화광장, 하당 등), 인원수, 1인 예산을 알려주시면 웨이팅과 주차까지 고려한 맞춤 코스로 추려드릴게요."
+  },
+  {
+   "region": "seoul-dobong",
+   "ai": "GPT-6 Luna",
+   "line": "- **소곱창 한잔** — **삼오곱창**: 도봉역 근처 노포 분위기의 곱창집. 주차는 불편할 수 있어 대중교통이 편해요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=oQoqyNCC4VhO&utm_source=openai))"
+  },
+  {
+   "region": "seoul-dobong",
+   "ai": "GPT-6 Luna",
+   "line": "- **갈비탕·한우, 모임 식사** — **하누소 창동본점**: 갈비탕부터 한우구이까지 있고 룸·주차 정보가 안내돼 있어 가족 모임에 잘 맞아요. ([hanuso.co.kr](https://hanuso.co.kr/?utm_source=openai))",
+   "yes": [
+    "하누소 창동본점"
+   ]
+  },
+  {
+   "region": "seoul-dongdaemun",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **경동연탄돼지갈비**: 연탄불에 구운 돼지갈비가 대표 메뉴이고, 주차 편하고 든든한 고기를 찾는 분께 맞습니다. 자차 방문에도 무난합니다.",
+   "yes": [
+    "경동연탄돼지갈비"
+   ]
+  },
+  {
+   "region": "seoul-dongdaemun",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **오늘은해물찜 손칼국수 답십리점**: 해물찜과 칼국수를 함께 즐길 수 있고, 건물 옆 주차가 가능해 해물을 좋아하는 일행과 가기 좋습니다.",
+   "yes": [
+    "오늘은해물찜 손칼국수 답십리점"
+   ]
+  },
+  {
+   "region": "seoul-dongdaemun",
+   "ai": "Claude Haiku 5.5",
+   "line": "원하시는 상황(데이트, 혼밥, 회식, 주차 필요 여부 등)과 인원수를 알려주시면 더 좁혀서 추천해 드릴게요."
+  },
+  {
+   "region": "seoul-dongdaemun",
+   "ai": "Google AI Overviews",
+   "line": "- 선호 가격대 또는 주차 필요 여부"
+  },
+  {
+   "region": "seoul-dongjak",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **두리닭발**: 국물닭발이 맛있는 곳으로 소개되며, 무뼈닭발도 인기 메뉴입니다. 주차와 포장, 배달이 가능합니다.",
+   "yes": [
+    "두리닭발"
+   ]
+  },
+  {
+   "region": "seoul-eunpyeong",
+   "ai": "Google AI Overviews",
+   "line": "- 만포면옥 본점 (갈현동): 평양냉면·녹두전 계열 백년가게로, 주차 여건은 현장 확인이 필요합니다."
+  },
+  {
+   "region": "seoul-gangbuk",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **수유라멘**: 식사 중 무료주차가 된다는 점이 장점이에요.",
+   "yes": [
+    "수유라멘"
+   ]
+  },
+  {
+   "region": "seoul-gangbuk",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **서당골 수유본점**: 단체석과 전용 주차가 있어 가족 외식에 맞습니다.",
+   "yes": [
+    "서당골 수유본점"
+   ]
+  },
+  {
+   "region": "seoul-gangdong",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **경송 (천호본점 등):** 2026년 추천 목록 맨 위에 올라 있고, 경송마늘갈비 21,000원이 대표 메뉴로 소개돼 있어요. 카카오맵 기준 주차가 가능한 곳으로 확인됩니다.",
+   "yes": [
+    "경송"
+   ]
+  },
+  {
+   "region": "seoul-gangdong",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **포앤박 베트남강동쌀국수:** 아이 동반이나 주차가 필요할 때 고려해 볼 만합니다.",
+   "yes": [
+    "포앤박 베트남강동쌀국수"
+   ]
+  },
+  {
+   "region": "seoul-gangdong",
+   "ai": "Gemini 3.5 Flash-Lite",
+   "line": "* 천호역·로데오거리나 성내동즈트리트(올림픽공원역 인근)는 주차가 협소한 곳이 많으므로, 대중공업이나 인근 공영주차장을 미리 확인하고 가시는 것을 추천합니다."
+  },
+  {
+   "region": "seoul-gangdong",
+   "ai": "GPT-6 Luna",
+   "line": "- **상일역｜고덕숲 정원** — 쭈꾸미나 털레기수제비 같은 한식 메뉴가 있고, 주차·좌석 여건을 찾는 가족 외식에도 후보로 좋아요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=NLaTusM50Rpo&utm_source=openai))",
+   "yes": [
+    "고덕숲 정원"
+   ]
+  },
+  {
+   "region": "seoul-gangdong",
+   "ai": "Google AI Overviews",
+   "line": "한식·보양 | 보돌미역 강동ECT점 | 미역국·석쇠불고기, 무료 주차 지원 | 현장 확인 권장",
+   "yes": [
+    "보돌미역 강동ECT점"
+   ]
+  },
+  {
+   "region": "seoul-gangdong",
+   "ai": "Google AI Overviews",
+   "line": "※ 영업시간·브레이크타임·주차 여부는 방문 전 매장이나 지도 앱에서 한 번 더 확인하시는 게 안전해요."
+  },
+  {
+   "region": "seoul-gangdong",
+   "ai": "Google AI Overviews",
+   "line": "- 예산·주차 여부 (1인 예산, 주차 가능 여부)"
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **태양곱창 신논현점**: 돼지곱창전골과 치즈감자전이 대표 메뉴이고 주차가 가능합니다. 태양곱창 신논현점곱창,막창 | 돼지곱창전골(대) 45,000원치즈감자전 15,000원 | 603건네이버 방문자 | 가능 | 월 10:00 ~ 22:00",
+   "yes": [
+    "태양곱창 신논현점"
+   ]
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **강남진해장**: 해장국과 곱창전골을 파는 곳으로, 주차가 가능합니다. 강남진해장 *주차* 양선지해장국, 곱창전골, 양지내장탕, 사골곰탕",
+   "yes": [
+    "강남진해장"
+   ]
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **중화객잔 강남점**: 룸이 있고 주차가 편해 회식에 좋다는 평가가 있습니다. 룸·주차로 회식 편한 중식 → 중화객잔수 강남점",
+   "yes": [
+    "중화객잔 강남점"
+   ]
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Claude Haiku 5.5",
+   "line": "- 2026년 기준 상위 10곳을 주차, 영업시간, 메뉴 가격과 함께 비교한 자료가 있습니다. 강남 맛집 추천 10곳은 땀땀 본점, 농민백암순대 강남직영점, 태양곱창 신논현점, 동어동락 삼성본점"
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Google AI Overviews",
+   "line": "- 을지다락 강남역 레스토랑: 오므라이스·파스타·가츠산도 위주로 데이트·모임 무난. 매일 11:30~21:15이며 주차는 협소한 편입니다."
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Google AI Overviews",
+   "line": "식당명 | 대표 가격대 | 주차/운영 특징"
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Google AI Overviews",
+   "line": "을지다락 강남역 레스토랑 | 1만~2만 원대 | 브레이크 타임 없음·주차 불편"
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Google AI Overviews",
+   "line": "치솟 역삼본점 | 2만~3만 원대 | 무료 주차·평일/토 운영",
+   "yes": [
+    "치솟 역삼본점"
+   ]
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Google AI Overviews",
+   "line": "마노디셰프 강남점 | 2만~7만 원대 | 주차 가능·예약 권장",
+   "yes": [
+    "마노디셰프 강남점"
+   ]
+  },
+  {
+   "region": "seoul-gangnam",
+   "ai": "Google AI Overviews",
+   "line": "동화고옥 The ROOM 강남점 | 10만 원대+ | 룸 중심·주차 가능",
+   "yes": [
+    "동화고옥 The ROOM 강남점"
+   ]
+  },
+  {
+   "region": "seoul-gangseo",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **조연탄**: 제주 돼지 껍질이 붙은 메뉴가 특징이라고 소개되어 있어요. 제주 먹고기 (200g) 17,000원, 제주 껍데기 (200g) 10,000원이고, 주차는 어렵습니다."
+  },
+  {
+   "region": "seoul-gangseo",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **1982논현황소곱창**: 모둠한판(1인) 28,000원, 주차가 가능한 편이에요.",
+   "yes": [
+    "1982논현황소곱창"
+   ]
+  },
+  {
+   "region": "seoul-gangseo",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **원조나주곰탕**: 나주곰탕 13,000원이며 주차가 가능합니다.",
+   "yes": [
+    "원조나주곰탕"
+   ]
+  },
+  {
+   "region": "seoul-gangseo",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **발산삼계탕**: 삼계탕 전문점으로, 발산삼계탕 19,000원이고 주차가 가능해요.",
+   "yes": [
+    "발산삼계탕"
+   ]
+  },
+  {
+   "region": "seoul-gangseo",
+   "ai": "Claude Haiku 5.5",
+   "line": "참고로 영업시간, 메뉴 가격, 주차 여부는 자주 바뀌니 방문 전에 카카오맵이나 네이버 지도에서 한 번 더 확인하시는 걸 권해요. 원하시는 음식 종류(고기, 국밥, 데이트 등)나 인원, 예산을 알려주시면 더 맞춤으로 골라 드릴게요."
+  },
+  {
+   "region": "seoul-gangseo",
+   "ai": "Naver AI Briefing",
+   "line": "| 곱창/육류 | 발산한우진곱창 | 모듬구이, 소곱창 등이 있으며, 볶음밥과 함께 즐기기 좋고 주차장이 있습니다. |",
+   "yes": [
+    "발산한우진곱창"
+   ]
+  },
+  {
+   "region": "seoul-geumcheon",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **가산물갈비&즉석소불고기**: 1982년에 문을 연 오래된 식당이에요. 대표메뉴는 산더미물갈비이고, 영업시간은 11:00~22:00(15:00~16:30 브레이크타임)입니다. 건물 주차를 지원해서 단체 모임에도 쓰기 좋다고 소개됩니다(푸짐한 한상·주차 지원이 필요한 모임).",
+   "yes": [
+    "가산물갈비&즉석소불고기"
+   ]
+  },
+  {
+   "region": "seoul-geumcheon",
+   "ai": "Google AI Overviews",
+   "line": "- 최우영고기야: 소갈비살·생등심부터 쌈밥류까지 구성되어 있고, 후기 기준 주차·콜키지 혜택 언급이 많아 모임 후보로 자주 거론됩니다. (서울 금천구 가산동 32-50 1층)",
+   "yes": [
+    "최우영고기야"
+   ]
+  },
+  {
+   "region": "seoul-geumcheon",
+   "ai": "Google AI Overviews",
+   "line": "- 선호 메뉴 또는 주차 필요 여부"
+  },
+  {
+   "region": "seoul-gwanak",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **오마카세 오사이초밥 신림점**: 주차와 콜키지 같은 편의 시설이 잘 갖춰져 있다는 평입니다.",
+   "yes": [
+    "오마카세 오사이초밥 신림점"
+   ]
+  },
+  {
+   "region": "seoul-gwanak",
+   "ai": "Google AI Overviews",
+   "line": "- 모임·주차 편의: 아리차이 신림점 — 딤섬과 중식 요리를 함께 즐기기 좋고, 신림역 인근에서 좌석·주차 여건을 따지는 모임에 자주 거론됩니다.",
+   "yes": [
+    "아리차이 신림점"
+   ]
+  },
+  {
+   "region": "seoul-gwanak",
+   "ai": "Google AI Overviews",
+   "line": "- 방문 시간대 및 주차 필요 여부"
+  },
+  {
+   "region": "seoul-gwangjin",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **송림식당**: 돼지불백으로 유명한 가성비 고깃집입니다. 주차 공간도 넓은 편이라고 합니다.",
+   "yes": [
+    "송림식당"
+   ]
+  },
+  {
+   "region": "seoul-jongno",
+   "ai": "Claude Haiku 5.5",
+   "line": "- 핏제리아오, 순대실록 대학로본점, 뼈탄집, 부촌육회, 칸다소바 혜화점, 자하손만두, 샤오바오우육면 종로본점, 이문설농탕, 도마유즈라멘, 나누미떡볶이 성대본점이 대표 10곳으로 꼽혔습니다. 메뉴와 가격, 주차, 영업시간은 아래 비교표에 정리했습니다."
+  },
+  {
+   "region": "seoul-jongno",
+   "ai": "Claude Haiku 5.5",
+   "line": "- 카카오맵 기준 주차 가능으로 확인된 곳은 핏제리아오, 순대실록 대학로본점, 자하손만두, 도마유즈라멘입니다.",
+   "yes": [
+    "핏제리아오",
+    "순대실록 대학로본점",
+    "자하손만두",
+    "도마유즈라멘"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **명태공 성산본점**: 마구조합 근처 마포구청역 부근에서 매콤한 명태조림과 보쌈으로 유명합니다. 매장 전용 주차장은 없습니다."
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **규도 공덕본점**: 1인도 부담 없는 정식 구성과 주차 지원이 장점입니다.",
+   "yes": [
+    "규도 공덕본점"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "- 고기꾼김춘배 공덕직영점: 매일 11:30~23:00 영업하며 특목살 17,000원, 가브리살 22,000원 수준입니다. 경의선숲길 인근이라 모임·가족 외식 모두 편하고 무료 주차가 지원됩니다.",
+   "yes": [
+    "고기꾼김춘배 공덕직영점"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "- 김숙성 마포역점: 월·금 13:30~익일 01:00, 토·일 12:30~익일 01:00 운영하며 삼겹살·특목살 17,000원대입니다. 늦은 시간까지 영업해 저녁 이후 방문하기 좋고 주차는 유료입니다.",
+   "yes": [
+    "김숙성 마포역점"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "- 모연 마포본점: 화·금 11:30~15:00·17:00~21:50, 토 11:30~15:00·17:00~21:30(2027-01-01 휴무)이며 룸 중심의 한우 다이닝입니다. 접대·기념일에 적합하고 발렛파킹(3,000원)이 안내됩니다.",
+   "yes": [
+    "모연 마포본점"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "- 마포옥 한우양지설렁탕: 월·금 07:00~21:00, 토·일 07:00~17:00 운영하며 양지탕 19,000원대입니다. 이른 아침 식사나 해장에 좋고 주차 공간이 협소하거나 유료일 수 있습니다.",
+   "yes": [
+    "마포옥 한우양지설렁탕"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "- 마포양지설렁탕: 매일 07:00~20:50 영업하며 (특)설렁탕 18,000원, 도가니탕 25,000원대입니다. 김치·깍두기 조합이 좋고 무료 주차가 가능합니다.",
+   "yes": [
+    "마포양지설렁탕"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "- 옥동식 서교점: 평일 11:00~15:00·17:00~22:00, 주말 11:00~20:30 영업하며 돼지곰탕 위주의 단출한 메뉴입니다. 예약 없이 대기하는 경우가 많고 주차는 불편한 편입니다."
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "고기꾼김춘배 공덕직영점 | 염리동 | 3만~7만원대 | 매일 11:30~23:00 | 무료 주차",
+   "yes": [
+    "고기꾼김춘배 공덕직영점"
+   ]
+  },
+  {
+   "region": "seoul-mapo",
+   "ai": "Google AI Overviews",
+   "line": "마포양지설렁탕 | 새창로 | 1만~2만원대 | 매일 07:00~20:50 | 아침 식사·무료 주차",
+   "yes": [
+    "마포양지설렁탕"
+   ]
+  },
+  {
+   "region": "seoul-nowon",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **예향정 노원점**: 직화두루치기가 대표 메뉴이고, 네이버 방문자 리뷰가 5,812건으로 많으며 주차도 가능합니다.",
+   "yes": [
+    "예향정 노원점"
+   ]
+  },
+  {
+   "region": "seoul-nowon",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **무명칼국수**: 닭칼국수가 대표 메뉴입니다(9,000원, 주차 불가)."
+  },
+  {
+   "region": "seoul-seocho",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **임병주 산동칼국수**: 칼국수 계열이며, 방문자 리뷰가 5천 건이 넘어 검증된 편입니다. 주차도 가능합니다. (산동칼국수 12,000원, 평양왕만두 12,000원, 네이버 방문자 리뷰 5,724건)",
+   "yes": [
+    "임병주 산동칼국수"
+   ]
+  },
+  {
+   "region": "seoul-seongbuk",
+   "ai": "Claude Haiku 5.5",
+   "line": "**가족 외식·주차가 편할 때**"
+  },
+  {
+   "region": "seoul-seongbuk",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **매드포갈릭 현대미아점**: 현대백화점 미아점 9층 식당가에 있으며 스테이크와 파스타를 즐길 수 있습니다. 주차 편의성이 좋다는 평가가 있습니다.",
+   "yes": [
+    "매드포갈릭 현대미아점"
+   ]
+  },
+  {
+   "region": "seoul-seongbuk",
+   "ai": "Google AI Overviews",
+   "line": "- 쌍다리돼지불백 본점: 연탄불 향이 살아 있는 돼지불백과 쌈 채소, 낙지볶음으로 유명한 기사식당 스타일 맛집입니다. 평점 4.0(1,413명), 주소는 서울특별시 성북구 성북로23길 4이며 주차 공간이 비교적 넉넉한 편입니다.",
+   "yes": [
+    "쌍다리돼지불백 본점"
+   ]
+  },
+  {
+   "region": "seoul-seongbuk",
+   "ai": "Naver AI Briefing",
+   "line": "| 한우설렁탕 | 설렁탕, 갈비탕 | 룸이 마련된 곳으로 가족 외식에 용이하며 주차 공간이 있음 |",
+   "yes": [
+    "한우설렁탕"
+   ]
+  },
+  {
+   "region": "seoul-songpa",
+   "ai": "Google AI Overviews",
+   "line": "- 함경도찹쌀순대: 회전율이 빠른 24시간 순대국집으로 혼밥·해장·단체 식사에 무난 (송파대로28길 32, 주차 가능)",
+   "yes": [
+    "함경도찹쌀순대"
+   ]
+  },
+  {
+   "region": "seoul-songpa",
+   "ai": "Google AI Overviews",
+   "line": "- 유천냉면 본점: 물냉면 12,000원·비빔냉면 13,000원, 넓은 매장과 주차 공간으로 가족·모임에 적합 (강동대로3길 22, 월요일 휴무)",
+   "yes": [
+    "유천냉면 본점"
+   ]
+  },
+  {
+   "region": "seoul-yangcheon",
+   "ai": "GPT-6 Luna",
+   "line": "- **가족 외식·고기:** **삼숙이갈비 목동점** — 목동역 근처 돼지갈비집. 주차가 가능하다고 안내돼 있어 차로 갈 때 후보로 좋아요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=iYzGCIGudNMQ&utm_source=openai))",
+   "yes": [
+    "삼숙이갈비 목동점"
+   ]
+  },
+  {
+   "region": "seoul-yangcheon",
+   "ai": "GPT-6 Luna",
+   "line": "- **분위기 있는 데이트:** **진동** — 오목교역 근처 파스타·이탈리안 요리집. 주차 정보와 콜키지 가능 여부도 안내돼 있어요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=hUI2cPwO8lID&utm_source=openai))",
+   "yes": [
+    "진동"
+   ]
+  },
+  {
+   "region": "seoul-yangcheon",
+   "ai": "GPT-6 Luna",
+   "line": "- **해산물에 한잔:** **어부블루스 목동** — 숙성회가 대표 메뉴인 오목교역 인근 식당. 전용 주차장은 없다고 하니 대중교통이 편해요. ([diningcode.com](https://www.diningcode.com/profile.php?rid=CH9pXPMlSJjf&utm_source=openai))"
+  },
+  {
+   "region": "seoul-yangcheon",
+   "ai": "Google AI Overviews",
+   "line": "오목집 목동본점 | 막국수 7,000원, 족발·전골류 | 4.2 | 파라곤 지하, 주차·포장 무난",
+   "yes": [
+    "오목집 목동본점"
+   ]
+  },
+  {
+   "region": "seoul-yangcheon",
+   "ai": "Naver AI Briefing",
+   "line": "*   방문 전 영업시간 및 휴무일, 주차 가능 여부를 지도 앱이나 공식 채널을 통해 확인하는 것이 좋습니다.[10]"
+  },
+  {
+   "region": "seoul-yongsan",
+   "ai": "Claude Haiku 5.5",
+   "line": "- **광천옥**: 돼지 특수부위 요리가 유명하며, 신용산역이나 삼각지역 공용주차장을 이용할 수 있습니다. (서울 용산구 한강대로40길 15)",
+   "yes": [
+    "광천옥"
+   ]
+  },
+  {
+   "region": "suncheon",
+   "ai": "Google AI Overviews",
+   "line": "국밥 | 건봉국밥 | 국밥, 1인 세트(순대·수육) | 연중무휴, 주차는 인근 공영주차장 이용",
+   "yes": [
+    "건봉국밥"
+   ]
+  },
+  {
+   "region": "yeosu",
+   "ai": "Google AI Overviews",
+   "line": "게장·정식 | 꽃돌게장1번가 | 꽃게정식, 왕꽃게정식 | 30,000~50,000원 | 4.3 (4,324) | 넓은 좌석·주차, 돌게장 셀프바",
+   "yes": [
+    "꽃돌게장1번가"
+   ]
+  },
+  {
+   "region": "yeosu",
+   "ai": "Google AI Overviews",
+   "line": "오션뷰·가족 | 바다식탁 | 해산물 카레·파스타, 갓김치볶음밥 | 20,000~30,000원 | 4.1 (322) | 고소동 벽화마을 인근, 주차 협소"
+  },
+  {
+   "region": "yeosu",
+   "ai": "Google AI Overviews",
+   "line": "- 강점: 꽃게정식(1인 39,000원), 왕꽃게정식(50,000원) 등 정식 구성과 돌게장·갓김치 셀프바, 넉넉한 주차·좌석 규모가 장점입니다.",
+   "yes": [
+    "꽃돌게장1번가"
+   ]
+  },
+  {
+   "region": "yeosu",
+   "ai": "Google AI Overviews",
+   "line": "- 참고: 골목·주차 여건이 넉넉하지 않으니 인근 공영주차장이나 도보 동선을 먼저 잡는 편이 좋습니다."
+  }
+ ]
+}

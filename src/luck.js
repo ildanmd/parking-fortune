@@ -34,11 +34,14 @@ export function dayPillar(date) {
   const n = mod(Math.round((utc(date) - Date.UTC(1992, 9, 24)) / DAY_MS) + 9, 60);
   const stem = n % 10;
   const branch = n % 12;
-  return { name: STEMS[stem] + BRANCHES[branch], stem, branch, element: Math.floor(stem / 2) };
+  return { name: STEMS[stem] + BRANCHES[branch], order: n, stem, branch, element: Math.floor(stem / 2) };
 }
 
-/** 오늘 기운과 내 기운을 견주어 갈 방향 번호를 얻는다 */
-export const directionOf = (today, me) => mod(2 * me - today, 5);
+/** 갈 방향 번호. 오늘 간지의 차례(60갑자)와 내 기운으로 정해서 방향이 날마다 바뀌고, 같은 날 다섯 기운은 서로 다르다 */
+export const directionOf = (order, me) => mod(2 * me - order, 5);
+export const addDays = (date, n) => { const t = new Date(utc(date) + n * DAY_MS); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+/** 날마다 하나씩 커지는 번호 */
+export const dayNumber = (date) => Math.round(utc(date) / DAY_MS);
 
 /** 행운의 칸 끝자리 */
 export function luckyDigit(date) {

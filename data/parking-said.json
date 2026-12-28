@@ -1,12 +1,40 @@
 {
  "week": "2026-12-27",
- "note": "답을 사람이 하나씩 읽고, 주차가 된다고 말한 식당만 적었다. 주차를 확인하라는 말은 세지 않았다.",
+ "note": "답을 Claude로 하나씩 읽고, 주차가 된다고 말한 식당만 적었다. 주차를 확인하라는 말은 세지 않았다. won은 전국 75개 지역 답에서 주차 요금을 원으로 말한 가게다.",
  "said": [
-  { "region": "daegu", "name": "왕거미식당", "ai": "Claude Haiku 5.5", "quote": "주차가 가능합니다" },
-  { "region": "cheongju", "name": "찬코스", "ai": "Naver AI Briefing", "quote": "넓은 주차장과 100% 프라이빗 단독 룸을 갖춘 곳이 있습니다" }
+  {
+   "region": "daegu",
+   "name": "왕거미식당",
+   "ai": "Claude Haiku 5.5",
+   "quote": "주차가 가능합니다"
+  },
+  {
+   "region": "cheongju",
+   "name": "찬코스",
+   "ai": "Naver AI Briefing",
+   "quote": "넓은 주차장과 100% 프라이빗 단독 룸을 갖춘 곳이 있습니다"
+  }
  ],
  "askedToCheck": [
-  { "region": "cheongju", "ai": "GPT-6 Luna", "quote": "주차는 주변 상황을 확인하는 게 좋아요" },
-  { "region": "cheongju", "ai": "Google AI Overviews", "quote": "주차 여부는 한 번 더 체크하는 게 안전합니다" }
+  {
+   "region": "cheongju",
+   "ai": "GPT-6 Luna",
+   "quote": "주차는 주변 상황을 확인하는 게 좋아요"
+  },
+  {
+   "region": "cheongju",
+   "ai": "Google AI Overviews",
+   "quote": "주차 여부는 한 번 더 체크하는 게 안전합니다"
+  }
+ ],
+ "won": [
+  {
+   "region": "seoul-mapo",
+   "regionName": "마포",
+   "name": "모연 마포본점",
+   "what": "발렛 3,000원",
+   "ai": "Google AI Overviews",
+   "quote": "발렛파킹(3,000원)"
+  }
  ]
 }

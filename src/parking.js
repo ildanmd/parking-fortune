@@ -1,5 +1,5 @@
 // 주차장 고르는 규칙과 점괘 등급. 값을 모르면 null로 두고 0원으로 보지 않는다.
-import { DIRECTIONS, dayPillar, directionOf, weekdayOf } from './luck.js';
+import { DIRECTIONS, dayNumber, dayPillar, directionOf, weekdayOf } from './luck.js';
 
 export const RADIUS_M = 700;
 export const MIN_SPOTS = 10;
@@ -82,18 +82,34 @@ export function gradeOf(spot, nearest) {
   return { grade: '흉', why: 'more', minutes, won };
 }
 
+/** 뽑힌 곳이 꽉 찼을 때 갈 곳: 뽑힌 곳을 뺀 제일 가까운 주차장 */
+export const backupOf = (near, spot) => (spot ? near.find((x) => x !== spot) || null : null);
+export const hoursOn = (lot, date) => lot.hours?.[dayType(date)] || null;
+
 /** 식당, 내 기운, 날짜로 점괘 한 장을 만든다 */
 export function drawFortune(place, lots, me, date) {
   const today = dayPillar(date);
-  const direction = directionOf(today.element, me);
-  if (place.lat === null) return { me, date, today, direction, spot: null, nearest: null, moved: false, grade: '빈 점괘', why: 'no-place' };
+  const direction = directionOf(today.order, me);
+  if (place.lat === null) return { me, date, today, direction, spot: null, nearest: null, backup: null, moved: false, grade: '빈 점괘', why: 'no-place' };
   const near = lotsNear(place, lots, date);
   const { spot, moved } = pickByDirection(near, direction);
-  return { me, date, today, direction, spot, nearest: near[0] || null, moved, ...gradeOf(spot, near[0]) };
+  return { me, date, today, direction, spot, nearest: near[0] || null, backup: backupOf(near, spot), moved, ...gradeOf(spot, near[0]) };
 }
 
 /** 돈이 덜 드는 쪽, 같으면 덜 걷는 쪽. -1 앞사람, 1 뒷사람, 0 비김, null 못 겨룸 */
 export function duel(a, b) {
   if (!a.spot || !b.spot || a.spot.won === null || b.spot.won === null) return null;
   return Math.sign(a.spot.won - b.spot.won || a.spot.minutes - b.spot.minutes);
+}
+
+/** 첫 화면의 본보기: 오늘 실제로 나오는 대길 가운데 하나. 날마다 다음 것으로 넘어간다 */
+export function sampleOf(regions, date) {
+  const all = [];
+  for (const { places, lots } of regions) for (const place of places) for (let me = 0; me < 5; me++) all.push({ place, f: drawFortune(place, lots, me, date) });
+  const good = [all.filter((x) => x.f.grade === '대길' && !x.f.moved), all.filter((x) => x.f.grade === '대길'), all.filter((x) => x.f.why === 'save'), all.filter((x) => x.f.spot)].find((x) => x.length);
+  if (!good) return null;
+  // 같은 식당이 이틀 이어지지 않게 식당부터 고른다
+  const names = [...new Set(good.map((x) => x.place))];
+  const place = names[dayNumber(date) % names.length];
+  return good.filter((x) => x.place === place).sort((a, b) => a.f.won - b.f.won)[0];
 }
