@@ -6,6 +6,10 @@ import { drawFortune } from '../src/parking.js';
 import { FEELS, meaning, placeKey, render } from '../src/view.js';
 import { resolve } from '../src/route.js';
 import { respond } from '../src/site.js';
+import { LOADER, LOADER_HASH } from '../src/page.js';
+import { bundle } from '../scripts/lib/bundle.mjs';
+import { createHash } from 'node:crypto';
+import vm from 'node:vm';
 
 const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const live = read('../data/live.json'); // 지금 화면에 나가는 자료
@@ -13,7 +17,7 @@ const fixed = read('fixtures/live-2026-12-27.json'); // 값을 하나하나 견�
 const DAYS = [28, 29, 30, 31].map((d) => ({ y: 2026, m: 12, d }));
 const TODAY = DAYS[0];
 const page = (path, memory, ui, data = fixed) => { const { screen, ctx } = resolve(new URL(path, 'https://x.test'), data, TODAY, memory, ui); return { screen, ...render(screen, ctx) }; };
-const get = (path) => respond(new URL(path, 'https://x.test'), fixed, { css: 'body{}', og: ['home', 'r-jeonju', 'jeonju-hankookjip'], version: 'v', now: new Date('2026-12-28T03:00:00Z') });
+const get = (path) => respond(new URL(path, 'https://x.test'), fixed, { css: 'body{}', js: 'go()', og: ['home', 'r-jeonju', 'jeonju-hankookjip'], version: 'v', now: new Date('2026-12-28T03:00:00Z') });
 
 test('도장 옆에 적은 뜻이 실제 요금과 걷는 시간에 맞는다', () => {
   const seen = new Set();
@@ -103,7 +107,6 @@ test('주소마다 첫 HTML에 내용, 꾸밈 규칙, 제목, 공유 그림이 �
   assert.equal(get('/p/jeonju-none/').status, 404);
   assert.equal(get('/r/busan/').status, 404);
   assert.equal(get('/method').headers.get('location'), '/method/');
-  assert.equal(get('/assets/v/app.js'), null);
   assert.match(await get('/sitemap.xml').text(), /https:\/\/x\.test\/found\//);
 });
 
@@ -119,4 +122,42 @@ test('가는 날 캘린더는 그날 아침 9시이고, 지난 날은 만들지 
   assert.match(ics, /DTSTART:20270102T000000Z/);
   assert.match(ics, /URL:https:\/\/x\.test\/p\/jeonju-hankookjip\/\?e=geum/);
   assert.equal(get('/cal/?p=jeonju-hankookjip&e=geum&d=2026-12-27').status, 404);
+});
+
+test('못 받은 답은 저장하지 않고, 옛 주소로 와도 지금 스크립트를 준다', async () => {
+  const cache = (path) => get(path).headers.get('cache-control');
+  assert.match(cache('/assets/app.v.js'), /immutable/);
+  for (const path of ['/assets/55d23e2f46/app.js', '/assets/app.old.js', '/assets/app.v.js?again=1']) {
+    assert.equal(await get(path).text(), 'go()');
+    assert.equal(cache(path), 'no-store', path);
+  }
+  for (const path of ['/assets/55d23e2f46/regions.js', '/none/', '/p/jeonju-none/']) {
+    assert.equal(get(path).status, 404);
+    assert.equal(cache(path), 'no-store', path);
+  }
+});
+
+test('스크립트는 파일 하나이고, 받는 코드는 보안 규칙의 값과 맞는다', async () => {
+  const js = await bundle();
+  new vm.Script(js);
+  assert.doesNotMatch(js, /^(import|export)\b/m);
+  assert.equal(LOADER_HASH, `sha256-${createHash('sha256').update(LOADER).digest('base64')}`);
+  const html = await get('/').text();
+  assert.ok(html.includes(`<script data-src="/assets/app.v.js">${LOADER}</script>`));
+  assert.ok(get('/').headers.get('content-security-policy').includes(LOADER_HASH));
+});
+
+test('스크립트가 없어도 폼으로 기운을 고르고, 뽑기는 따로 눌러야 한다', () => {
+  const plain = page('/p/jeonju-hankookjip/').html;
+  assert.match(plain, /<form id="picker" method="get" action="\/p\/jeonju-hankookjip\/#picker">/);
+  assert.doesNotMatch(plain, /aria-pressed="true"/);
+  const picked = page('/p/jeonju-hankookjip/?pick=geum').html;
+  assert.match(picked, /value="geum"[^>]*aria-pressed="true"/);
+  assert.match(picked, /href="\/p\/jeonju-hankookjip\/\?e=geum">오늘의 주차권 뽑기/);
+  assert.doesNotMatch(picked, /오늘의 자리/);
+  assert.match(page('/?p=daegu-wanggeomi&pick=su').html, /href="\/p\/daegu-wanggeomi\/\?e=su">오늘의 주차권 뽑기/);
+  const one = page('/duel/?p=jeonju-hankookjip&pa=geum').html;
+  assert.match(one, /name="pa" value="geum"[^>]*aria-pressed="true"/);
+  assert.match(one, /<input type="hidden" name="pa" value="geum">/);
+  assert.match(page('/duel/?pb=su&p=jeonju-hankookjip&pa=geum').html, /표 두 장 한꺼번에 뽑기/);
 });

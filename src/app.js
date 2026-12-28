@@ -1,5 +1,5 @@
 // 누른 것에 답하고, 이 브라우저에 남긴 것(지난 표, 기운)을 화면에 보탠다.
-// 화면은 서버가 먼저 만들어 보내므로, 이 파일이 늦게 와도 링크는 모두 열린다.
+// 화면은 서버가 먼저 만들어 보내므로, 이 파일이 늦게 와도 링크는 모두 열리고, 기운도 폼으로 고를 수 있다.
 import { readBirthday, todayInKorea, ELEMENTS } from './luck.js';
 import { REGIONS } from './regions.js';
 import { drawFortune, measure } from './parking.js';
@@ -125,7 +125,7 @@ const acts = {
   'duel-a'(el) { ui.a = Number(el.dataset.id); patch('duelpick'); document.querySelector(`#duelpick [data-act="duel-a"][data-id="${ui.a}"]`)?.focus(); },
   'duel-b'(el) { ui.b = Number(el.dataset.id); patch('duelpick'); document.querySelector(`#duelpick [data-act="duel-b"][data-id="${ui.b}"]`)?.focus(); },
   'need-element'() { document.querySelector('#picker button.cell').focus(); toast('위 칸에서 기운을 하나 골라 주세요.'); },
-  'need-duel'() { document.querySelector(`#duelpick [data-act="duel-${(ui.a ?? last.ctx.a) === null ? 'a' : 'b'}"]`).focus(); toast('운전자와 동승자 기운을 모두 골라 주세요.'); },
+  'need-duel'() { document.querySelector(`#duelpick [data-act="duel-${last.ctx.pa === null ? 'a' : 'b'}"]`).focus(); toast('운전자와 동승자 기운을 모두 골라 주세요.'); },
   'need-birthday'() { ui.pressed = true; patch('bmsg'); document.getElementById('birthday').focus(); },
   'share-sample'(el) { share(el.dataset.path, el.dataset.text); },
   'share-gift'() {
@@ -134,15 +134,15 @@ const acts = {
     share(paths.gift(c.placeKey, c.me, c.todayKey), f.spot ? `${f.grade}! ${c.place.short} 갈 때는 ${f.spot.lot.name}. ${costText(f)}.` : `${c.region.name} ${c.place.short} 갈 때 쓸 주차권을 뽑았어요.`);
   },
   'share-duel'() { const { ctx: c } = last; share(paths.duel(c.placeKey, c.a, c.b, c.dateKey), `${c.place.short} 갈 때 누구 운으로 댈지 겨뤘어요.`); },
-  'share-invite'() { const { ctx: c } = last; share(paths.duel(c.placeKey, ui.a ?? c.a), `${c.place.short} 갈 때 누구 운으로 댈까? 네 기운도 골라 줘. 진 사람이 커피 사기.`); },
+  'share-invite'() { const { ctx: c } = last; share(paths.duel(c.placeKey, c.pa), `${c.place.short} 갈 때 누구 운으로 댈까? 네 기운도 골라 줘. 진 사람이 커피 사기.`); },
   'save-card': saveCard,
   locate,
 };
 
 document.addEventListener('click', (e) => {
-  if (!live) { if (e.target.closest('[data-act]')) toast('자료를 받고 있어요. 조금만 기다려 주세요.'); return; }
   const act = e.target.closest('[data-act]');
-  if (act) { acts[act.dataset.act]?.(act); return; }
+  if (!live) { if (act && !act.name) toast('자료를 받고 있어요. 조금만 기다려 주세요.'); return; }
+  if (act) { e.preventDefault(); acts[act.dataset.act]?.(act); return; }
   const a = e.target.closest('a[href]');
   if (!a || a.target || a.origin !== location.origin || /\.\w+$/.test(a.pathname) || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
   e.preventDefault();
@@ -173,7 +173,7 @@ addEventListener('popstate', () => show({ focus: true }));
 
 async function start(again = 2) {
   try {
-    const res = await fetch('/data/live.json');
+    const res = await fetch('/data/live.json', { cache: again === 2 ? 'default' : 'reload' });
     if (!res.ok) throw new Error(String(res.status));
     live = await res.json();
     show();

@@ -2,7 +2,14 @@
 import { esc } from './view.js';
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=Orbit&display=swap';
-const MODULES = ['luck', 'parking', 'regions', 'view', 'route', 'card'];
+// 스크립트를 받는다. 못 받으면 주소를 바꿔 두 번 더 받아 보고, 그래도 안 되면 다시 받기를 보여 준다
+export const LOADER = `(function(){var src=document.currentScript.getAttribute('data-src'),html=document.documentElement,n=0;
+function get(){var s=document.createElement('script'),done=false,timer;function miss(){if(done||html.dataset.app)return;done=true;clearTimeout(timer);n++;if(n<3){setTimeout(get,n*1000);return}
+var t=document.getElementById('toast');t.innerHTML='화면 일부를 못 받았어요. 기운 고르기와 뽑기는 돼요. 저장하기와 보내기는 <a href="">다시 받기</a>를 누른 뒤에 돼요.';t.hidden=false}
+s.src=n?src+'?again='+n+'-'+Date.now():src;s.onload=miss;s.onerror=miss;timer=setTimeout(miss,10000);document.body.appendChild(s)}
+get()})()`;
+// LOADER를 고치면 이 값도 바꾼다. 다르면 시험이 알려 준다
+export const LOADER_HASH = 'sha256-PhoHM/RvOBJpNtDcLXkCCVgJmQerX1HSUsFYfahBIfI=';
 
 /** og: 공유 그림이 있는 이름들. 식당 그림이 없으면 지역 그림, 그것도 없으면 첫 그림을 쓴다 */
 export function ogImage(screen, ctx, og) {
@@ -41,13 +48,13 @@ ${css}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-${MODULES.map((m) => `<link rel="modulepreload" href="/assets/${version}/${m}.js">`).join('\n')}
+<link rel="preload" as="script" href="/assets/app.${version}.js">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
 <div id="app">${page.html}</div>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="/assets/${version}/app.js"></script>
+<script data-src="/assets/app.${version}.js">${LOADER}</script>
 </body>
 </html>
 `;

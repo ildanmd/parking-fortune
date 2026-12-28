@@ -6,3 +6,4 @@ site/
 data/raw/
 .DS_Store
 build/
+.wrangler/

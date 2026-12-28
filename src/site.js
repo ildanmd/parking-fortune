@@ -3,14 +3,14 @@ import { ELEMENTS, parseDate, todayInKorea, toKey } from './luck.js';
 import { REGIONS, regionOf } from './regions.js';
 import { paths, placeKey, render } from './view.js';
 import { elementIndex, resolve } from './route.js';
-import { documentOf } from './page.js';
+import { LOADER_HASH, documentOf } from './page.js';
 
 const HEADERS = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
-  'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'content-security-policy': `default-src 'self'; script-src 'self' '${LOADER_HASH}'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
 };
-const reply = (body, type, extra = {}, status = 200) => new Response(body, { status, headers: { ...HEADERS, 'content-type': `${type}; charset=utf-8`, 'cache-control': 'public, max-age=60', ...extra } });
+const reply = (body, type, extra = {}, status = 200) => new Response(body, { status, headers: { ...HEADERS, 'content-type': `${type}; charset=utf-8`, 'cache-control': status < 400 ? 'public, max-age=60' : 'no-store', ...extra } });
 
 /** 새 자료가 쓸 수 있는 모양인지 본다. 하나라도 이상하면 쓰지 않는다 */
 export function isLive(x) {
@@ -49,7 +49,7 @@ export function icsFor(url, live, today) {
 const LISTED = (live) => ['/', '/found/', '/method/', '/help/', ...REGIONS.map((r) => paths.region(r.id)), ...REGIONS.flatMap((r) => live.regions[r.id].places.map((p) => paths.place(placeKey(p))))];
 
 /** 화면 주소가 아니면 null */
-export function respond(url, live, { css, og, version, now = new Date() }) {
+export function respond(url, live, { css, js, og, version, now = new Date() }) {
   const today = todayInKorea(now);
   const { pathname, origin } = url;
   if (pathname === '/data/live.json') return reply(JSON.stringify(live), 'application/json', { 'cache-control': 'public, max-age=300' });
@@ -58,6 +58,12 @@ export function respond(url, live, { css, og, version, now = new Date() }) {
   if (pathname === '/cal/') {
     const body = icsFor(url, live, today);
     if (body) return reply(body, 'text/calendar', { 'content-disposition': 'attachment; filename="parking-ticket.ics"', 'cache-control': 'no-store' });
+  }
+  if (pathname.startsWith('/assets/')) {
+    if (pathname === `/assets/app.${version}.js` && !url.search) return reply(js, 'text/javascript', { 'cache-control': 'public, max-age=31536000, immutable' });
+    // 방금 배포가 바뀌어 옛 주소로 왔거나 다시 받으러 온 때에도 지금 스크립트를 준다. 저장하지는 않는다
+    if (/\/app(\.\w+)?\.js$/.test(pathname)) return reply(js, 'text/javascript', { 'cache-control': 'no-store' });
+    return reply('없는 파일이에요.', 'text/plain', {}, 404);
   }
   if (/\.[a-z0-9]+$/i.test(pathname)) return null;
   if (!pathname.endsWith('/')) return new Response(null, { status: 301, headers: { location: `${pathname}/${url.search}` } });

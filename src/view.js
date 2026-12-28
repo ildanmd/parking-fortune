@@ -62,17 +62,19 @@ const out = (url, t, cls = 'btn') => `<a class="${cls}" href="${esc(url)}" targe
 const button = (act, t, cls = 'btn', data = '') => `<button type="button" class="${cls}" data-act="${act}"${data}>${t}</button>`;
 const cell = (path, t, on) => `<a class="cell" href="${esc(path)}"${on ? ' aria-current="true"' : ''}>${t}</a>`;
 const cells = (list, name) => `<nav class="cells n${list.length}" aria-label="${name}">${list.join('')}</nav>`;
-const pressCells = (act, on, name) => cells(ELEMENTS.map((e, i) => `<button type="button" class="cell" data-act="${act}" data-id="${i}" aria-pressed="${i === on}">${e.name}<small>${e.thing}</small></button>`), name);
+/** 기운을 고르는 폼. 스크립트가 없으면 고른 것을 주소에 담아 같은 화면을 다시 연다. 고르기만 하고 뽑지는 않는다 */
+const pickForm = (id, path, keep, body) => `<form id="${id}" method="get" action="${esc(path)}#${id}">${body}${Object.entries(keep).filter(([, v]) => v).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join('')}</form>`;
+const pressCells = (act, on, name, field) => cells(ELEMENTS.map((e, i) => `<button name="${field}" value="${e.slug}" class="cell" data-act="${act}" data-id="${i}" aria-pressed="${i === on}">${e.name}<small>${e.thing}</small></button>`), name);
 
 /** 기운을 고르는 칸과 뽑기 버튼. 칸은 고르기만 하고, 버튼을 눌러야 결과로 간다 */
-function picker(c, now = null) {
+function picker(c, now = null, home = false) {
   const again = now !== null;
-  const on = again ? c.ui.element ?? null : c.me;
+  const on = again ? c.picked : c.me;
   const cellOf = (e, i) => (i === now ? `<span class="cell now">${e.name}<small>지금</small></span>`
-    : `<button type="button" class="cell" data-act="element" data-id="${i}" aria-pressed="${i === on}">${e.name}<small>${e.thing}</small></button>`);
-  return `<div id="picker">${cells(ELEMENTS.map(cellOf), again ? '다른 기운' : '내 기운')}
+    : `<button name="pick" value="${e.slug}" class="cell" data-act="element" data-id="${i}" aria-pressed="${i === on}">${e.name}<small>${e.thing}</small></button>`);
+  return pickForm('picker', home ? '/' : paths.place(c.placeKey), { p: home && c.placeKey, e: again && ELEMENTS[now].slug }, `${cells(ELEMENTS.map(cellOf), again ? '다른 기운' : '내 기운')}
 ${on === null ? button('need-element', again ? '바꿀 기운을 먼저 골라 주세요' : '내 기운을 먼저 골라 주세요', 'btn main wait')
-    : link(c, paths.place(c.placeKey, on), again ? `${ELEMENTS[on].name} 기운으로 다시 뽑기` : '오늘의 주차권 뽑기', 'btn main')}</div>`;
+    : link(c, paths.place(c.placeKey, on), again ? `${ELEMENTS[on].name} 기운으로 다시 뽑기` : '오늘의 주차권 뽑기', 'btn main')}`);
 }
 const noElement = (c) => `<p class="ask"><span>기운을 모르겠으면</span>${link(c, paths.birthday(c.placeKey), '생일로 찾기 →', 'more')}</p>`;
 
@@ -253,7 +255,7 @@ const screens = {
 ${slot}
 <div class="steps1" id="draw"><section>${label('어디로 가요?', '01')}${cells([...REGIONS.map((x) => cell(paths.homeRegion(x.id), x.name, x.id === r.id)), cell(paths.regions(), '지역 더 보기')], '지역')}</section>
 <section>${label(`${r.name} 맛집 · AI 추천 순위`, '02')}<div class="pickrow"><span class="rank">${p.rank}위</span><strong>${esc(p.short)}<small>AI 답 ${p.trials}개 중 ${p.mentions}개에 나온 집</small></strong>${link(c, paths.pick(r.id), '바꾸기', 'btn small')}</div></section>
-<section>${label('내 기운을 고르고 뽑아요', '03')}${picker(c)}${noElement(c)}</section></div>
+<section>${label('내 기운을 고르고 뽑아요', '03')}${picker(c, null, true)}${noElement(c)}</section></div>
 ${stampCard(c)}
 ${foundBlock(c, F)}
 <section class="freebies">${label('무료 주차장이 가까운 집')}${freeRows(c, F.here.freeList.slice(0, 6))}</section></main>
@@ -362,7 +364,8 @@ ${calendar(c)}
     const both = c.a !== null && c.b !== null;
     const [a, b] = both ? [c.a, c.b].map((e) => drawFortune(p, c.lots, e, date)) : [null, null];
     const win = both ? duel(a, b) : null;
-    const pa = c.ui.a ?? c.a, pb = c.ui.b ?? c.b;
+    const { pa, pb } = c;
+    const slug = (i) => ELEMENTS[i]?.slug;
     const fresh = both && pa === c.a && pb === c.b;
     const who = win < 0 ? '운전자' : '동승자';
     const best = both && win !== null ? (win <= 0 ? a : b) : null;
@@ -380,10 +383,10 @@ ${calendar(c)}
       left: `${h1(`${esc(p.short)} 갈 때는 <span class="nb">${title2}</span>`)}
 <p class="sub">${invited ? `운전자는 ${ELEMENTS[c.a].name} 기운을 골랐어요. 동승자 차례예요.` : '진 사람이 커피 사기 어때요? 돈이 덜 드는 쪽이 이기고, 같으면 덜 걷는 쪽이 이겨요.'}</p>
 <div class="only-m" aria-live="polite">${both ? cards : ''}</div>
-<div id="duelpick"><section>${label('운전자 기운')}${pressCells('duel-a', pa, '운전자 기운')}</section>
-<section>${label('동승자 기운')}${pressCells('duel-b', pb, '동승자 기운')}</section>
+${pickForm('duelpick', '/duel/', { p: c.placeKey, a: slug(c.a), b: slug(c.b), d, pa: slug(pa), pb: slug(pb) }, `<section>${label('운전자 기운')}${pressCells('duel-a', pa, '운전자 기운', 'pa')}</section>
+<section>${label('동승자 기운')}${pressCells('duel-b', pb, '동승자 기운', 'pb')}</section>
 ${pa === null || pb === null ? button('need-duel', pa === null ? '운전자 기운을 골라 주세요' : '동승자 기운을 골라 주세요', 'btn main wait') : fresh ? '' : link(c, paths.duel(c.placeKey, pa, pb, d), both ? '바꿔서 다시 겨루기' : '표 두 장 한꺼번에 뽑기', 'btn main')}
-${pa !== null && pb === null ? button('share-invite', '동승자에게 보내서 고르게 하기', 'btn wide') : ''}</div>
+${pa !== null && pb === null ? button('share-invite', '동승자에게 보내서 고르게 하기', 'btn wide') : ''}`)}
 <div class="acts one">${best ? `${out(mapLink(best.spot.lot), win === 0 ? '운전자 자리로 길 찾기' : '이긴 자리로 길 찾기', 'btn main')}${button('share-duel', '결과 보내기')}` : ''}${link(c, paths.pick(c.region.id), '식당 바꾸기')}</div>`,
       ticket: `<div class="only-w"><p class="h">겨루기</p><p class="sub">${when(date)} · ${dayName(date)}</p>${cards}</div>`,
       stub: sourceStub(c),
