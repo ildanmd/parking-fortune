@@ -1,5 +1,5 @@
 {
- "week": "2026-12-27",
+ "week": "2026-12-20",
  "note": "식당 위치는 상가(상권)정보에서 상호와 주소로 확인했다. 이름으로 못 찾은 곳은 같은 주소나 바로 옆 건물에 등록된 가게의 좌표를 쓰고 note에 적었다. 순위와 언급 수는 GenRank.com 질문 페이지의 2026-12-27 주 값이다.",
  "places": [
   {
@@ -320,10 +320,10 @@
   {
    "region": "cheongju",
    "rank": 2,
-   "id": "baeksong",
-   "slug": "백송식당-cheongju",
-   "name": "백송식당",
-   "short": "백송식당",
+   "id": "gone",
+   "slug": "빠진집-cheongju",
+   "name": "빠진집",
+   "short": "빠진집",
    "mentions": 7,
    "status": "확인됨",
    "bizesId": "MA010120220805548352",
@@ -450,6 +450,23 @@
    "bizesId": "MA010120220800090483",
    "storeName": "라헬",
    "note": "식당은 상가정보에 없어 같은 건물에 등록된 가게의 좌표를 쓴다"
+  }
+ ],
+ "past": [
+  {
+   "region": "cheongju",
+   "rank": 2,
+   "id": "baeksong",
+   "slug": "백송식당-cheongju",
+   "name": "백송식당",
+   "short": "백송식당",
+   "mentions": 7,
+   "status": "확인됨",
+   "bizesId": "MA010120220805548352",
+   "storeName": "백송식당",
+   "address": "충청북도 청주시 흥덕구 옥산면 청주역로 635",
+   "lat": 36.6642334897272,
+   "lon": 127.375149403727
   }
  ]
 }
