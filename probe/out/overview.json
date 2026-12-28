@@ -1,0 +1,263 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "regional",
+  "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+  "methodology_version": "7.3",
+  "week_start": "2026-12-27",
+  "measured_at": null,
+  "generated_at": "2026-12-28T14:07:51.932Z"
+ },
+ "entity": {
+  "id": "020705ba-2e53-4cd9-9447-3554e8878e20",
+  "slug": "키노앤코-jeonju",
+  "name": "키노앤코",
+  "type": "cafe",
+  "description": "전주에 자리한 카페로, 신선한 원두로 내린 커피와 함께 브런치 메뉴를 제공하여 인기를 얻고 있습니다.",
+  "aliases": [
+   "키노앤코"
+  ],
+  "website": null,
+  "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+  "parent_entity_id": null,
+  "region": {
+   "id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "slug": "jeonju",
+   "level": "sigungu",
+   "parent_id": "04ee73ac-9ff2-4c9f-8a80-583e72ebefa4",
+   "name_ko": "전주시",
+   "name_en": "Jeonju-si",
+   "name_ja": null
+  },
+  "parent": null,
+  "categories": [
+   {
+    "key": "places-dining",
+    "name_ko": "식당",
+    "name_en": "Restaurants & Dining",
+    "name_ja": "レストラン",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "places-cafes",
+    "name_ko": "카페 및 베이커리",
+    "name_en": "Cafes & Bakeries",
+    "name_ja": "カフェ・ベーカリー",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.0417,
+   "trials_4w": 48,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  "site": null
+ },
+ "categories": [],
+ "questions": [
+  {
+   "slug": "places-cafes--jeonju",
+   "text": "전주 카페 추천해 줘",
+   "status": "active",
+   "from_week": "2026-12-06",
+   "to_week": "2026-12-27",
+   "inclusion_rate_4w": 0.0417,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "places-dining--jeonju",
+   "text": "전주 맛집 추천해 줘",
+   "status": "active",
+   "from_week": "2026-12-06",
+   "to_week": "2026-12-27",
+   "inclusion_rate_4w": 0.0417,
+   "mean_rank": 8,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 8,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [],
+ "sources": [],
+ "regions": [
+  {
+   "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "region_slug": "jeonju",
+   "category_key": "places-cafes",
+   "question_id": "6de68ab2-1703-493c-9a6d-167f056f14ee",
+   "rank": 82,
+   "score": 1.8617,
+   "week_start": "2026-12-27"
+  },
+  {
+   "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "region_slug": "jeonju",
+   "category_key": "places-dining",
+   "question_id": "8f202a5a-571e-4818-9fbc-205e9c671c09",
+   "rank": 100,
+   "score": 1.445,
+   "week_start": "2026-12-27"
+  }
+ ],
+ "trend": [],
+ "runs": [
+  {
+   "id": "244fe5df-c29a-4ff1-b91b-587316979908",
+   "week_start": "2026-12-27",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "manual",
+   "status": "failed",
+   "questions_total": 3,
+   "questions_completed": 0,
+   "started_at": "2026-12-27T18:01:22.725009+00:00",
+   "completed_at": null,
+   "routes": {
+    "batch": 0,
+    "direct": 0,
+    "openrouter": 6
+   }
+  },
+  {
+   "id": "e8c787a3-21b4-4abf-bd0e-cc07c11897cf",
+   "week_start": "2026-12-27",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 500,
+   "questions_completed": 500,
+   "started_at": "2026-12-27T13:00:13.007095+00:00",
+   "completed_at": "2026-12-27T13:15:17.011899+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 2500,
+    "openrouter": 500
+   }
+  },
+  {
+   "id": "1bc83040-ed46-4b02-b541-5e011d9175a6",
+   "week_start": "2026-12-27",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2939,
+   "questions_completed": 2939,
+   "started_at": "2026-12-26T15:10:09.603421+00:00",
+   "completed_at": "2026-12-26T16:29:18.411565+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14695,
+    "openrouter": 2939
+   }
+  },
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  }
+ ],
+ "partial": []
+}

@@ -1,0 +1,190 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.3",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-28T14:08:17.904Z"
+ },
+ "category": {
+  "key": "places-dining",
+  "name_ko": "식당",
+  "name_en": "Restaurants & Dining",
+  "name_ja": "レストラン",
+  "level": 2,
+  "geo_mode": null,
+  "priority": null,
+  "t": "place"
+ },
+ "total": 5,
+ "questions": [
+  {
+   "id": "1faa0c23-ea93-4f81-8ea4-f65a247174dc",
+   "slug": "places-dining-korean--jeonju",
+   "text": "전주 한식 맛집 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 95.08,
+    "search_component": 95.08,
+    "estimate_component": null,
+    "basis": "search_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 24,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-03"
+   },
+   "estimates": [],
+   "first_measured_week": "2026-12-06",
+   "weeks_measured": 4,
+   "gate": {
+    "published": true,
+    "entities": 88,
+    "models_agreeing": 4,
+    "weeks": 4
+   }
+  },
+  {
+   "id": "8f202a5a-571e-4818-9fbc-205e9c671c09",
+   "slug": "places-dining--jeonju",
+   "text": "전주 맛집 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 93.26,
+    "search_component": 93.26,
+    "estimate_component": null,
+    "basis": "search_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 920,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-03"
+   },
+   "estimates": [],
+   "first_measured_week": "2026-12-06",
+   "weeks_measured": 4,
+   "gate": {
+    "published": true,
+    "entities": 103,
+    "models_agreeing": 5,
+    "weeks": 4
+   }
+  },
+  {
+   "id": "8f94d17e-448b-4827-88da-28320b90519a",
+   "slug": "places-dining-western--jeonju",
+   "text": "전주 양식 맛집 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 83.67,
+    "search_component": 83.67,
+    "estimate_component": null,
+    "basis": "search_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 13,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-03"
+   },
+   "estimates": [],
+   "first_measured_week": "2026-12-06",
+   "weeks_measured": 4,
+   "gate": {
+    "published": true,
+    "entities": 80,
+    "models_agreeing": 4,
+    "weeks": 4
+   }
+  },
+  {
+   "id": "1fa92f4f-8f7f-4f1f-8be4-5c3ae52083d5",
+   "slug": "places-dining-chinese--jeonju",
+   "text": "전주 중식 맛집 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 72.92,
+    "search_component": 72.92,
+    "estimate_component": null,
+    "basis": "search_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 5,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-03"
+   },
+   "estimates": [],
+   "first_measured_week": "2026-12-06",
+   "weeks_measured": 4,
+   "gate": {
+    "published": true,
+    "entities": 55,
+    "models_agreeing": 5,
+    "weeks": 4
+   }
+  },
+  {
+   "id": "a64a3e1f-273b-465e-b88c-553ed6ec7eee",
+   "slug": "places-dining-japanese--jeonju",
+   "text": "전주 일식 맛집 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 71.79,
+    "search_component": 71.79,
+    "estimate_component": null,
+    "basis": "search_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 5,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-03"
+   },
+   "estimates": [],
+   "first_measured_week": "2026-12-06",
+   "weeks_measured": 4,
+   "gate": {
+    "published": true,
+    "entities": 67,
+    "models_agreeing": 5,
+    "weeks": 4
+   }
+  }
+ ]
+}

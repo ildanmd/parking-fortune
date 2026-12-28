@@ -1,0 +1,250 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "regional",
+  "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+  "methodology_version": "7.3",
+  "week_start": "2026-12-27",
+  "measured_at": null,
+  "generated_at": "2026-12-28T14:07:45.405Z"
+ },
+ "entity": {
+  "id": "020705ba-2e53-4cd9-9447-3554e8878e20",
+  "slug": "키노앤코-jeonju",
+  "name": "키노앤코",
+  "type": "cafe",
+  "description": "전주에 자리한 카페로, 신선한 원두로 내린 커피와 함께 브런치 메뉴를 제공하여 인기를 얻고 있습니다.",
+  "aliases": [
+   "키노앤코"
+  ],
+  "website": null,
+  "region_id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+  "parent_entity_id": null,
+  "region": {
+   "id": "78f8d3e2-1aca-4851-9a30-442a9a20c959",
+   "slug": "jeonju",
+   "level": "sigungu",
+   "parent_id": "04ee73ac-9ff2-4c9f-8a80-583e72ebefa4",
+   "name_ko": "전주시",
+   "name_en": "Jeonju-si",
+   "name_ja": null
+  },
+  "parent": null,
+  "categories": [
+   {
+    "key": "places-dining",
+    "name_ko": "식당",
+    "name_en": "Restaurants & Dining",
+    "name_ja": "レストラン",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "places-cafes",
+    "name_ko": "카페 및 베이커리",
+    "name_en": "Cafes & Bakeries",
+    "name_ja": "カフェ・ベーカリー",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.0417,
+   "trials_4w": 48,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  "site": null
+ },
+ "questions": [
+  {
+   "slug": "places-cafes--jeonju",
+   "text": "전주 카페 추천해 줘",
+   "status": "active",
+   "from_week": "2026-12-06",
+   "to_week": "2026-12-27",
+   "inclusion_rate_4w": 0.0417,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "places-dining--jeonju",
+   "text": "전주 맛집 추천해 줘",
+   "status": "active",
+   "from_week": "2026-12-06",
+   "to_week": "2026-12-27",
+   "inclusion_rate_4w": 0.0417,
+   "mean_rank": 8,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 8,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "peers": [
+  {
+   "id": "369d89fc-567a-4967-949f-c2c987afe6a3",
+   "slug": "탕화쿵푸마라탕",
+   "name": "탕화쿵푸마라탕",
+   "category_key": "places-dining",
+   "rank": 1,
+   "inclusion_rate_4w": 0.8125
+  },
+  {
+   "id": "2126b139-a174-422f-a76b-37dc870481da",
+   "slug": "스시로",
+   "name": "스시로",
+   "category_key": "places-dining",
+   "rank": 2,
+   "inclusion_rate_4w": 0.8333
+  },
+  {
+   "id": "ce687262-3486-4a72-808e-b401ea72164c",
+   "slug": "신라호텔-더-파크뷰",
+   "name": "신라호텔 – 더 파크뷰",
+   "category_key": "places-dining",
+   "rank": 3,
+   "inclusion_rate_4w": 0.275
+  },
+  {
+   "id": "e23f27b2-4737-48aa-b727-7deb5754cd9e",
+   "slug": "밍글스",
+   "name": "밍글스",
+   "category_key": "places-dining",
+   "rank": 4,
+   "inclusion_rate_4w": 0.2667
+  },
+  {
+   "id": "829c7c58-9436-499d-839f-e674972cf36c",
+   "slug": "애슐리-퀸즈",
+   "name": "애슐리 퀸즈",
+   "category_key": "places-dining",
+   "rank": 5,
+   "inclusion_rate_4w": 0.75
+  },
+  {
+   "id": "1de6c299-ba66-41a6-a708-84538c808916",
+   "slug": "la-seine-lotte-hotel-seoul",
+   "name": "La Seine (Lotte Hotel Seoul)",
+   "category_key": "places-dining",
+   "rank": 6,
+   "inclusion_rate_4w": 0.4375
+  },
+  {
+   "id": "337933f1-22e3-4edd-911d-36de4e04ca8e",
+   "slug": "빕스",
+   "name": "빕스",
+   "category_key": "places-dining",
+   "rank": 7,
+   "inclusion_rate_4w": 0.625
+  },
+  {
+   "id": "4cf8325b-d95d-412e-8232-3e6409720c51",
+   "slug": "캐치테이블",
+   "name": "캐치테이블",
+   "category_key": "places-dining",
+   "rank": 8,
+   "inclusion_rate_4w": 0.2179
+  },
+  {
+   "id": "45937973-f260-4a7a-b7d1-287e498fe98a",
+   "slug": "몽탄",
+   "name": "몽탄",
+   "category_key": "places-dining",
+   "rank": 9,
+   "inclusion_rate_4w": 0.181
+  },
+  {
+   "id": "81023417-9de7-4be6-9e09-fb086fc73f8f",
+   "slug": "아웃백-스테이크하우스",
+   "name": "아웃백 스테이크하우스",
+   "category_key": "places-dining",
+   "rank": 10,
+   "inclusion_rate_4w": 0.625
+  }
+ ]
+}

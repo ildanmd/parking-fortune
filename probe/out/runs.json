@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "regional",
+  "region_id": null,
+  "methodology_version": "7.3",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-28T13:53:48.472Z"
+ },
+ "runs": [
+  {
+   "id": "0d4b6dfb-179c-47f4-a559-21715930443c",
+   "week_start": "2026-12-27",
+   "scope": "regional",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 3612,
+   "questions_completed": 3612,
+   "started_at": "2026-12-26T19:00:18.081804+00:00",
+   "completed_at": "2026-12-26T20:35:44.901032+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 18060,
+    "openrouter": 3612
+   }
+  },
+  {
+   "id": "8d904313-31af-4c0f-848f-b6a52319550f",
+   "week_start": "2026-12-20",
+   "scope": "regional",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 3611,
+   "questions_completed": 3611,
+   "started_at": "2026-12-19T19:00:17.638617+00:00",
+   "completed_at": "2026-12-19T20:40:04.780413+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 18055,
+    "openrouter": 3611
+   }
+  },
+  {
+   "id": "e3b5fa86-d782-4ec7-b8c6-258960d1d934",
+   "week_start": "2026-12-13",
+   "scope": "regional",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 3601,
+   "questions_completed": 3601,
+   "started_at": "2026-12-12T19:00:40.872966+00:00",
+   "completed_at": "2026-12-12T20:40:24.516092+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 18005,
+    "openrouter": 3601
+   }
+  },
+  {
+   "id": "9d422432-7ece-40d6-84f9-fd9c3aa42fca",
+   "week_start": "2026-12-06",
+   "scope": "regional",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 3601,
+   "questions_completed": 3601,
+   "started_at": "2026-12-05T19:00:45.616013+00:00",
+   "completed_at": "2026-12-05T20:47:48.077012+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 18004,
+    "openrouter": 3602
+   }
+  }
+ ]
+}

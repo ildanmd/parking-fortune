@@ -1,0 +1,194 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.3",
+  "week_start": "2026-12-27",
+  "measured_at": null,
+  "generated_at": "2026-12-28T14:07:19.356Z"
+ },
+ "category": {
+  "key": "places-dining",
+  "name_ko": "식당",
+  "name_en": "Restaurants & Dining",
+  "name_ja": "レストラン",
+  "level": 2,
+  "geo_mode": null,
+  "parent_key": "services",
+  "questions": 21,
+  "regional_questions": 274,
+  "brands": 1191,
+  "leaders": [
+   {
+    "id": "369d89fc-567a-4967-949f-c2c987afe6a3",
+    "slug": "탕화쿵푸마라탕",
+    "name": "탕화쿵푸마라탕",
+    "score": 92
+   },
+   {
+    "id": "2126b139-a174-422f-a76b-37dc870481da",
+    "slug": "스시로",
+    "name": "스시로",
+    "score": 77.9663
+   },
+   {
+    "id": "ce687262-3486-4a72-808e-b401ea72164c",
+    "slug": "신라호텔-더-파크뷰",
+    "name": "신라호텔 – 더 파크뷰",
+    "score": 76.6816
+   }
+  ],
+  "match": null
+ },
+ "ancestors": [
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null
+  }
+ ],
+ "children": [
+  {
+   "key": "places-dining-korean",
+   "name_ko": "한식당",
+   "name_en": "Korean Restaurants",
+   "name_ja": "韓国料理店",
+   "level": 3,
+   "geo_mode": null,
+   "parent_key": "places-dining",
+   "questions": 3,
+   "regional_questions": 59,
+   "brands": 214,
+   "leaders": [
+    {
+     "id": "8b131d61-fa1b-4319-b053-42b0c4adfae4",
+     "slug": "한솥도시락",
+     "name": "한솥도시락",
+     "score": 48.0083
+    },
+    {
+     "id": "289a3729-13ce-409e-99f8-ca918634c035",
+     "slug": "본죽-비빔밥",
+     "name": "본죽&비빔밥",
+     "score": 47.8493
+    },
+    {
+     "id": "a385c672-605a-4ce2-87f1-b105b877252d",
+     "slug": "두찜",
+     "name": "두찜",
+     "score": 38.8415
+    }
+   ],
+   "match": null
+  },
+  {
+   "key": "places-dining-chinese",
+   "name_ko": "중식당",
+   "name_en": "Chinese Restaurants",
+   "name_ja": "中華料理店",
+   "level": 3,
+   "geo_mode": null,
+   "parent_key": "places-dining",
+   "questions": 3,
+   "regional_questions": 46,
+   "brands": 164,
+   "leaders": [
+    {
+     "id": "369d89fc-567a-4967-949f-c2c987afe6a3",
+     "slug": "탕화쿵푸마라탕",
+     "name": "탕화쿵푸마라탕",
+     "score": 92
+    },
+    {
+     "id": "0a97017b-f810-4e71-8f47-8726cf297ad1",
+     "slug": "라화쿵푸",
+     "name": "라화쿵푸",
+     "score": 47.1562
+    },
+    {
+     "id": "ecda6cdd-fc92-4281-9ef4-c7002b252541",
+     "slug": "마라공방",
+     "name": "마라공방",
+     "score": 38.9769
+    }
+   ],
+   "match": null
+  },
+  {
+   "key": "places-dining-japanese",
+   "name_ko": "일식당",
+   "name_en": "Japanese Restaurants",
+   "name_ja": "日本料理店",
+   "level": 3,
+   "geo_mode": null,
+   "parent_key": "places-dining",
+   "questions": 3,
+   "regional_questions": 37,
+   "brands": 151,
+   "leaders": [
+    {
+     "id": "2126b139-a174-422f-a76b-37dc870481da",
+     "slug": "스시로",
+     "name": "스시로",
+     "score": 77.9663
+    },
+    {
+     "id": "c0e666b4-a367-46f5-8775-e59474e7c954",
+     "slug": "갓덴스시",
+     "name": "갓덴스시",
+     "score": 40.0252
+    },
+    {
+     "id": "7ce95aa0-401c-4a41-9503-4a4a024fc9ab",
+     "slug": "쿠라스시",
+     "name": "쿠라스시",
+     "score": 38.9138
+    }
+   ],
+   "match": null
+  },
+  {
+   "key": "places-dining-western",
+   "name_ko": "양식당",
+   "name_en": "Western Restaurants",
+   "name_ja": "西洋料理店",
+   "level": 3,
+   "geo_mode": null,
+   "parent_key": "places-dining",
+   "questions": 4,
+   "regional_questions": 47,
+   "brands": 148,
+   "leaders": [
+    {
+     "id": "829c7c58-9436-499d-839f-e674972cf36c",
+     "slug": "애슐리-퀸즈",
+     "name": "애슐리 퀸즈",
+     "score": 65.0374
+    },
+    {
+     "id": "337933f1-22e3-4edd-911d-36de4e04ca8e",
+     "slug": "빕스",
+     "name": "빕스",
+     "score": 60.9172
+    },
+    {
+     "id": "81023417-9de7-4be6-9e09-fb086fc73f8f",
+     "slug": "아웃백-스테이크하우스",
+     "name": "아웃백 스테이크하우스",
+     "score": 51.0099
+    }
+   ],
+   "match": null
+  }
+ ],
+ "rollup": {
+  "weeks_measured": 11,
+  "latest_week": "2026-12-27",
+  "methodology_version": "7.3"
+ }
+}
