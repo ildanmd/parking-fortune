@@ -4,6 +4,48 @@
  "slug": "places-dining--jeonju",
  "week": "2026-12-27",
  "methodology": "7.3",
+ "top": [
+  {
+   "name": "한국집",
+   "slug": "한국집-jeonju"
+  },
+  {
+   "name": "삼백집 전주본점",
+   "slug": "삼백집-전주본점-jeonju"
+  },
+  {
+   "name": "조점례남문피순대",
+   "slug": "조점례남문피순대-jeonju"
+  },
+  {
+   "name": "자매갈비전골",
+   "slug": "자매갈비전골-jeonju"
+  },
+  {
+   "name": "또순이네집",
+   "slug": "또순이네집-jeonju"
+  },
+  {
+   "name": "현대옥 (전주본점)",
+   "slug": "현대옥-전주본점-jeonju"
+  },
+  {
+   "name": "베테랑 칼국수",
+   "slug": "베테랑-칼국수-jeonju"
+  },
+  {
+   "name": "가족회관",
+   "slug": "가족회관-jeonju"
+  },
+  {
+   "name": "현대옥 (남부시장점)",
+   "slug": "현대옥-남부시장점-jeonju"
+  },
+  {
+   "name": "왱이집",
+   "slug": "왱이집-jeonju"
+  }
+ ],
  "answers": [
   {
    "ai": "Claude Haiku 5.5",
@@ -117,6 +159,7 @@
  "mentions4w": {
   "from": "2026-12-06",
   "to": "2026-12-27",
+  "trials": 24,
   "counts": {
    "한국집": 17,
    "조점례남문피순대": 13,

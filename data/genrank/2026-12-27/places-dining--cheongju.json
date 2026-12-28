@@ -4,6 +4,48 @@
  "slug": "places-dining--cheongju",
  "week": "2026-12-27",
  "methodology": "7.3",
+ "top": [
+  {
+   "name": "봉용불고기",
+   "slug": "봉용불고기-cheongju"
+  },
+  {
+   "name": "백송식당",
+   "slug": "백송식당-cheongju"
+  },
+  {
+   "name": "백로식당 본점",
+   "slug": "백로식당-본점-cheongju"
+  },
+  {
+   "name": "상당집",
+   "slug": "상당집-cheongju"
+  },
+  {
+   "name": "경주집",
+   "slug": "경주집-cheongju"
+  },
+  {
+   "name": "대산보리밥",
+   "slug": "대산보리밥-cheongju"
+  },
+  {
+   "name": "개신동해장국",
+   "slug": "개신동해장국-cheongju"
+  },
+  {
+   "name": "호박꽃 청주점",
+   "slug": "호박꽃-청주점-cheongju"
+  },
+  {
+   "name": "단풍나무 석갈비",
+   "slug": "단풍나무-석갈비-cheongju"
+  },
+  {
+   "name": "오리엔탈시티",
+   "slug": "오리엔탈시티-cheongju"
+  }
+ ],
  "answers": [
   {
    "ai": "Claude Haiku 5.5",
@@ -100,6 +142,7 @@
  "mentions4w": {
   "from": "2026-12-06",
   "to": "2026-12-27",
+  "trials": 24,
   "counts": {
    "백송식당": 7,
    "봉용불고기": 7,
