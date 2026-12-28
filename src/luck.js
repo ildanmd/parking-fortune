@@ -40,20 +40,14 @@ export function dayPillar(date) {
 /** 오늘 기운과 내 기운을 견주어 갈 방향 번호를 얻는다 */
 export const directionOf = (today, me) => mod(2 * me - today, 5);
 
-const MOODS = [
-  '내 구역인 날',
-  '받은 만큼 흘려보내는 날',
-  '눌린 만큼 밀어내는 날',
-  '이긴 만큼 낮추는 날',
-  '쓴 만큼 채우는 날',
-];
-export const moodOf = (today, me) => MOODS[mod(me - today, 5)];
-
 /** 행운의 칸 끝자리 */
 export function luckyDigit(date) {
   const p = dayPillar(date);
   return DIGITS[BRANCH_ELEMENT[p.branch]][p.stem % 2];
 }
+
+/** 끝자리가 같은 칸 셋: 1이면 1, 11, 21 */
+export const luckyNumbers = (date) => { const n = luckyDigit(date) || 10; return [n, n + 10, n + 20]; };
 
 export const weekdayOf = (date) => WEEKDAYS[new Date(utc(date)).getUTCDay()];
 

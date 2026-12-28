@@ -7,7 +7,7 @@ import { render, paths, placeKey } from './view.js';
 const HASH = Boolean(globalThis.__PREVIEW__); // 파일 하나로 여는 미리보기는 주소 뒤 #을 쓴다
 const app = document.getElementById('app');
 const cache = { ...(globalThis.__DATA__ || {}) };
-const ui = { q: '', food: '', birthday: '', geo: '', pressed: false };
+const ui = { q: '', food: '', birthday: '', geo: '', pressed: false, element: null };
 
 const store = {
   get(k) { try { return localStorage.getItem('parkfortune.' + k); } catch { return null; } },
@@ -40,11 +40,12 @@ async function loadRegion(id) {
 
 let turn = 0;
 async function show({ focus = false } = {}) {
+  if (focus) ui.element = null; // 화면을 옮기면 고르던 기운을 지운다
   const mine = ++turn;
   const r = route();
   const today = todayInKorea();
   const region = regionOf(r.regionId) || regionOf(memory.region) || REGIONS[0];
-  const base = { href, today, todayKey: toKey(today), region, ui, me: elementIndex(memory.me) };
+  const base = { href, today, todayKey: toKey(today), region, ui, me: ui.element ?? elementIndex(memory.me) };
   if (r.regionId && !regionOf(r.regionId)) return paint('missing', { ...base, placeKey: 'jeonju-hankookjip' }, focus);
   const wait = cache[region.id] ? 0 : setTimeout(() => mine === turn && paint('loading', { ...base, placeKey: '' }, false), 250);
   let data;
@@ -101,8 +102,11 @@ function patch(ids) {
 }
 function go(path) {
   if (HASH) { if (current() === path) show({ focus: true }); else location.hash = path; return; }
+  // 겨루기에서 기운만 바꿀 때는 맨 위로 튀지 않는다
+  const stay = path.startsWith('/duel/') && location.pathname === '/duel/' && last?.screen === 'duel';
   history.pushState(null, '', path);
-  show({ focus: true });
+  if (stay) show().then(() => app.querySelector(`#main a[href="${path}"]`)?.focus({ preventScroll: true }));
+  else show({ focus: true });
 }
 
 let toastTimer;
@@ -148,9 +152,16 @@ const acts = {
     if (el.dataset.go) { ui.q = ''; go(paths.home()); } else show().then(() => app.querySelector(`[data-act="region"][data-id="${el.dataset.id}"]`)?.focus());
   },
   food(el) { ui.food = ''; remember('place', el.dataset.id); remember('region', el.dataset.id.split('-')[0]); go(paths.home()); },
+  element(el) {
+    ui.element = Number(el.dataset.id);
+    if (!last.ctx.explicit) last.ctx.me = ui.element;
+    patch(['picker', 'picked', 'picks']);
+    document.querySelector(`#picker [data-id="${ui.element}"]`)?.focus();
+  },
+  'need-element'() { document.querySelector('#picker button.cell').focus(); toast('위 칸에서 기운을 하나 골라 주세요.'); },
   'need-birthday'() { ui.pressed = true; patch(['bmsg']); document.getElementById('birthday').focus(); },
-  'share-gift'() { const { ctx: c } = last; share(paths.gift(c.placeKey, c.me, c.todayKey), `${c.region.name} ${c.place.short} 갈 때 쓸 주차운이에요.`); },
-  'share-duel'() { const { ctx: c } = last; share(paths.duel(c.placeKey, c.a, c.b, c.dateKey), `${c.place.short} 갈 때 누구 운으로 댈까?`); },
+  'share-gift'() { const { ctx: c } = last; share(paths.gift(c.placeKey, c.me, c.todayKey), `${c.region.name} ${c.place.short} 갈 때 어디에 주차할지 오늘의 운으로 뽑았어요.`); },
+  'share-duel'() { const { ctx: c } = last; share(paths.duel(c.placeKey, c.a, c.b, c.dateKey), `${c.place.short} 갈 때 누구 운으로 주차할까?`); },
   locate,
   reload() { show({ focus: true }); },
 };

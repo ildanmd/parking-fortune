@@ -7,7 +7,7 @@ import { context, regionData, shell } from './build.mjs';
 const src = (f) => readFile(new URL(`../src/${f}`, import.meta.url), 'utf8');
 const strip = (s) => s.replace(/^import .*$/gm, '').replace(/^export \{.*\};?$/gm, '').replace(/^export (?=const|function|async)/gm, '');
 const wrap = [];
-const names = { luck: 'ELEMENTS,DIRECTIONS,dayPillar,directionOf,moodOf,luckyDigit,weekdayOf,todayInKorea,toKey,parseDate,readBirthday', regions: 'MEASURED,REGIONS,CHECKING,LACKING,regionOf,TOTAL', parking: 'measure,lotsNear,drawFortune,duel', view: 'render,paths,placeKey' };
+const names = { luck: 'ELEMENTS,DIRECTIONS,dayPillar,directionOf,luckyDigit,luckyNumbers,weekdayOf,todayInKorea,toKey,parseDate,readBirthday', regions: 'MEASURED,REGIONS,CHECKING,LACKING,regionOf,TOTAL', parking: 'measure,lotsNear,drawFortune,duel', view: 'render,paths,placeKey' };
 for (const f of ['luck', 'regions', 'parking', 'view']) wrap.push(`const {${names[f]}} = (() => {\n${strip(await src(f + '.js'))}\nreturn {${names[f]}};\n})();`);
 wrap.push(`(() => {\n${strip(await src('app.js'))}\n})();`);
 const safe = (s) => s.replace(/<\/(script)/gi, '<\\/$1');

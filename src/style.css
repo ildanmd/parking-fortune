@@ -33,6 +33,15 @@ h1 em { font-style: normal; color: var(--blue); }
 .tiny { font-size: 13px; color: var(--soft); margin-top: 14px; }
 .h { font-size: 26px; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
 .label { margin: 26px 0 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--blue); font: 700 13px/1.4 var(--mono); }
+.cell.now { flex-direction: column; background: var(--off); color: #66665f; }
+.cell small { font-size: 11px; font-weight: 400; }
+.btn.main.wait { background: #fff; border: 1.5px dashed var(--ink); color: var(--ink); }
+.btn.main.wait:hover { border-color: var(--blue); color: var(--blue); }
+.mean { margin-top: 14px; font-size: 15px; line-height: 1.5; }
+.mean b { margin-right: 4px; }
+.grades { margin: 8px 0 0; font-size: 14px; color: var(--soft); }
+.grades div { display: flex; gap: 10px; padding: 3px 0; }
+.grades dt { flex: none; width: 56px; color: var(--ink); font-weight: 700; }
 .label.plain { border: 0; margin: 20px 0 0; padding: 0; }
 .label .no { margin-right: 6px; }
 
@@ -85,6 +94,7 @@ input::placeholder { color: #6d6d67; opacity: 1; }
 .headline .only-m { padding: 20px 4px 0 0; }
 .date { font: 14px/1.6 var(--mono); color: var(--soft); }
 .dir { color: var(--blue); font-size: 50px; font-weight: 700; line-height: 1.25; letter-spacing: -.03em; margin-top: 4px; }
+.dir.words { font-size: 30px; line-height: 1.3; margin: 8px 0 6px; }
 .lot { font-size: 20px; font-weight: 700; line-height: 1.35; margin-bottom: 6px; }
 .print { border-top: 2px solid var(--ink); margin-top: 16px; }
 .rows { margin-top: 12px; }
@@ -195,6 +205,7 @@ tbody td { padding-top: 12px; }
   .foods button { min-height: 44px; }
   .dir { font-size: 54px; }
   .lot { font-size: 24px; }
+  .dir.words, .ticket .dir.words { font-size: 32px; }
   .left .print { border: 0; margin: 0; }
   .ticket { --pad: 28px; width: 43%; display: flex; flex-direction: column; min-height: 620px; padding: var(--pad); background: var(--paper); border: 1.5px solid var(--ink); }
   .ticket .body { flex: 1; }

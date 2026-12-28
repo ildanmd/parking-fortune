@@ -1,5 +1,5 @@
 // 화면을 HTML 글자로 만든다. 빌드할 때와 브라우저에서 같은 코드를 쓴다.
-import { ELEMENTS, DIRECTIONS, dayPillar, luckyDigit, moodOf, directionOf, weekdayOf, readBirthday } from './luck.js';
+import { ELEMENTS, DIRECTIONS, dayPillar, luckyNumbers, directionOf, weekdayOf, readBirthday } from './luck.js';
 import { drawFortune, duel, lotsNear } from './parking.js';
 import { REGIONS, CHECKING, LACKING, MEASURED, TOTAL, regionOf } from './regions.js';
 
@@ -32,7 +32,7 @@ export const paths = {
 export function costText(f) {
   if (f.why === 'no-place') return '식당 위치를 확인하고 있어요';
   if (f.why === 'no-lot') return '근처에 등록된 주차장이 없어요';
-  if (f.why === 'no-fee') return '요금을 몰라 운값을 못 매겼어요';
+  if (f.why === 'no-fee') return '요금을 몰라서 견주지 못했어요';
   if (f.why === 'nearest') return '제일 가까운 곳이 오늘의 자리예요';
   const step = f.minutes > 0 ? `${f.minutes}분 더 걷고 ` : '';
   if (f.why === 'save') return `${step}${won(-f.won)} 아껴요`;
@@ -62,24 +62,55 @@ const out = (url, t, cls = 'btn') => `<a class="${cls}" href="${esc(url)}" targe
 const button = (act, t, cls = 'btn') => `<button type="button" class="${cls}" data-act="${act}">${t}</button>`;
 const cell = (c, path, t, on) => `<a class="cell" href="${c.href(path)}"${on ? ' aria-current="true"' : ''}>${t}</a>`;
 const cells = (list, name) => `<nav class="cells n${list.length}" aria-label="${name}">${list.join('')}</nav>`;
+/** 기운을 고르는 칸과 뽑기 버튼. 칸은 고르기만 하고, 버튼을 눌러야 결과로 간다 */
+function picker(c, now = null) {
+  const on = now === null ? c.me : c.ui.element ?? null;
+  const again = now !== null;
+  const cellOf = (e, i) => (i === now ? `<span class="cell now">${e.name}<small>지금</small></span>`
+    : `<button type="button" class="cell" data-act="element" data-id="${i}" aria-pressed="${i === on}">${e.name}</button>`);
+  return `<div id="picker">${cells(ELEMENTS.map(cellOf), again ? '다른 기운' : '내 기운')}
+${on === null ? button('need-element', again ? '바꿀 기운을 먼저 골라 주세요' : '내 기운을 먼저 골라 주세요', 'btn main wait')
+    : link(c, paths.place(c.placeKey, on), again ? `${ELEMENTS[on].name} 기운으로 다시 뽑기` : '오늘의 주차운 뽑기', 'btn main')}</div>`;
+}
 const elementCells = (c, on, path, name) => cells(ELEMENTS.map((e, i) => cell(c, path(i), e.name, i === on)), name);
 
 const stamp = (big, small) => `<div class="stamp${big.length > 2 ? ' long' : ''}"><strong>${big}</strong>${small ? `<span>${small}</span>` : ''}</div>`;
-const gradeStamp = (f, small) => stamp(f.grade, `${f.date.m}.${two(f.date.d)} · ${small}`);
+const gradeStamp = (f) => stamp(f.grade, FEELS[f.grade]);
+
+/** 등급의 뜻. 도장 안에는 짧은 말, 도장 옆에는 까닭까지 적는다 */
+export const FEELS = { 대길: '아주 좋아요', 길: '좋아요', 평: '보통이에요', 흉: '아쉬워요', '빈 점괘': '못 정했어요' };
+export function meaning(f) {
+  return {
+    nearest: '제일 가까운 주차장이 뽑혔어요.',
+    save: f.minutes > 5 ? `제일 가까운 곳보다 요금이 싸요. 대신 ${f.minutes}분 더 걸어요.` : `제일 가까운 곳보다 요금이 싸고, ${f.minutes > 0 ? `${f.minutes}분만 더 걸으면 돼요` : '걷는 시간도 비슷해요'}.`,
+    same: '제일 가까운 곳과 요금이 같아요.',
+    more: '제일 가까운 곳보다 요금이 더 들어요.',
+    'no-fee': '요금을 모르는 주차장이 있어요.',
+    'no-lot': '근처에 등록된 주차장이 없어요.',
+    'no-place': '식당 위치를 아직 몰라요.',
+  }[f.why];
+}
+const mean = (f) => `<p class="mean"><b>${f.grade}</b> ${FEELS[f.grade]}. ${meaning(f)}</p>`;
+/** "가운데"는 제일 가까운 곳이라는 뜻이라 그렇게 적는다 */
+const dirName = (d) => (DIRECTIONS[d].angle === null ? '제일 가까운 곳' : DIRECTIONS[d].name);
 
 function spotBlock(f, tag = 'h2') {
   const dir = DIRECTIONS[f.direction];
+  const big = !f.spot ? '<p class="dir words">오늘은 자리를 못 골랐어요</p>'
+    : dir.angle === null ? '<p class="dir words">멀리 갈 것 없이<br>제일 가까운 곳!</p>'
+      : `<p class="dir"><span aria-hidden="true">${dir.arrow}</span> ${dir.name}</p>`;
   return `<div class="spot"><${tag} class="label plain">오늘의 자리</${tag}>
-<p class="dir"><span aria-hidden="true">${dir.arrow}</span> ${dir.name}</p>
+${big}
 ${f.spot ? `<p class="lot">${esc(f.spot.lot.name)}</p>` : ''}</div>`;
 }
 const movedNote = (f) => (f.moved ? '<div class="note"><strong>방향을 옮겼어요</strong><p>그 방향에 주차장이 없어 방향이 제일 가까운 곳으로 옮겼어요.</p></div>' : '');
 const factRows = (f) => rows(
   ...(f.spot ? [row('걷는 시간', walk(f.spot.minutes)), row('2시간 요금', won(f.spot.won), true)] : []),
-  row('행운의 칸', `끝자리 ${luckyDigit(f.date)}번`),
+  row('재미로 보는 행운 번호', `${luckyNumbers(f.date).join(', ')}번 칸`),
 );
 /** 요금을 모르는 주차장의 전화번호 */
-const asks = (f) => (f.why !== 'no-fee' ? '' : [...new Set([f.nearest, f.spot].filter((x) => x.won === null).map((x) => x.lot))].filter((x) => x.phone)
+const asks = (f) => (f.why !== 'no-fee' ? '' : [...new Set([f.nearest, f.spot].filter((x) => x.won === null).map((x) => x.lot))]
+  .filter((x) => x.phone && !/123-?4567$|0000$/.test(x.phone)) // 자료에 섞인 가짜 번호는 뺀다
   .map((x) => `<p class="sub">${esc(x.name)} 요금 문의: <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></p>`).join(''));
 const aiLine = (p) => p.aiParking || '이번 주 AI 답 6개에 이 집의 주차 이야기는 없었어요.';
 
@@ -107,15 +138,15 @@ const screens = {
       no: 1, title: '오늘의 주차운: AI가 맛집은 알려 줬는데, 차는 어디에 대죠?',
       cls: 'home',
       left: `${h1('AI가 맛집은 알려 줬는데,<br><em>차는 어디에 대죠?</em>')}
-<p class="sub">지역과 식당, 내 기운만 고르면 오늘 댈 자리를 정해요. <span class="only-w">점괘는 오른쪽 티켓에 인쇄돼요.</span></p>
+<p class="sub">맛집 갈 때 어디에 주차할지, 오늘의 운으로 골라 드려요</p>
 <section>${label('어디로 가요?', '01')}${cells([...REGIONS.map((x) => `<button type="button" class="cell" data-act="region" data-id="${x.id}" aria-pressed="${x.id === r.id}">${x.name}</button>`), cell(c, paths.regions(), '지역 더 보기')], '지역')}</section>
 <section>${label(`${r.name} 맛집 · AI 추천 순위`, '02')}<div class="pickrow"><span class="rank">${p.rank}위</span><strong>${esc(p.short)}</strong>${link(c, paths.pick(r.id), '바꾸기', 'btn small')}</div></section>
-<section>${label('내 기운을 고르면 점괘가 인쇄돼요', '03')}${elementCells(c, me, (i) => paths.place(c.placeKey, i), '내 기운')}
+<section>${label('내 기운을 고르고 뽑아요', '03')}${picker(c)}
 <p class="ask"><span>기운을 모르겠으면</span>${link(c, paths.birthday(c.placeKey), '생일로 찾기 →', 'more')}</p></section>
 <p class="only-w tiny">출처: GenRank.com · ${MEASURED} 측정</p>`,
-      ticket: `<div class="only-w"><p class="h">${r.name} ${esc(p.short)} 주차운</p><p class="sub">${me === null ? '기운을 골라 주세요' : `${ELEMENTS[me].name} 기운을 골랐어요`}</p></div>`,
-      stub: `<p class="lead">절취선 아래는 점괘가 찍히는 자리예요.</p><p class="sub">기운을 고르는 순간, 방향과 주차장, 요금이 영수증처럼 나와요.</p>
-<div class="only-w">${rows(row('지역', r.name), row('식당', `${esc(p.short)} · AI 추천 ${p.rank}위`), row('내 기운', me === null ? '아직' : ELEMENTS[me].name))}</div>
+      ticket: `<div class="only-w" id="picked"><p class="h">${r.name} ${esc(p.short)} 주차운</p><p class="sub">${me === null ? '기운을 골라 주세요' : `${ELEMENTS[me].name} 기운을 골랐어요`}</p></div>`,
+      stub: `<p class="lead">뽑으면 이런 걸 알려 드려요.</p><p class="sub">오늘 댈 주차장과 걷는 시간, 2시간 요금이 나와요.</p>
+<div class="only-w" id="picks">${rows(row('지역', r.name), row('식당', `${esc(p.short)} · AI 추천 ${p.rank}위`), row('내 기운', me === null ? '아직' : ELEMENTS[me].name))}</div>
 <div class="src mid"><div>${barcode(c.no)}<p>${c.no}</p></div><p class="red right">실시간 빈자리는<br>보여주지 않아요.</p></div>
 <div class="src line only-m"><div><p>출처: GenRank.com</p><p>${MEASURED} 측정</p></div>${out(r.source, 'GenRank 원본 보기 ↗', 'orig')}</div>
 <p class="fin">PARKING FORTUNE</p>`,
@@ -168,9 +199,9 @@ ${others('only-m')}`,
 <p class="sub">태어난 날의 일간으로 봐요. 센 기운이나 태어난 달로 본 기운과는 다를 수 있어요.</p>
 <label for="birthday">태어난 날 (양력)</label><input id="birthday" type="text" inputmode="numeric" data-ui="birthday" value="${esc(c.ui.birthday)}" placeholder="1990. 03. 04." autocomplete="bday" maxlength="14" aria-describedby="bmsg"${error ? ' aria-invalid="true"' : ''}>
 <div id="bmsg" aria-live="polite">${error ? `<p class="error"><span aria-hidden="true">!</span>${error}</p>` : ''}<div class="only-m">${result}</div></div>
-<div id="bgo">${ok ? link(c, paths.place(c.placeKey, b.element), '점괘 펼치기', 'btn main') : button('need-birthday', '점괘 펼치기', 'btn main')}</div>
+<div id="bgo">${ok ? link(c, paths.place(c.placeKey, b.element), '오늘의 주차운 뽑기', 'btn main') : button('need-birthday', '오늘의 주차운 뽑기', 'btn main')}</div>
 <p class="tiny">입력한 날짜는 공유 링크에도 담기지 않아요.</p>`,
-      ticket: `<div class="only-w" id="bticket"><p class="h">당신의 기운</p>${ok ? `<p class="sub">생일로 찾은 기운이에요.</p><div class="mine bare"><p class="el">${e.name}, ${e.thing}</p>${stamp(e.name)}</div>${rows(row('오늘의 방향', DIRECTIONS[directionOf(dayPillar(c.today).element, b.element)].name), row('다음', '점괘 펼치기'))}` : '<p class="sub">생일을 넣으면 여기에 찍혀요.</p>'}</div>`,
+      ticket: `<div class="only-w" id="bticket"><p class="h">당신의 기운</p>${ok ? `<p class="sub">생일로 찾은 기운이에요.</p><div class="mine bare"><p class="el">${e.name}, ${e.thing}</p>${stamp(e.name)}</div>${rows(row('오늘의 방향', dirName(directionOf(dayPillar(c.today).element, b.element))), row('다음', '주차운 뽑기'))}` : '<p class="sub">생일을 넣으면 여기에 찍혀요.</p>'}</div>`,
       stub: sourceStub(c),
     };
   },
@@ -185,20 +216,19 @@ ${others('only-m')}`,
         no: 5, title,
         left: `${h1(`${name} 주차운`)}<p class="sub">${when(c.today)} · ${dayName(c.today)}</p>
 <p>${aiLine(p)}</p>${near ? `${label('제일 가까운 곳')}<div class="near"><strong>${esc(near.lot.name)}</strong><b>${walk(near.minutes)} · ${won(near.won)}</b></div>` : `<div class="note"><strong>빈 점괘</strong><p>${p.lat === null ? '식당 위치를 확인하고 있어요. 식당에 먼저 물어보세요.' : `${name} 근처에 등록된 주차장이 없어요. 식당에 먼저 물어보세요.`}</p></div>`}
-<section>${label('내 기운을 고르면 점괘가 인쇄돼요')}${elementCells(c, null, (i) => paths.place(c.placeKey, i), '내 기운')}<p class="ask"><span>기운을 모르겠으면</span>${link(c, paths.birthday(c.placeKey), '생일로 찾기 →', 'more')}</p></section>
+<section>${label('내 기운을 고르고 뽑아요')}${picker(c)}<p class="ask"><span>기운을 모르겠으면</span>${link(c, paths.birthday(c.placeKey), '생일로 찾기 →', 'more')}</p></section>
 ${link(c, paths.pick(r.id), '식당 바꾸기', 'btn wide')}`,
-        ticket: `<div class="only-w"><p class="h">${name}</p><p class="sub">기운을 고르면 여기에 인쇄돼요.</p></div>`,
+        ticket: `<div class="only-w"><p class="h">${name}</p><p class="sub">뽑으면 오늘 댈 주차장이 나와요.</p></div>`,
         stub: sourceStub(c),
       };
     }
     const f = drawFortune(p, c.lots, me, c.today);
-    const dir = DIRECTIONS[f.direction].name;
-    const mood = `${ELEMENTS[me].name} 기운에게는 ${moodOf(f.today.element, me)}이에요.`;
     const none = !f.spot;
     return {
       no: 5, title, cls: 'printing',
-      left: `<div class="headline"><div>${h1(`${name} 주차운`)}<p class="date">${when(c.today)} · ${dayName(c.today)}</p><p class="sub">${name} · ${ELEMENTS[me].name} 기운</p></div><div class="only-m">${gradeStamp(f, dir)}</div></div>
-<div class="print">${spotBlock(f)}<p class="sub">${aiLine(p)}</p><p class="sub">${mood}</p>
+      left: `<div class="headline"><div>${h1(`${name} 주차운`)}<p class="date">${when(c.today)} · ${dayName(c.today)}</p><p class="sub">${name} · ${ELEMENTS[me].name} 기운</p></div><div class="only-m">${gradeStamp(f)}</div></div>
+${mean(f)}
+<div class="print">${spotBlock(f)}<p class="sub">${aiLine(p)}</p>
 ${movedNote(f)}
 <div class="only-m">${none ? '' : factRows(f)}</div>
 <p class="bar">${costText(f)}</p>
@@ -207,8 +237,8 @@ ${none ? `<p class="sub">${f.why === 'no-place' ? '지점이 여러 곳이거나
 ${asks(f)}</div>
 <div class="acts">${none ? link(c, paths.pick(r.id), '다른 식당 고르기', 'btn main') : out(mapLink(f.spot.lot), '길 찾기 →', 'btn main')}
 ${none ? '' : link(c, paths.duel(c.placeKey, me), '동승자랑 겨루기')}${button('share-gift', '점괘 보내기')}</div>
-<section>${label('다른 기운으로 다시 뽑기')}${elementCells(c, me, (i) => paths.place(c.placeKey, i), '다른 기운')}</section>${none ? '' : link(c, paths.pick(r.id), '식당 바꾸기', 'btn wide')}`,
-      ticket: `<div class="only-w headline"><div><p class="h">${name}</p><p class="sub">${c.today.m}.${two(c.today.d)} ${weekdayOf(c.today)}요일 · ${ELEMENTS[me].name} 기운</p></div>${gradeStamp(f, dir)}</div>`,
+<section>${label('다른 기운으로 다시 뽑기')}${picker(c, me)}</section>${none ? '' : link(c, paths.pick(r.id), '식당 바꾸기', 'btn wide')}`,
+      ticket: `<div class="only-w headline"><div><p class="h">${name}</p><p class="sub">${c.today.m}.${two(c.today.d)} ${weekdayOf(c.today)}요일 · ${ELEMENTS[me].name} 기운</p></div>${gradeStamp(f)}</div>`,
       stub: `<div class="only-w print">${spotBlock(f, 'p')}${factRows(f)}</div>${sourceStub(c, '<p class="fun">뽑기는 재미로, 자리와 요금은 등록된 자료로 정해요.</p>')}`,
     };
   },
@@ -224,7 +254,7 @@ ${none ? '' : link(c, paths.duel(c.placeKey, me), '동승자랑 겨루기')}${bu
     const title2 = !both ? '누구 운으로 댈까?' : win === null ? '못 겨뤄요' : win === 0 ? '비겼어요!' : `${who} 운으로!`;
     const best = both && win !== null ? (win <= 0 ? a : b) : null;
     const card = (f, name, won2) => `<div class="duelcard${won2 ? ' win' : ''}"><p class="sub">${name}${f ? `, ${ELEMENTS[f.me].name}` : ''}</p>${won2 ? `<span class="badge">${name} 승</span>` : ''}
-${f ? `<div class="in">${gradeStamp(f, `${ELEMENTS[f.me].name} 기운`)}<div><strong>${f.spot ? esc(f.spot.lot.name) : '자리 없음'}</strong><p class="cost">${costText(f)}</p></div></div>` : '<p class="sub">기운을 골라 주세요.</p>'}</div>`;
+${f ? `<div class="in">${gradeStamp(f)}<div><strong>${f.spot ? esc(f.spot.lot.name) : '자리 없음'}</strong><p class="cost">${costText(f)}</p></div></div>` : '<p class="sub">기운을 골라 주세요.</p>'}</div>`;
     const cards = `${card(a, '운전자', win < 0)}${card(b, '동승자', win > 0)}`;
     return {
       no: 6, title: '누구 운으로 댈까 | 오늘의 주차운',
@@ -243,16 +273,16 @@ ${f ? `<div class="in">${gradeStamp(f, `${ELEMENTS[f.me].name} 기운`)}<div><st
     const { region: r, place: p } = c;
     const f = drawFortune(p, c.lots, c.me, c.date);
     const name = `${r.name} ${esc(p.short)}`;
-    const dir = DIRECTIONS[f.direction].name;
     const old = c.dateKey !== c.todayKey;
     return {
       no: 7, title: '받은 점괘 | 오늘의 주차운',
       left: `${h1(`${esc(p.short)} 갈 때 쓸 <span class="nb">점괘를 받았어요</span>`)}
-<div class="card giftcard"><div class="headline"><div><p class="sub">${when(c.date)}, ${dayName(c.date)}</p><p><b>${name}, ${ELEMENTS[c.me].name} 기운</b></p></div><div class="only-m">${gradeStamp(f, dir)}</div></div>
+<div class="card giftcard"><div class="headline"><div><p class="sub">${when(c.date)}, ${dayName(c.date)}</p><p><b>${name}, ${ELEMENTS[c.me].name} 기운</b></p></div><div class="only-m">${gradeStamp(f)}</div></div>
+${mean(f)}
 ${old ? `<p class="note">${when(c.date)}에 뽑은 점괘예요. 오늘은 방향이 다를 수 있어요.</p>` : ''}<p class="sub only-m">${aiLine(p)}</p>${spotBlock(f)}${movedNote(f)}<div class="only-m">${f.spot ? factRows(f) : ''}</div><p class="bar">${costText(f)}</p></div>
 <div class="acts one">${f.spot ? out(mapLink(f.spot.lot), '이 자리로 길 찾기', 'btn main') : ''}${link(c, paths.place(c.placeKey), '나도 뽑아 보기')}</div>
 <p class="tiny">보낸 사람의 생일은 담겨 있지 않아요.</p>`,
-      ticket: `<div class="only-w"><div class="headline"><div><p class="h">${name}</p><p class="sub">${c.date.m}.${two(c.date.d)} ${weekdayOf(c.date)}요일 · ${ELEMENTS[c.me].name} 기운</p></div>${gradeStamp(f, dir)}</div><p class="sub">${aiLine(p)}</p>${factRows(f)}</div>`,
+      ticket: `<div class="only-w"><div class="headline"><div><p class="h">${name}</p><p class="sub">${c.date.m}.${two(c.date.d)} ${weekdayOf(c.date)}요일 · ${ELEMENTS[c.me].name} 기운</p></div>${gradeStamp(f)}</div><p class="sub">${aiLine(p)}</p>${factRows(f)}</div>`,
       stub: sourceStub(c),
     };
   },
@@ -284,8 +314,8 @@ ${old ? `<p class="note">${when(c.date)}에 뽑은 점괘예요. 오늘은 방�
       no: 10, title: '자료와 방법 | 오늘의 주차운',
       left: `${h1('이렇게 뽑아요')}<ol class="steps">
 ${item(1, 'AI가 빠뜨린 주차', `전주·대구·청주 맛집 답 ${TOTAL.answers}개에 가게 이름이 ${TOTAL.names}개 나왔고, 주차가 된다고 한 곳은 ${TOTAL.withParking}곳이에요. 질문에서 주차를 묻지는 않았어요.`)}
-${item(2, '방향은 재미로', '목은 동, 화는 남, 토는 가운데, 금은 서, 수는 북. 오늘의 기운과 내 기운을 견주어 정해요. 전통 택일법은 아니에요.')}
-${item(3, '등급은 실제 자료로', '돈을 아끼고 5분 이하로 더 걸으면 대길, 요금이 같으면 평, 돈이 더 들면 흉이에요. 제일 가까운 곳이 내 자리면 길이에요.')}
+${item(2, '방향은 재미로', '오늘의 기운과 내 기운을 견주어 동, 남, 서, 북 중 어느 쪽 주차장에 댈지 정해요. 가운데가 나오면 제일 가까운 곳이에요. 행운 번호도 재미로 보는 숫자이고, 그 칸이 비어 있다는 뜻은 아니에요. 전통 택일법은 아니에요.')}
+${item(3, '도장은 실제 자료로', `제일 가까운 주차장과 견주어 도장을 찍어요.</p><dl class="grades">${[['대길', '요금이 더 싸고, 더 걸어도 5분까지예요.'], ['길', '제일 가까운 주차장이거나, 요금은 싸지만 5분 넘게 더 걸어요.'], ['평', '요금이 같아요.'], ['흉', '요금이 더 들어요.'], ['빈 점괘', '주차장이나 요금, 식당 위치를 몰라요.']].map(([g, t]) => `<div><dt>${g}</dt><dd><b>${FEELS[g]}.</b> ${t}</dd></div>`).join('')}</dl><p class="sub">`)}
 ${item(4, '모르는 것', `실시간 빈자리는 자료에 없어요. 걷는 시간은 직선거리로 어림한 값이에요. 지점을 가려내지 못한 식당은 자리를 지어내지 않고 빈 점괘로 둬요. 설날과 추석처럼 날짜가 바뀌는 공휴일은 알아채지 못해요.`)}</ol>
 <div class="card only-m"><h2>출처</h2>${src}${out(c.region.source, 'GenRank 원본 보기 ↗', 'more')}</div>
 <p class="tiny">${link(c, paths.help(), '안 될 때 보이는 말 →', 'more')}</p>`,
@@ -303,7 +333,7 @@ ${box('자료를 못 받았을 때', '자료를 못 받았어요', '인터넷을
       no: 8, title: '안 될 때 보이는 말 | 오늘의 주차운',
       left: `${h1('안 될 때 보이는 말')}<p class="sub">실패해도 다음 행동이 보이게 해요.</p>
 ${box('근처에 주차장이 없을 때', '빈 점괘', '청주 백송식당 근처에 등록된 주차장이 없어요. 식당에 먼저 물어보세요.', link(c, paths.pick('cheongju'), '다른 식당 고르기'))}
-${box('요금을 모를 때', '빈 점괘', '요금을 몰라 운값을 못 매겼어요. 자리와 걷는 시간은 보여 드려요.')}
+${box('요금을 모를 때', '빈 점괘', '요금을 몰라서 좋은지 나쁜지 정하지 못했어요. 자리와 걷는 시간은 보여 드려요.')}
 ${box('그 방향에 없을 때', '방향을 옮겼어요', '그 방향에 주차장이 없어 방향이 제일 가까운 곳으로 옮겼어요.')}${rest('only-m')}`,
       ticket: `<div class="only-w"><p class="h">나머지 상태</p><p class="sub">실패해도 다음 행동이 보여요.</p></div>${rest('only-w')}`,
       stub: sourceStub(c),

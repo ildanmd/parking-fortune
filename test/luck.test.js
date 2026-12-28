@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ELEMENTS, DIRECTIONS, dayPillar, directionOf, luckyDigit, moodOf, readBirthday, parseDate, todayInKorea, weekdayOf } from '../src/luck.js';
+import { ELEMENTS, DIRECTIONS, dayPillar, directionOf, luckyDigit, luckyNumbers, readBirthday, parseDate, todayInKorea, weekdayOf } from '../src/luck.js';
 
 const D = (y, m, d) => ({ y, m, d });
 
@@ -35,10 +35,9 @@ test('간지는 하루에 하나씩 넘어가고 60일마다 돌아온다', () =
   assert.equal(dayPillar(D(2027, 2, 26)).name, '병자');
 });
 
-test('말투는 방향과 짝이 맞는다', () => {
-  assert.equal(moodOf(1, 2), '받은 만큼 흘려보내는 날');
-  assert.equal(moodOf(1, 1), '내 구역인 날');
-  assert.equal(moodOf(1, 0), '쓴 만큼 채우는 날');
+test('행운 번호는 끝자리가 같은 칸 셋이다', () => {
+  assert.deepEqual(luckyNumbers(D(2026, 12, 28)), [1, 11, 21]);
+  for (let d = 1; d <= 31; d++) for (const n of luckyNumbers(D(2027, 1, d))) assert.equal(n % 10, luckyDigit(D(2027, 1, d)));
 });
 
 test('생일로 기운을 찾고 틀린 날을 가려낸다', () => {
