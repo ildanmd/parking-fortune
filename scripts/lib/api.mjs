@@ -15,7 +15,7 @@ async function getJson(name, url, headers = {}) {
     try {
       res = await fetch(url, { headers: { accept: 'application/json', ...headers }, signal: AbortSignal.timeout(20000) });
     } catch (e) {
-      if (i < 2) { await sleep(3000 * (i + 1)); continue; }
+      if (i < 4) { await sleep(3000 * (i + 1)); continue; }
       throw new Error(`${name}: 접속하지 못했어요 (${e.cause?.code || e.name})`);
     }
     if (res.status === 429 && i < 2) { await sleep(1000 * (Number(res.headers.get('retry-after')) || 30)); continue; }

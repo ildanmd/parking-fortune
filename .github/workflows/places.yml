@@ -1,0 +1,24 @@
+name: 식당 위치 후보 찾기
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/fetch-place.mjs, .github/workflows/places.yml]
+permissions:
+  contents: write
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [jeonju, daegu, cheongju]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # 공공데이터포털은 가끔 접속이 안 된다. 안 되면 이 작업만 다시 실행한다
+      - run: node scripts/fetch-place.mjs ${{ matrix.region }}
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - run: sh scripts/save-data.sh

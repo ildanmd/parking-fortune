@@ -2,27 +2,19 @@ name: 자료 받기
 on:
   workflow_dispatch:
   push:
-    paths: [scripts/fetch-genrank.mjs, scripts/fetch-place.mjs]
+    paths: [scripts/fetch-genrank.mjs]
 permissions:
   contents: write
 concurrency: collect
 jobs:
-  collect:
+  genrank:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
-      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/fetch-genrank.mjs
-      - run: node scripts/fetch-place.mjs
-      - name: 바뀐 자료만 저장
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || (git commit -m "자료 갱신" && git pull --rebase && git push)
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - run: sh scripts/save-data.sh

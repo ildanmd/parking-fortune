@@ -1,6 +1,7 @@
 // 상가(상권)정보에서 추천 식당과 이름이 맞는 가게를 찾아 후보로 적는다.
+// 사용법: node scripts/fetch-place.mjs [jeonju|daegu|cheongju]
 // 고르는 일은 사람이 하고, 고른 결과는 data/matches.json에 적는다.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { storesInDistrict } from './lib/api.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -12,8 +13,11 @@ const DISTRICTS = {
 };
 const plain = (s) => String(s || '').normalize('NFC').replace(/[\s()·.,&-]/g, '').toLowerCase();
 const { places } = JSON.parse(await readFile(new URL('data/matches.json', root), 'utf8'));
-const out = {};
+const only = process.argv[2];
+await mkdir(new URL('data/place-candidates/', root), { recursive: true });
 for (const [region, codes] of Object.entries(DISTRICTS)) {
+  if (only && only !== region) continue;
+  const out = {};
   const lists = [];
   for (const code of codes) {
     const s = await storesInDistrict(code, { indsLclsCd: 'I2' });
@@ -29,5 +33,5 @@ for (const [region, codes] of Object.entries(DISTRICTS)) {
       .slice(0, 40);
     console.log(`  ${p.name}: 후보 ${out[`${region}-${p.id}`].length}곳`);
   }
+  await writeFile(new URL(`data/place-candidates/${region}.json`, root), JSON.stringify(out, null, 1) + '\n');
 }
-await writeFile(new URL('data/place-candidates.json', root), JSON.stringify(out, null, 1) + '\n');
