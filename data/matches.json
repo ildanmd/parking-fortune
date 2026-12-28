@@ -1,0 +1,244 @@
+{
+ "places": [
+  {
+   "region": "jeonju",
+   "rank": 1,
+   "id": "hankookjip",
+   "name": "한국집",
+   "short": "한국집",
+   "mentions": 17
+  },
+  {
+   "region": "jeonju",
+   "rank": 2,
+   "id": "sambaekjip",
+   "name": "삼백집 전주본점",
+   "short": "삼백집",
+   "mentions": 12
+  },
+  {
+   "region": "jeonju",
+   "rank": 3,
+   "id": "jojeomrye",
+   "name": "조점례남문피순대",
+   "short": "조점례남문피순대",
+   "mentions": 13
+  },
+  {
+   "region": "jeonju",
+   "rank": 4,
+   "id": "jamaegalbi",
+   "name": "자매갈비전골",
+   "short": "자매갈비전골",
+   "mentions": 9
+  },
+  {
+   "region": "jeonju",
+   "rank": 5,
+   "id": "ttosuni",
+   "name": "또순이네집",
+   "short": "또순이네집",
+   "mentions": 5
+  },
+  {
+   "region": "jeonju",
+   "rank": 6,
+   "id": "hyundaiok-jeonju",
+   "name": "현대옥 전주본점",
+   "short": "현대옥 전주본점",
+   "mentions": 9
+  },
+  {
+   "region": "jeonju",
+   "rank": 7,
+   "id": "veteran",
+   "name": "베테랑 칼국수",
+   "short": "베테랑 칼국수",
+   "mentions": 9
+  },
+  {
+   "region": "jeonju",
+   "rank": 8,
+   "id": "gajok",
+   "name": "가족회관",
+   "short": "가족회관",
+   "mentions": 5
+  },
+  {
+   "region": "jeonju",
+   "rank": 9,
+   "id": "hyundaiok-nambu",
+   "name": "현대옥 남부시장점",
+   "short": "현대옥 남부시장점",
+   "mentions": 6
+  },
+  {
+   "region": "jeonju",
+   "rank": 10,
+   "id": "waengi",
+   "name": "왱이집",
+   "short": "왱이집",
+   "mentions": 5
+  },
+  {
+   "region": "daegu",
+   "rank": 1,
+   "id": "wanggeomi",
+   "name": "왕거미식당",
+   "short": "왕거미식당",
+   "mentions": 13
+  },
+  {
+   "region": "daegu",
+   "rank": 2,
+   "id": "miseongbogeo",
+   "name": "미성복어불고기 들안길본점",
+   "short": "미성복어불고기",
+   "mentions": 6
+  },
+  {
+   "region": "daegu",
+   "rank": 3,
+   "id": "hyomokgol",
+   "name": "효목골막창",
+   "short": "효목골막창",
+   "mentions": 3
+  },
+  {
+   "region": "daegu",
+   "rank": 4,
+   "id": "uyaji",
+   "name": "우야지막창",
+   "short": "우야지막창",
+   "mentions": 4
+  },
+  {
+   "region": "daegu",
+   "rank": 5,
+   "id": "miseongdang",
+   "name": "미성당 본점",
+   "short": "미성당",
+   "mentions": 6
+  },
+  {
+   "region": "daegu",
+   "rank": 6,
+   "id": "kkangine",
+   "name": "깡이네막창",
+   "short": "깡이네막창",
+   "mentions": 4
+  },
+  {
+   "region": "daegu",
+   "rank": 7,
+   "id": "gukil",
+   "name": "국일따로국밥",
+   "short": "국일따로국밥",
+   "mentions": 5
+  },
+  {
+   "region": "daegu",
+   "rank": 8,
+   "id": "janggeumi",
+   "name": "장금이 국시집",
+   "short": "장금이 국시집",
+   "mentions": 3
+  },
+  {
+   "region": "daegu",
+   "rank": 9,
+   "id": "beonggeul",
+   "name": "벙글벙글찜갈비",
+   "short": "벙글벙글찜갈비",
+   "mentions": 5
+  },
+  {
+   "region": "daegu",
+   "rank": 10,
+   "id": "jungang",
+   "name": "중앙떡볶이",
+   "short": "중앙떡볶이",
+   "mentions": 5
+  },
+  {
+   "region": "cheongju",
+   "rank": 1,
+   "id": "bongyong",
+   "name": "봉용불고기",
+   "short": "봉용불고기",
+   "mentions": 7
+  },
+  {
+   "region": "cheongju",
+   "rank": 2,
+   "id": "baeksong",
+   "name": "백송식당",
+   "short": "백송식당",
+   "mentions": 7
+  },
+  {
+   "region": "cheongju",
+   "rank": 3,
+   "id": "baekro",
+   "name": "백로식당 본점",
+   "short": "백로식당",
+   "mentions": 5
+  },
+  {
+   "region": "cheongju",
+   "rank": 4,
+   "id": "sangdang",
+   "name": "상당집",
+   "short": "상당집",
+   "mentions": 4
+  },
+  {
+   "region": "cheongju",
+   "rank": 5,
+   "id": "gyeongju",
+   "name": "경주집",
+   "short": "경주집",
+   "mentions": 2
+  },
+  {
+   "region": "cheongju",
+   "rank": 6,
+   "id": "daesan",
+   "name": "대산보리밥",
+   "short": "대산보리밥",
+   "mentions": 5
+  },
+  {
+   "region": "cheongju",
+   "rank": 7,
+   "id": "gaesin",
+   "name": "개신동해장국",
+   "short": "개신동해장국",
+   "mentions": 5
+  },
+  {
+   "region": "cheongju",
+   "rank": 8,
+   "id": "hobak",
+   "name": "호박꽃 청주점",
+   "short": "호박꽃",
+   "mentions": 2
+  },
+  {
+   "region": "cheongju",
+   "rank": 9,
+   "id": "danpung",
+   "name": "단풍나무 석갈비",
+   "short": "단풍나무 석갈비",
+   "mentions": 5
+  },
+  {
+   "region": "cheongju",
+   "rank": 10,
+   "id": "oriental",
+   "name": "오리엔탈시티",
+   "short": "오리엔탈시티",
+   "mentions": 4
+  }
+ ]
+}

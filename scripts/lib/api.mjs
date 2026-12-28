@@ -40,14 +40,13 @@ export async function genrank(path, params = {}) {
   return getJson('GenRank', `${GENRANK}${path}?${new URLSearchParams({ language: 'ko', ...params })}`, { authorization: `Bearer ${key}` });
 }
 
-/** 상가(상권)정보에서 한 점 둘레의 가게를 모두 받는다 */
-export async function storesNear({ lat, lon }, radius, params = {}) {
+async function stores(operation, params) {
   const raw = need('DATA_GO_KR_KEY');
   const key = raw.includes('%') ? decodeURIComponent(raw) : raw;
   const out = [];
-  for (let pageNo = 1; pageNo <= 20; pageNo++) {
-    const q = new URLSearchParams({ serviceKey: key, type: 'json', numOfRows: '1000', pageNo: String(pageNo), radius: String(radius), cx: String(lon), cy: String(lat), ...params });
-    const { header, body } = await getJson('상가정보', `${STORES}/storeListInRadius?${q}`);
+  for (let pageNo = 1; pageNo <= 60; pageNo++) {
+    const q = new URLSearchParams({ serviceKey: key, type: 'json', numOfRows: '1000', pageNo: String(pageNo), ...params });
+    const { header, body } = await getJson('상가정보', `${STORES}/${operation}?${q}`);
     if (header?.resultCode === '03') return out; // 자료 없음
     if (header?.resultCode !== '00') throw new Error(`상가정보: ${header?.resultCode} ${header?.resultMsg}`);
     const items = body?.items || [];
@@ -56,3 +55,7 @@ export async function storesNear({ lat, lon }, radius, params = {}) {
   }
   return out;
 }
+/** 한 점 둘레의 가게 */
+export const storesNear = ({ lat, lon }, radius, params = {}) => stores('storeListInRadius', { radius: String(radius), cx: String(lon), cy: String(lat), ...params });
+/** 시군구 하나의 가게 */
+export const storesInDistrict = (code, params = {}) => stores('storeListInDong', { divId: 'signguCd', key: code, ...params });
