@@ -1,7 +1,7 @@
 // 화면 글자를 HTML 문서 하나로 감싼다. 꾸밈 규칙은 문서 안에 바로 넣는다.
-import { esc } from './view.js';
+import { answersOf, esc, paths } from './view.js';
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=Orbit&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=Nanum+Pen+Script&family=Orbit&display=swap';
 // 스크립트를 받는다. 못 받으면 주소를 바꿔 두 번 더 받아 보고, 그래도 안 되면 다시 받기를 보여 준다
 export const LOADER = `(function(){var src=document.currentScript.getAttribute('data-src'),html=document.documentElement,n=0;
 function get(){var s=document.createElement('script'),done=false,timer;function miss(){if(done||html.dataset.app)return;done=true;clearTimeout(timer);n++;if(n<3){setTimeout(get,n*1000);return}
@@ -13,10 +13,10 @@ export const LOADER_HASH = 'sha256-PhoHM/RvOBJpNtDcLXkCCVgJmQerX1HSUsFYfahBIfI='
 
 /** og: 공유 그림이 있는 이름들. 식당 그림이 없으면 지역 그림, 그것도 없으면 첫 그림을 쓴다 */
 export function ogImage(screen, ctx, og) {
-  const name = { place: ctx.placeKey, gift: ctx.placeKey, duel: 'duel', region: `r-${ctx.region.id}`, pick: `r-${ctx.region.id}`, found: 'found', method: 'method', help: 'help' }[screen] || 'home';
+  const name = { place: ctx.placeKey, gift: ctx.placeKey, duel: 'duel', region: `r-${ctx.region.id}`, pick: `r-${ctx.region.id}`, red: 'red', found: 'found', method: 'method', help: 'help' }[screen] || 'home';
   return [name, `r-${ctx.region.id}`, 'home'].find((n) => og.includes(n)) || 'home';
 }
-const CANONICAL = { home: () => '/', place: (c) => `/p/${c.placeKey}/`, region: (c) => `/r/${c.region.id}/`, found: () => '/found/', method: () => '/method/', help: () => '/help/' };
+const CANONICAL = { home: () => '/', place: (c) => `/p/${c.placeKey}/`, region: (c) => `/r/${c.region.id}/`, red: (c) => paths.red(c.region.id, answersOf(c.live, c.region.id).find((x) => x.slug === c.ai)?.slug), found: () => '/found/', method: () => '/method/', help: () => '/help/' };
 
 /** 서버가 화면을 만들다 실패했을 때. 다른 모듈의 화면 코드를 쓰지 않는다 */
 export const errorPage = (css) => `<!doctype html>
@@ -38,7 +38,7 @@ export function documentOf({ screen, ctx, page }, { css, og, origin, version }) 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${t}</title>
 <meta name="description" content="${d}">
-${path ? `<link rel="canonical" href="${origin}${path}">` : '<meta name="robots" content="noindex, follow">'}
+${path ? `<link rel="canonical" href="${origin}${esc(path)}">` : '<meta name="robots" content="noindex, follow">'}
 <meta property="og:site_name" content="오늘의 주차운">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${t}">
@@ -46,7 +46,7 @@ ${path ? `<link rel="canonical" href="${origin}${path}">` : '<meta name="robots"
 <meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-${path ? `<meta property="og:url" content="${origin}${path}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+${path ? `<meta property="og:url" content="${origin}${esc(path)}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0047AB">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">

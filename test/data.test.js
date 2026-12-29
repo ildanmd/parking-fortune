@@ -80,6 +80,9 @@ test('받아 온 자료가 이상하거나 더 오래됐으면 배포한 자료�
   assert.equal(newer({ ...live, week: '2020-01-05' }, live), live);
   const broken = structuredClone(live); broken.regions.daegu.places[0].lat = 'x';
   assert.equal(newer(broken, live), live);
+  // 빨간펜에 쓸 값이 없는 옛 모양이 남아 있어도 새 화면이 멈추지 않는다
+  const old = structuredClone(live); delete old.found.here.byAi;
+  assert.equal(newer(old, live), live);
   const next = { ...live, week: '2027-01-03' };
   assert.equal(newer(next, live), next);
 });

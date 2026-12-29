@@ -3,9 +3,9 @@
 import { readBirthday, todayInKorea, ELEMENTS } from './luck.js';
 import { REGIONS } from './regions.js';
 import { drawFortune, measure } from './parking.js';
-import { render, paths, placeKey, costText, stateNote, ticketNo } from './view.js';
+import { render, paths, placeKey, costText, pickAnswer, stateNote, ticketNo } from './view.js';
 import { resolve } from './route.js';
-import { drawCard } from './card.js';
+import { drawCard, drawRed } from './card.js';
 
 const app = document.getElementById('app');
 const store = {
@@ -87,19 +87,28 @@ async function share(path, text) {
   try { await navigator.clipboard.writeText(`${text} ${url}`); toast('링크를 복사했어요. 붙여넣어 보내 주세요.'); }
   catch { prompt('이 링크를 복사해 보내 주세요.', url); }
 }
-async function saveCard() {
-  const c = last.ctx;
-  const f = drawFortune(c.place, c.lots, c.me, c.today);
+/** 그림을 만들어 저장하거나, 휴대폰이면 보내기 창을 연다 */
+async function saveImage(draw, name, done) {
   let blob;
-  try { blob = await drawCard({ f, place: c.place, region: c.region, live, no: ticketNo(c.today, 'place') }); } catch { toast('그림을 만들지 못했어요. 화면을 찍어서 보내 주세요.'); return; }
-  const file = new File([blob], `parking-ticket-${c.todayKey}.png`, { type: 'image/png' });
+  try { blob = await draw(); } catch { toast('그림을 만들지 못했어요. 화면을 찍어서 보내 주세요.'); return; }
+  const file = new File([blob], name, { type: 'image/png' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  toast('표를 그림으로 저장했어요.');
+  toast(done);
+}
+function saveCard() {
+  const c = last.ctx;
+  const f = drawFortune(c.place, c.lots, c.me, c.today);
+  return saveImage(() => drawCard({ f, place: c.place, region: c.region, no: ticketNo(c.today, 'place') }), `parking-ticket-${c.todayKey}.png`, '표를 그림으로 저장했어요.');
+}
+function saveRed() {
+  const c = last.ctx;
+  const a = pickAnswer(c);
+  return saveImage(() => drawRed({ answer: a, region: c.region, lots: c.lots, today: c.today, week: c.live.week }), `red-pen-${c.region.id}-${a.slug}.png`, '빨간펜을 그림으로 저장했어요.');
 }
 
 function locate() {
@@ -135,7 +144,9 @@ const acts = {
   },
   'share-duel'() { const { ctx: c } = last; share(paths.duel(c.placeKey, c.a, c.b, c.dateKey), `${c.place.short} 갈 때 누구 운으로 댈지 겨뤘어요.`); },
   'share-invite'() { const { ctx: c } = last; share(paths.duel(c.placeKey, c.pa), `${c.place.short} 갈 때 누구 운으로 댈까? 네 기운도 골라 줘. 진 사람이 커피 사기.`); },
+  'share-red'(el) { share(el.dataset.path, el.dataset.text); },
   'save-card': saveCard,
+  'save-red': saveRed,
   locate,
 };
 

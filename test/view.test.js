@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { REGIONS, entityUrl } from '../src/regions.js';
 import { drawFortune } from '../src/parking.js';
-import { FEELS, meaning, placeKey, render, stateNote } from '../src/view.js';
+import { FEELS, answersOf, meaning, placeKey, render, stateNote } from '../src/view.js';
 import { resolve } from '../src/route.js';
 import { respond } from '../src/site.js';
 import { LOADER, LOADER_HASH } from '../src/page.js';
@@ -82,7 +82,7 @@ test('겨루기는 두 사람이 다 고르고 버튼을 눌러야 결과가 나
 });
 
 test('모든 화면이 열리고, 실시간 빈자리를 말하지 않으며, 출처가 있다', () => {
-  const paths = ['/', '/regions/', '/pick/?r=daegu', '/birthday/', '/duel/', '/found/', '/method/', '/help/', `/g/?p=${placeKey(live.regions.jeonju.places[0])}&e=to&d=20261220`, ...REGIONS.map((r) => `/r/${r.id}/`),
+  const paths = ['/', '/regions/', '/pick/?r=daegu', '/birthday/', '/duel/', '/found/', '/red/', '/red/?r=cheongju&ai=naver-tab', '/method/', '/help/', `/g/?p=${placeKey(live.regions.jeonju.places[0])}&e=to&d=20261220`, ...REGIONS.map((r) => `/r/${r.id}/`),
     ...REGIONS.flatMap((r) => live.regions[r.id].places.flatMap((p) => ['', '?e=mok', '?e=su'].map((q) => `/p/${placeKey(p)}/${q}`)))];
   for (const path of paths) {
     const { screen, html, title, description } = page(path, {}, {}, live);
@@ -190,4 +190,64 @@ test('자료를 못 받으면 첫 HTML과 자료 응답에 함께 알리고 저�
   assert.equal(broken.status, 503);
   assert.equal(broken.headers.get('cache-control'), 'no-store');
   assert.match(await broken.text(), /화면을 못 만들었어요/);
+});
+
+test('빨간펜: AI 답은 저장한 원문 그대로이고, 우리가 채운 말과 섞이지 않는다', async () => {
+  const flat = (s) => s.replace(/\s*\(\[[^\]]*\]\([^)]*(?:\([^)]*\)[^)]*)*\)\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s*\[\d+(?:,\s*\d+)*\]/g, '').replace(/\*\*/g, '').replace(/[\s|]/g, '');
+  let n = 0;
+  for (const r of REGIONS) {
+    const raw = read(`../data/genrank/${live.week}/places-dining--${r.id}.json`);
+    for (const p of live.regions[r.id].places) {
+      assert.deepEqual(p.quotes.map((q) => q.ai), p.ais, p.name);
+      for (const q of p.quotes) {
+        const answer = flat(raw.answers.find((a) => a.ai === q.ai).text);
+        assert.ok(answer.includes(flat(q.text)), `${p.name} ${q.ai}: ${q.text}`);
+        assert.ok(q.text.length <= 110, `${p.name}: 한 줄만 싣는다`);
+        if (q.text) n++;
+      }
+    }
+  }
+  assert.ok(n > 0);
+  const { html } = page('/red/?r=jeonju&ai=claude');
+  for (const quote of html.match(/<blockquote>.*?<\/blockquote>/gs)) assert.doesNotMatch(quote, /class="pen"|무료 주차장/);
+  assert.match(html, /<blockquote>[^<]*1952년.*?<p class="pen">.*?무료 주차장!/s);
+  assert.match(html, /질문에서 주차를 묻지는 않았어요/);
+});
+
+test('빨간펜: 주차를 말한 답은 말 안 했다고 적지 않는다', () => {
+  const daegu = page('/red/?r=daegu&ai=claude').html;
+  assert.match(daegu, /<mark>주차가 가능합니다<\/mark>/);
+  assert.match(daegu, /주차 된다고 했어요/);
+  for (const path of ['/red/?r=daegu&ai=claude', '/red/?r=cheongju&ai=gpt', '/red/?r=cheongju&ai=google']) {
+    assert.doesNotMatch(page(path).html, /주차가 빠졌어요/, path);
+    assert.match(page(path).html, /주차라는 말은 있어요|주차가 된다고 했어요/, path);
+  }
+  assert.match(page('/red/?r=jeonju&ai=gpt').html, /주차가 빠졌어요/);
+  // 아직 읽지 않은 새 주에는 원문에서 확인하라고만 한다
+  const next = structuredClone(fixed); next.week = '2027-01-03';
+  for (const r of REGIONS) for (const p of next.regions[r.id].places) if (p.parkingSaid) p.parkingSaid = [{ ai: p.ais[0], raw: true }];
+  const raw = page('/red/?r=daegu&ai=claude', {}, {}, next).html;
+  assert.match(raw, /무슨 말인지는 원문에서 확인해 주세요/);
+  assert.doesNotMatch(raw, /주차가 빠졌어요|<mark>/);
+});
+
+test('빨간펜: AI마다 센 숫자는 화면의 식당과 자료에서 다시 세어도 같다', () => {
+  const H = live.found.here;
+  if (live.week !== live.found.week) return;
+  let picked = 0, free = 0;
+  for (const r of REGIONS) for (const a of answersOf(live, r.id)) { picked += a.picks.filter((p) => p.lat !== null).length; free += a.free; }
+  assert.deepEqual([picked, free], [H.picked, H.missed + H.told]);
+  assert.equal(H.byAi.reduce((t, x) => t + x.free, 0), H.missed + H.told);
+  assert.ok(page('/').html.includes(`${H.missed}번`));
+});
+
+test('빨간펜: 지역과 AI마다 주소와 공유 제목이 있고, 자료가 없는 옛 모양에서도 열린다', async () => {
+  const map = await get('/sitemap.xml').text();
+  assert.ok(map.includes('/red/?r=jeonju&#38;ai=claude'));
+  const html = await get('/red/?r=jeonju&ai=claude').text();
+  assert.match(html, /<title>Claude의 전주 맛집 답에 빨간펜/);
+  assert.match(html, /canonical" href="https:\/\/x\.test\/red\/\?r=jeonju&#38;ai=claude"/);
+  const old = structuredClone(fixed);
+  for (const r of REGIONS) { delete old.regions[r.id].talks; for (const p of old.regions[r.id].places) delete p.quotes; }
+  for (const path of ['/', '/red/?r=daegu&ai=none', '/p/jeonju-hankookjip/']) assert.doesNotMatch(page(path, {}, {}, old).html, /undefined|NaN/, path);
 });

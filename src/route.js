@@ -3,7 +3,7 @@ import { ELEMENTS, parseDate, toKey } from './luck.js';
 import { REGIONS, regionOf } from './regions.js';
 import { placeKey } from './view.js';
 
-const SCREENS = { '': 'home', regions: 'regions', pick: 'pick', birthday: 'birthday', p: 'place', duel: 'duel', g: 'gift', r: 'region', found: 'found', method: 'method', help: 'help' };
+const SCREENS = { '': 'home', regions: 'regions', pick: 'pick', birthday: 'birthday', p: 'place', duel: 'duel', g: 'gift', r: 'region', red: 'red', found: 'found', method: 'method', help: 'help' };
 export const elementIndex = (slug) => { const i = ELEMENTS.findIndex((e) => e.slug === slug); return i < 0 ? null : i; };
 
 /** memory: { region, place, log } 브라우저에 남긴 것. 서버에서는 비어 있다 */
@@ -27,7 +27,7 @@ export function resolve(url, live, today, memory = {}, ui = {}) {
   const date = shared || today;
   const ctx = {
     ...base, place, placeKey: placeKey(place), date, dateKey: toKey(date), shared: Boolean(shared),
-    explicit: e !== null, chosen: Boolean(regionId), a: elementIndex(q.get('a')), b: elementIndex(q.get('b')),
+    explicit: e !== null, chosen: Boolean(regionId), ai: q.get('ai'), a: elementIndex(q.get('a')), b: elementIndex(q.get('b')),
     pa: ui.a ?? elementIndex(q.get('pa')) ?? elementIndex(q.get('a')), pb: ui.b ?? elementIndex(q.get('pb')) ?? elementIndex(q.get('b')),
   };
   if (screen === 'gift' && e === null) screen = 'missing';

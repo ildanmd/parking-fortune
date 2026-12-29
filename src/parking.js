@@ -58,6 +58,15 @@ export function lotsNear(place, lots, date) {
   return out.sort((a, b) => a.meters - b.meters);
 }
 
+export const FREE_MIN = 10;
+// 평일, 토요일, 공휴일 하나씩. 셋 다 여는 무료 주차장만 "무료 주차장이 있다"고 한다
+const THREE_DAYS = [{ y: 2026, m: 12, d: 28 }, { y: 2027, m: 1, d: 2 }, { y: 2027, m: 1, d: 3 }];
+/** 걸어서 10분 안에 언제나 무료인 제일 가까운 주차장. 없으면 null */
+export function freeNear(place, lots) {
+  const free = THREE_DAYS.map((d) => lotsNear(place, lots, d).filter((x) => x.won === 0 && x.minutes <= FREE_MIN));
+  return free[0].find((y) => free.every((day) => day.some((z) => z.lot.id === y.lot.id))) || null;
+}
+
 const turn = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
 /** 방향에 맞는 가장 가까운 주차장. 없으면 각도가 제일 가까운 곳으로 옮긴다 */

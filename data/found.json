@@ -134,6 +134,47 @@
     "lot": "서학동 예술마을",
     "minutes": 10
    }
+  ],
+  "picked": 54,
+  "missed": 40,
+  "told": 0,
+  "byAi": [
+   {
+    "ai": "Google AI Overviews",
+    "picked": 14,
+    "free": 10,
+    "told": 0
+   },
+   {
+    "ai": "Gemini 3.5 Flash-Lite",
+    "picked": 11,
+    "free": 8,
+    "told": 0
+   },
+   {
+    "ai": "Claude Haiku 5.5",
+    "picked": 10,
+    "free": 8,
+    "told": 0
+   },
+   {
+    "ai": "Naver AI Briefing",
+    "picked": 9,
+    "free": 7,
+    "told": 0
+   },
+   {
+    "ai": "GPT-6 Luna",
+    "picked": 8,
+    "free": 5,
+    "told": 0
+   },
+   {
+    "ai": "Naver AI Tab",
+    "picked": 2,
+    "free": 2,
+    "told": 0
+   }
   ]
  },
  "korea": {

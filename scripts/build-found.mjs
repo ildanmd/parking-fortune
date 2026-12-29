@@ -2,13 +2,10 @@
 // 새 주 자료를 받아도 이 파일은 저절로 바뀌지 않는다.
 import { readFile, writeFile } from 'node:fs/promises';
 import { REGIONS } from '../src/regions.js';
-import { lotsNear } from '../src/parking.js';
+import { freeNear } from '../src/parking.js';
 
 const root = new URL('../', import.meta.url);
 const json = async (f) => JSON.parse(await readFile(new URL(f, root), 'utf8'));
-export const NEAR_MIN = 10;
-// 평일, 토요일, 공휴일 하나씩. 셋 다 여는 무료 주차장만 센다
-const DAYS = [{ y: 2026, m: 12, d: 28 }, { y: 2027, m: 1, d: 2 }, { y: 2027, m: 1, d: 3 }];
 
 export async function countFound() {
   const said = await json('data/parking-said.json');
@@ -22,16 +19,23 @@ export async function countFound() {
   const { lots } = await json('data/parking.json');
   const located = places.filter((p) => p.lat !== null);
   const freeList = located.flatMap((p) => {
-    const free = DAYS.map((d) => lotsNear(p, lots, d).filter((x) => x.won === 0 && x.minutes <= NEAR_MIN));
-    const x = free[0].find((y) => free.every((day) => day.some((z) => z.lot.id === y.lot.id)));
+    const x = freeNear(p, lots);
     return x ? [{ p: `${p.region}-${p.id}`, name: p.short, lot: x.lot.name, minutes: x.minutes }] : [];
   }).sort((a, b) => a.minutes - b.minutes);
+  // AI마다: 이 식당들을 몇 번 추천했고, 그중 몇 번이 무료 주차장이 가까운 집이었나
+  const freeKeys = new Set(freeList.map((x) => x.p));
+  const pairs = located.flatMap((p) => {
+    const r = answers.find((a) => a.slug.endsWith(`--${p.region}`));
+    const name = r.top.find((t) => t.slug === p.slug).name;
+    return r.answers.filter((a) => a.names.includes(name)).map((a) => { const free = freeKeys.has(`${p.region}-${p.id}`); return { ai: a.ai, free, told: free && said.said.some((x) => x.region === p.region && x.name === p.name && x.ai === a.ai) }; });
+  });
+  const byAi = [...new Set(pairs.map((x) => x.ai))].map((ai) => { const mine = pairs.filter((x) => x.ai === ai); return { ai, picked: mine.length, free: mine.filter((x) => x.free).length, told: mine.filter((x) => x.told).length }; }).sort((a, b) => b.free - a.free || b.picked - a.picked);
   const byRegion = L.regions.map((r) => ({ ...r, said: new Set(L.lines.filter((x) => x.region === r.slug).flatMap((x) => x.yes || [])).size }))
     .sort((a, b) => b.said - a.said || a.name.localeCompare(b.name, 'ko'));
   const sum = (k) => byRegion.reduce((t, r) => t + r[k], 0);
   return {
     week,
-    here: { answers: answers.reduce((t, a) => t + a.answers.length, 0), names: answers.reduce((t, a) => t + new Set(a.answers.flatMap((x) => x.names)).size, 0), said: said.said, located: located.length, free: freeList.length, freeList },
+    here: { answers: answers.reduce((t, a) => t + a.answers.length, 0), names: answers.reduce((t, a) => t + new Set(a.answers.flatMap((x) => x.names)).size, 0), said: said.said, located: located.length, free: freeList.length, freeList, picked: pairs.length, missed: pairs.filter((x) => x.free && !x.told).length, told: pairs.filter((x) => x.told).length, byAi },
     korea: { regions: byRegion.length, answers: sum('answers'), names: sum('names'), said: sum('said'), lines: L.lines.length, won: said.won, byRegion: byRegion.map(({ slug, name, names, said: n }) => ({ slug, name, names, said: n })) },
   };
 }

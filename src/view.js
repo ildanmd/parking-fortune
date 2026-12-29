@@ -1,6 +1,6 @@
 // 화면을 HTML 글자로 만든다. 서버(worker)와 브라우저에서 같은 코드를 쓴다.
 import { ELEMENTS, DIRECTIONS, addDays, dayNumber, dayPillar, directionOf, luckyNumbers, parseDate, readBirthday, toKey, weekdayOf } from './luck.js';
-import { drawFortune, duel, hoursOn, lotsNear, measure, sampleOf } from './parking.js';
+import { drawFortune, duel, freeNear, hoursOn, lotsNear, measure, sampleOf } from './parking.js';
 import { REGIONS, CHECKING, LACKING, METHOD_URL, entityUrl, questionUrl, regionOf } from './regions.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -24,6 +24,7 @@ export const paths = {
   duel: (p, a, b, d) => `/duel/?p=${p}` + (a !== null && a !== undefined ? `&a=${ELEMENTS[a].slug}` : '') + (b !== null && b !== undefined ? `&b=${ELEMENTS[b].slug}` : '') + (d ? `&d=${d}` : ''),
   gift: (p, e, d) => `/g/?p=${p}&e=${ELEMENTS[e].slug}&d=${d}`,
   region: (r) => `/r/${r}/`,
+  red: (r, ai) => `/red/?r=${r}` + (ai ? `&ai=${ai}` : ''),
   found: () => '/found/',
   method: () => '/method/',
   help: () => '/help/',
@@ -136,17 +137,85 @@ const asks = (f) => (f.why !== 'no-fee' ? '' : [...new Set([f.nearest, f.spot].f
   .filter((x) => x.phone && !/123-?4567$|0000$/.test(x.phone)) // 자료에 섞인 가짜 번호는 뺀다
   .map((x) => `<p class="sub">${esc(x.name)} 요금 문의: <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></p>`).join(''));
 
-const AI_SHORT = [[/claude/i, 'Claude'], [/gemini/i, 'Gemini'], [/gpt/i, 'GPT'], [/google/i, 'Google AI'], [/naver.*(brief|overview)/i, '네이버 브리핑'], [/naver/i, '네이버 AI탭']];
+const AI_SHORT = [[/claude/i, 'Claude', 'claude'], [/gemini/i, 'Gemini', 'gemini'], [/gpt/i, 'GPT', 'gpt'], [/google/i, 'Google AI', 'google'], [/naver.*(brief|overview)/i, '네이버 브리핑', 'naver-briefing'], [/naver/i, '네이버 AI탭', 'naver-tab']];
 export const shortAi = (name) => AI_SHORT.find(([re]) => re.test(name))?.[1] || name;
-/** 이번 주 AI 답에 이 집이 나왔는지, 주차를 말했는지 */
+export const aiSlug = (name) => AI_SHORT.find(([re]) => re.test(name))?.[2] || name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/** 이름 뒤의 이/가 */
+const iga = (t) => { const n = t.charCodeAt(t.length - 1) - 0xac00; return t + (n >= 0 && n < 11172 && n % 28 ? '이' : '가'); };
+
+// AI 답에 빨간펜 --------------------------------------------------------
+// 검은 글씨는 AI 답 그대로, 빨간 손글씨는 우리가 주차장 자료에서 채운 말이다. 둘을 섞지 않는다.
+const caret = '<svg class="caret" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18C6 12 9 7 12 2c3 6 7 11 12 15" fill="none" stroke="#c43a2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export const saidOf = (p, ai) => (p.parkingSaid || []).find((x) => x.ai === ai && !x.raw);
+/** 그 식당에 채울 주차 정보. free는 걸어서 10분 안에 언제나 무료인 곳이 있을 때만 참 */
+export function redFill(p, lots, today) {
+  if (p.lat === null) return { free: false, main: '여긴 우리도 위치를 확인하는 중이에요', sub: '식당에 먼저 물어보세요' };
+  const x = freeNear(p, lots);
+  if (x) return { free: true, main: x.minutes < 1 ? '바로 앞이 무료 주차장!' : `걸어서 ${x.minutes}분, 무료 주차장!`, sub: x.lot.name };
+  const near = lotsNear(p, lots, today)[0];
+  if (!near) return { free: false, main: '근처에 등록된 주차장이 없어요', sub: '출발 전에 식당에 물어보세요' };
+  return { free: false, main: `주차는 걸어서 ${walk(near.minutes)}`, sub: `${near.lot.name}, 2시간 ${won(near.won)}` };
+}
+/** 답 한 줄. 주차를 말했으면 그 말에 동그라미를 친다 */
+function quoteText(q, said) {
+  if (!q?.text) return '<span class="none">이름만 나왔어요</span>';
+  const t = esc(q.text) + (q.cut ? ' …' : '');
+  const hit = said?.quote && t.includes(esc(said.quote)) ? esc(said.quote) : null;
+  return hit ? t.replace(hit, `<mark>${hit}</mark>`) : t;
+}
+/** 주차가 된다고 한 줄에는 빠진 것(어디에, 얼마)을 채운다 */
+export const penWords = (fill, said) => (said ? ['주차 된다고 했어요! 그런데 어디에?', `${fill.main}, ${fill.sub}`] : [fill.main, fill.sub]);
+const pen = (fill, said) => { const [a, b] = penWords(fill, said).map(esc); return `<p class="pen">${caret}<span class="vh">빨간펜: </span><b>${a}</b> <span>${b}</span></p>`; };
+/** 답안지에 몇 줄만 실을 때: 무료 주차장을 빠뜨린 줄부터, 그 안에서는 순위대로 */
+export const firstPicks = (picks, lots, n) => [...picks].sort((a, b) => Boolean(freeNear(b, lots)) - Boolean(freeNear(a, lots)) || a.rank - b.rank).slice(0, n);
+/** 그 지역에서 상위 10곳을 한 곳이라도 추천한 AI의 답들 */
+export function answersOf(live, regionId) {
+  const R = live.regions[regionId];
+  return R.ais.map((ai) => ({ ai, slug: aiSlug(ai), talks: (R.talks || []).includes(ai), picks: R.places.filter((p) => p.ais.includes(ai)) }))
+    .filter((x) => x.picks.length)
+    .map((x) => ({ ...x, free: x.picks.filter((p) => freeNear(p, R.lots)).length, said: x.picks.filter((p) => saidOf(p, x.ai)).length }));
+}
+/** 주소에 적힌 AI의 답. 없으면 무료 주차장을 제일 많이 빠뜨린 답 */
+export const pickAnswer = (c) => { const all = answersOf(c.live, c.region.id); return all.find((x) => x.slug === c.ai) || [...all].sort((x, y) => y.free - x.free)[0]; };
+/** 첫 화면에 거는 답. 무료 주차장을 세 곳 넘게 빠뜨린 답 가운데 날마다 다음 것 */
+export function answerOfDay(live, today) {
+  const all = REGIONS.flatMap((region) => answersOf(live, region.id).filter((x) => !x.said && !x.talks).map((x) => ({ ...x, region })));
+  const top = [3, 2, 1, 0].map((n) => all.filter((x) => x.free >= n)).find((x) => x.length);
+  return top ? top[dayNumber(today) % top.length] : null;
+}
+/** 답안지 한 장. 문제와 답한 AI를 적고, 추천한 식당마다 답 한 줄과 빨간펜을 붙인다 */
+function redSheet(c, { region, ai, picks }, { max = 99, h = 'h2' } = {}) {
+  const R = c.live.regions[region.id];
+  const list = max < picks.length ? firstPicks(picks, R.lots, max) : picks;
+  return `<div class="exam"><div class="ask1"><p><b>질문</b> ${region.name} 맛집 추천해 줘</p><p><b>답</b> ${esc(shortAi(ai))}</p></div>
+<ol>${list.map((p) => `<li><${h} class="who"><a href="${esc(paths.place(placeKey(p)))}">${esc(p.short)}</a></${h}>${gen(p)}<blockquote>${quoteText((p.quotes || []).find((q) => q.ai === ai), saidOf(p, ai))}</blockquote>${pen(redFill(p, R.lots, c.today), saidOf(p, ai))}</li>`).join('')}</ol></div>`;
+}
+const penRule = '<p class="tiny">검은 글씨는 AI 답에서 그 식당을 말한 줄이에요. 꾸밈 기호와 링크만 빼고 말은 그대로 뒀고, 긴 줄은 …로 줄였어요. 빨간 글씨는 우리가 주차장 자료로 채웠어요. 질문에서 주차를 묻지는 않았어요.</p>';
+/** AI마다 무료 주차장을 몇 번 빠뜨렸나 */
+const missTable = ({ here: H, week }) => `<table class="miss"><caption>${weekText(week)} 주, AI마다 세면</caption><thead><tr><th scope="col">AI</th><th scope="col">추천</th><th scope="col">무료 주차장 있던 집</th><th scope="col">주차를 말함</th></tr></thead><tbody>${H.byAi.map((x) => `<tr><th scope="row">${esc(shortAi(x.ai))}</th><td>${x.picked}번</td><td>${x.free}번</td><td>${x.told}번</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">모두</th><td>${H.picked}번</td><td>${H.missed + H.told}번</td><td>${H.told}번</td></tr></tfoot></table>`;
+/** 첫 화면의 빨간펜 */
+function redBlock(c) {
+  const a = answerOfDay(c.live, c.today);
+  if (!a) return '';
+  const H = c.live.found.here;
+  return `<section class="redpen" id="redpen">${label('AI 답에 빨간펜')}
+<p class="big1">무료 주차장이 있는 집을 <b>${H.missed}번</b> 추천하면서, 그 말은 <b class="nb">${H.told ? '거의' : '한 번도'}</b> 안 했어요.</p>
+${redSheet(c, a, { max: 2, h: 'h3' })}
+${link(c, paths.red(a.region.id, a.slug), `${esc(shortAi(a.ai))} 답 끝까지 보기 →`, 'btn wide')}</section>`;
+}
+
+/** 이번 주 AI 답에 이 집이 나왔는지, 주차를 말했는지. 답 한 줄씩 옮기고 빨간펜으로 채운다 */
 function aiSays(c, tag = label) {
   const { place: p, region: r, live } = c;
   const all = live.regions[r.id].ais;
   const talked = p.parkingSaid || [];
+  const off = all.filter((ai) => !p.ais.includes(ai));
+  const fill = redFill(p, c.lots, c.today);
   return `<section class="ais">${tag('AI는 이 집 주차를 말했을까')}
-<p>${talked.some((x) => x.raw) ? `이번 주 AI ${all.length}곳 중 ${p.ais.length}곳이 추천했고, 주차를 말한 줄이 있어요. 무슨 말인지는 원문에서 확인해 주세요.` : talked.length ? `이번 주 AI ${all.length}곳 중 ${p.ais.length}곳이 추천했고, ${talked.length}곳만 주차가 된다고 했어요. 어디에 얼마인지는 없었어요.` : `이번 주 AI ${all.length}곳 중 ${p.ais.length}곳이 추천했는데, 주차 이야기는 한 번도 없었어요.`}</p>
-<ul class="bays ai">${all.map((ai) => { const on = p.ais.includes(ai); const t = talked.some((x) => x.ai === ai); return `<li class="${t ? 'full' : on ? 'on' : ''}"><b>${esc(shortAi(ai))}</b><span>${t ? talked.some((x) => x.raw) ? '주차 말 있음' : '주차 된대요' : on ? '추천, 주차 말 없음' : '이번 주엔 안 나옴'}</span></li>`; }).join('')}</ul>
-<p class="sub">4주 동안은 답 ${p.trials}개 중 ${p.mentions}개에 나왔어요.</p>
+<p>${talked.some((x) => x.raw) ? `이번 주 AI ${all.length}곳 중 ${p.ais.length}곳이 추천했고, 주차를 말한 줄이 있어요. 무슨 말인지는 원문에서 확인해 주세요.` : talked.length ? `이번 주 AI ${all.length}곳 중 ${p.ais.length}곳이 추천했고, ${talked.length}곳만 주차가 된다고 했어요. 어디에 얼마인지는 없었어요.` : p.ais.length ? `이번 주 AI ${all.length}곳 중 ${p.ais.length}곳이 추천했는데, 주차 이야기는 한 번도 없었어요. 그래서 빨간펜으로 채웠어요.` : '이번 주 AI 답에는 이 집이 안 나왔어요. 지난 4주 답으로 순위에 들었어요.'}</p>
+<div class="exam one">${p.ais.length ? `<div class="ask1"><p><b>질문</b> ${r.name} 맛집 추천해 줘</p></div><ol>${p.ais.map((ai) => `<li><p class="who"><a href="${esc(paths.red(r.id, aiSlug(ai)))}">${esc(shortAi(ai))}</a></p><blockquote>${quoteText((p.quotes || []).find((q) => q.ai === ai), saidOf(p, ai))}</blockquote></li>`).join('')}</ol>` : ''}${pen(fill)}</div>
+<p class="sub">4주 동안은 답 ${p.trials}개 중 ${p.mentions}개에 나왔어요.${off.length && p.ais.length ? ` 이번 주 ${off.map((x) => esc(shortAi(x))).join(', ')} 답에는 없었어요.` : ''} 질문에서 주차를 묻지는 않았어요.</p>
 <p class="links">${p.slug ? out(entityUrl(p.slug), `GenRank에서 ${esc(p.short)} 보기 ↗`, 'more') : ''}${out(questionUrl(r.id), 'AI 답 원문 보기 ↗', 'more')}</p></section>`;
 }
 /** 식당 둘레의 등록 주차장 모두 */
@@ -207,7 +276,7 @@ function bayMap(found) {
   return `<svg class="lotmap" viewBox="0 0 ${cols * W + 2} ${height}" role="img" aria-label="주차칸 ${total}개 중 ${found.said.length}개만 파란색">${cars}<path d="${lines}" fill="none" stroke="#111" stroke-width="1.2"/></svg>`;
 }
 
-const sourceStub = (c, extra = '') => `${extra}<div class="src"><div><p>출처: GenRank.com</p><p>${weekText(c.live.week)} 측정</p><p class="red">실시간 빈자리는 보여주지 않아요.</p></div>
+const sourceStub = (c, extra = '') => `${extra}<div class="src"><div><p>출처: GenRank.com</p><p>${weekText(c.live.week)} 측정</p><p class="red">실시간 빈자리는 보여주지 않아요.</p>${link(c, paths.method(), '자료와 방법 →', 'orig')}</div>
 <div class="right">${out(questionUrl(c.region.id), 'GenRank 원본 보기 ↗', 'orig')}${barcode(c.no)}</div></div>`;
 
 /** 자료를 받는 중이거나 못 받았을 때 화면 맨 위에 뜨는 말. 잠깐 떴다 사라지지 않고, 다음에 할 일을 같이 적는다 */
@@ -226,7 +295,7 @@ const lateWeek = (c) => dayNumber(c.today) - dayNumber(parseDate(c.live.week)) >
 const stateOf = (c) => stateNote(c.ui.state || c.state || (lateWeek(c) ? 'old' : ''), c.live.week);
 
 const top = (c) => `<header class="top"><a class="logo" href="/"><span class="p" aria-hidden="true">P</span>오늘의 주차운</a>
-<nav aria-label="메뉴"><a href="${esc(paths.duel(c.placeKey))}">겨루기</a><a href="${paths.found()}">발견</a><a href="${paths.method()}">방법</a></nav></header>
+<nav aria-label="메뉴"><a class="r" href="${esc(paths.red(c.region.id))}">빨간펜</a><a href="${esc(paths.duel(c.placeKey))}">겨루기</a><a href="${paths.found()}">발견</a><a class="wide" href="${paths.method()}">방법</a></nav></header>
 <div id="state" role="status" data-week="${c.live.week}">${stateOf(c)}</div>`;
 
 /** 화면 틀. left는 왼쪽(휴대폰에서는 위), ticket과 stub은 오른쪽 티켓(휴대폰에서는 아래) */
@@ -270,9 +339,10 @@ const screens = {
     const F = live.found;
     return {
       title: '오늘의 주차운: AI가 맛집은 알려 줬는데, 차는 어디에 대죠?', bare: true, cls: 'home',
-      body: `<main id="main"><div class="intro">${h1('AI가 맛집은 알려 줬는데,<br><em>차는 어디에 대죠?</em>')}
+      body: `<main id="main"><div class="intro">${h1('AI가 맛집은 알려 줬는데,<br><em class="hand">차는 어디에 대죠?</em>')}
 <p class="lead">맛집 정하고 시동 걸기 전, 옆자리에서 <b>“근데 차는 어디에 대?”</b> 하고 물으면 여세요. 오늘의 운으로 주차장 한 곳을 뽑아 드려요.</p></div>
 ${slot}
+${redBlock(c)}
 <div class="steps1" id="draw"><section>${label('어디로 가요?', '01')}${cells([...REGIONS.map((x) => cell(paths.homeRegion(x.id), x.name, x.id === r.id)), cell(paths.regions(), '지역 더 보기')], '지역')}</section>
 <section>${label(`${r.name} 맛집 · AI 추천 순위`, '02')}<div class="pickrow"><span class="rank">${p.rank}위</span><strong>${esc(p.short)}<small>AI 답 ${p.trials}개 중 ${p.mentions}개에 나온 집</small></strong>${link(c, paths.pick(r.id), '바꾸기', 'btn small')}</div><p class="srcline end">${gen(p, `GenRank에서 ${esc(p.short)} 보기 ↗`)}</p></section>
 <section>${label('내 기운을 고르고 뽑아요', '03')}${picker(c, null, true)}${noElement(c)}</section></div>
@@ -455,6 +525,31 @@ ${srcLine(p)}
     };
   },
 
+  red(c) {
+    const { region: r, live } = c;
+    const all = answersOf(live, r.id);
+    const a = all.find((x) => x.slug === pickAnswer(c).slug);
+    const name = shortAi(a.ai);
+    const H = live.found.here;
+    const quiet = !a.said && !a.talks;
+    const sum = a.free ? `${a.picks.length}곳 중 ${a.free}곳, 10분 안에 무료 주차장` : `${a.picks.length}곳에 가까운 주차장을 채웠어요`;
+    const text = a.free && quiet ? `${iga(name)} 추천한 ${r.name} 맛집 ${a.picks.length}곳 중 ${a.free}곳은 걸어서 10분 안에 무료 주차장이 있는데, 그 말이 없어서 빨간펜으로 채웠어요.` : `${iga(name)} 추천한 ${r.name} 맛집에 빨간펜으로 주차장을 채웠어요.`;
+    return {
+      title: `${name}의 ${r.name} 맛집 답에 빨간펜 | ${NAME}`,
+      description: `AI가 추천한 ${r.name} 맛집 답에 빠진 주차 정보를 빨간펜으로 채웠어요. ${a.free ? `추천한 ${a.picks.length}곳 중 ${a.free}곳은 걸어서 10분 안에 무료 주차장이 있어요.` : `${sum}.`}`,
+      left: `${h1(`${esc(name)}의 ${r.name} 맛집 답,<br><em class="hand">${quiet ? '주차가 빠졌어요!' : '주차를 채워 봤어요'}</em>`)}
+<div class="pickai">${cells(REGIONS.map((x) => cell(paths.red(x.id, a.slug), x.name, x.id === r.id)), '지역')}
+${cells(all.map((x) => cell(paths.red(r.id, x.slug), `${esc(shortAi(x.ai))}`, x === a)), '답한 AI')}</div>
+${redSheet(c, { ...a, region: r })}
+<p class="bar">${sum}</p>
+${a.talks ? `<p class="sub talk">${a.said ? '이 답은 한 곳이 주차가 된다고 했어요. 동그라미 친 곳이에요.' : live.found.week === live.week ? '이 답에도 주차라는 말은 있어요. 확인해 보라는 말이거나 다른 가게 이야기라 여기에는 안 나와요.' : '이 답에는 주차라는 말이 있어요. 무슨 말인지는 원문에서 확인해 주세요.'} ${out(questionUrl(r.id), '답 원문 ↗', 'inline')}</p>` : ''}
+<div class="acts">${button('share-red', '빨간펜 보내기', 'btn main', ` data-text="${esc(text)}" data-path="${esc(paths.red(r.id, a.slug))}"`)}${button('save-red', '그림으로 저장')}${link(c, paths.homeRegion(r.id), '주차권 뽑기')}</div>
+${penRule}<div class="only-m">${missTable(live.found)}<p class="links">${link(c, paths.found(), '어떻게 셌는지 보기 →', 'more')}${out(questionUrl(r.id), `${r.name} 답 원문 ↗`, 'more')}</p></div>`,
+      ticket: `<div class="only-w"><p class="h">무료 주차장, ${H.missed}번 빠졌어요</p><p class="sub">전주·대구·청주 상위 맛집을 AI들이 ${H.picked}번 추천했고, 그중 ${H.missed}번은 걸어서 10분 안에 무료 주차장이 있는 집이었어요.</p>${missTable(live.found)}<p class="links">${link(c, paths.found(), '어떻게 셌는지 보기 →', 'more')}${out(questionUrl(r.id), `${r.name} 답 원문 ↗`, 'more')}</p></div>`,
+      stub: sourceStub(c),
+    };
+  },
+
   found(c) {
     const { here: H, korea: K, week } = c.live.found;
     const pct = ((K.said / K.names) * 100).toFixed(1);
@@ -471,6 +566,8 @@ ${bayMap(H)}
 <p class="sub">칸 하나가 AI가 말한 가게 하나예요. ${H.names}곳 중 주차가 된다고 한 파란 칸은 ${H.said.length}곳이에요.</p>
 <div class="only-m">${label(`무료 주차장이 있던 ${H.free}곳`)}${freeRows(c, H.freeList)}</div>
 ${label('주차가 된다고 한 두 곳은 이렇게 말했어요')}<ul class="quotes">${H.said.map((x) => `<li><b>${regionOf(x.region).name} ${esc(x.name)}</b><q>${esc(x.quote)}</q><span>${esc(shortAi(x.ai))} · ${out(questionUrl(x.region), '답 원문 ↗', 'inline')}${of(x) ? ` · ${gen(of(x), 'GenRank에서 이 집 보기 ↗', 'inline')}` : ''}</span></li>`).join('')}</ul>
+${label('AI마다 무료 주차장을 몇 번 빠뜨렸나')}${missTable(c.live.found)}
+<p class="sub">무료 주차장이 있는 집을 AI들이 모두 ${H.missed}번 추천했어요. ${link(c, paths.red(c.region.id), 'AI 답에 빨간펜으로 채운 것 보기 →', 'inline')}</p>
 ${label(`전국 ${K.regions}개 지역으로 넓혀 보면`)}
 <div class="three"><div><b>${count(K.names)}곳</b><span>AI 답 ${K.answers}개에 나온 가게</span></div><div><b>${K.said}곳</b><span>주차가 된다고 한 가게 (${pct}%)</span></div><div><b>${K.won.length}곳</b><span>요금을 원으로 말한 가게</span></div></div>
 <p>요금까지 말한 ${only(K.won.length)}은 ${K.won.map((x) => `${esc(x.regionName)} ${esc(x.name)}의 ${esc(x.what)}(${out(questionUrl(x.region), `${esc(x.regionName)} 답 원문 ↗`, 'inline')})`).join(', ')}이에요. 한 곳도 주차를 말하지 않은 지역은 ${zero}곳이에요.</p>
@@ -538,7 +635,7 @@ ${bayMap(H)}
 <p class="links">${link(c, paths.found(), '어떻게 셌는지 보기 →', 'more')}${REGIONS.map((r) => out(questionUrl(r.id), `${r.name} 답 원문 ↗`, 'more')).join('')}</p></section>`;
 }
 
-const NUMBERS = { home: 1, regions: 2, pick: 3, birthday: 4, place: 5, duel: 6, gift: 7, help: 8, region: 9, method: 10, found: 11 };
+const NUMBERS = { home: 1, regions: 2, pick: 3, birthday: 4, place: 5, duel: 6, gift: 7, help: 8, region: 9, method: 10, found: 11, red: 12 };
 export const ticketNo = (today, screen) => `${today.y}-${two(today.m)}${two(today.d)}-${two(NUMBERS[screen] || 0)}`;
 
 /** 화면 하나를 만든다. { title, description, html } */

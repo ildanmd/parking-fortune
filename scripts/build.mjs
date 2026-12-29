@@ -6,7 +6,8 @@ import { bundle } from './lib/bundle.mjs';
 
 const root = new URL('../', import.meta.url);
 export async function build() {
-  const css = (await readFile(new URL('src/style.css', root), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*\n/g, '\n').trim() + '\n';
+  // /*! 로 시작하는 짧은 설명은 첫 HTML에도 남긴다: 색, 글자 크기, 너비 기준
+  const css = (await readFile(new URL('src/style.css', root), 'utf8')).replace(/\/\*(?!!)[\s\S]*?\*\//g, '').replace(/\n\s*\n/g, '\n').trim() + '\n';
   const js = await bundle();
   const version = createHash('sha256').update(js).digest('hex').slice(0, 10);
   const og = (await readdir(new URL('static/og/', root)).catch(() => [])).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4));
