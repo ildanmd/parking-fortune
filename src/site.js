@@ -3,7 +3,7 @@ import { ELEMENTS, parseDate, todayInKorea, toKey } from './luck.js';
 import { REGIONS, regionOf } from './regions.js';
 import { paths, placeKey, render } from './view.js';
 import { elementIndex, resolve } from './route.js';
-import { LOADER_HASH, documentOf } from './page.js';
+import { LOADER_HASH, documentOf, errorPage } from './page.js';
 
 const HEADERS = {
   'x-content-type-options': 'nosniff',
@@ -49,10 +49,11 @@ export function icsFor(url, live, today) {
 const LISTED = (live) => ['/', '/found/', '/method/', '/help/', ...REGIONS.map((r) => paths.region(r.id)), ...REGIONS.flatMap((r) => live.regions[r.id].places.map((p) => paths.place(placeKey(p))))];
 
 /** 화면 주소가 아니면 null */
-export function respond(url, live, { css, js, og, version, now = new Date() }) {
+/** state가 'kept'면 새 자료를 못 읽어 받아 둔 자료를 쓰는 중이다. 화면 맨 위와 자료 응답에 함께 알린다 */
+export function respond(url, live, { css, js, og, version, state = '', now = new Date() }) {
   const today = todayInKorea(now);
   const { pathname, origin } = url;
-  if (pathname === '/data/live.json') return reply(JSON.stringify(live), 'application/json', { 'cache-control': 'public, max-age=300' });
+  if (pathname === '/data/live.json') return reply(JSON.stringify(live), 'application/json', { 'cache-control': state ? 'no-store' : 'public, max-age=300', 'x-data-state': state || 'ok' });
   if (pathname === '/robots.txt') return reply(`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`, 'text/plain');
   if (pathname === '/sitemap.xml') return reply(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LISTED(live).map((u) => `<url><loc>${origin}${u}</loc></url>`).join('\n')}\n</urlset>\n`, 'application/xml');
   if (pathname === '/cal/') {
@@ -67,7 +68,13 @@ export function respond(url, live, { css, js, og, version, now = new Date() }) {
   }
   if (/\.[a-z0-9]+$/i.test(pathname)) return null;
   if (!pathname.endsWith('/')) return new Response(null, { status: 301, headers: { location: `${pathname}/${url.search}` } });
-  const { screen, ctx } = resolve(url, live, today);
-  const page = render(screen, ctx);
-  return reply(documentOf({ screen, ctx, page }, { css, og, origin, version }), 'text/html', {}, screen === 'missing' ? 404 : 200);
+  try {
+    const { screen, ctx } = resolve(url, live, today);
+    ctx.state = state;
+    const page = render(screen, ctx);
+    return reply(documentOf({ screen, ctx, page }, { css, og, origin, version }), 'text/html', state ? { 'cache-control': 'no-store' } : {}, screen === 'missing' ? 404 : 200);
+  } catch (e) {
+    console.error(e);
+    return reply(errorPage(css), 'text/html', { 'retry-after': '30' }, 503);
+  }
 }

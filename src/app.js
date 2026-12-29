@@ -3,7 +3,7 @@
 import { readBirthday, todayInKorea, ELEMENTS } from './luck.js';
 import { REGIONS } from './regions.js';
 import { drawFortune, measure } from './parking.js';
-import { render, paths, placeKey, costText, ticketNo } from './view.js';
+import { render, paths, placeKey, costText, stateNote, ticketNo } from './view.js';
 import { resolve } from './route.js';
 import { drawCard } from './card.js';
 
@@ -21,7 +21,7 @@ function readLog() {
 }
 const memory = { region: store.get('region'), place: store.get('place'), log: readLog() };
 const remember = (k, v) => { memory[k] = v; store.set(k, v); };
-const ui = { q: '', food: '', birthday: store.get('birthday') || '', geo: '', pressed: false, element: null, a: null, b: null };
+const ui = { q: '', food: '', birthday: store.get('birthday') || '', geo: '', pressed: false, element: null, a: null, b: null, state: '' };
 
 let live = null, last = null, shown = app.innerHTML;
 const here = () => new URL(location.href);
@@ -141,6 +141,7 @@ const acts = {
 
 document.addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]');
+  if (act?.dataset.act === 'retry') { e.preventDefault(); start(); return; }
   if (!live) { if (act && !act.name) toast('자료를 받고 있어요. 조금만 기다려 주세요.'); return; }
   if (act) { e.preventDefault(); acts[act.dataset.act]?.(act); return; }
   const a = e.target.closest('a[href]');
@@ -171,17 +172,35 @@ document.addEventListener('keydown', (e) => {
 });
 addEventListener('popstate', () => show({ focus: true }));
 
-async function start(again = 2) {
-  try {
-    const res = await fetch('/data/live.json', { cache: again === 2 ? 'default' : 'reload' });
-    if (!res.ok) throw new Error(String(res.status));
-    live = await res.json();
-    show();
-  } catch {
-    if (again) { setTimeout(() => start(again - 1), 2000); return; }
-    const el = document.getElementById('toast');
-    el.innerHTML = '자료를 못 받았어요. 인터넷을 확인하고 <a href="">다시 받기</a>를 눌러 주세요.';
-    el.hidden = false;
+/** 자료 상태를 화면 맨 위에 알린다. 자료를 받기 전에는 서버가 만든 화면에 그 줄만 바꾼다 */
+function tell(kind) {
+  ui.state = kind;
+  const box = document.getElementById('state');
+  if (box) box.innerHTML = stateNote(kind, live?.week || box.dataset.week);
+  shown = null;
+}
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+let asking = false;
+/** 자료를 받는다. 2초 반이 넘으면 늦는다고, 세 번 다 실패하면 못 받았다고 알린다 */
+async function start() {
+  if (asking) return;
+  asking = true;
+  const slow = setTimeout(() => tell('slow'), ui.state ? 0 : 2500);
+  for (let n = 0; n < 3; n++) {
+    if (n) await wait(2000);
+    try {
+      const res = await fetch('/data/live.json', { cache: n || ui.state ? 'reload' : 'default', signal: AbortSignal.timeout(8000) });
+      if (!res.ok) throw new Error(String(res.status));
+      live = await res.json();
+      clearTimeout(slow);
+      ui.state = res.headers.get('x-data-state') === 'kept' ? 'kept' : '';
+      asking = false;
+      show();
+      return;
+    } catch { /* 다시 받아 본다 */ }
   }
+  clearTimeout(slow);
+  asking = false;
+  tell('failed');
 }
 start();

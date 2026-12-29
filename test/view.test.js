@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { REGIONS } from '../src/regions.js';
+import { REGIONS, entityUrl } from '../src/regions.js';
 import { drawFortune } from '../src/parking.js';
-import { FEELS, meaning, placeKey, render } from '../src/view.js';
+import { FEELS, meaning, placeKey, render, stateNote } from '../src/view.js';
 import { resolve } from '../src/route.js';
 import { respond } from '../src/site.js';
 import { LOADER, LOADER_HASH } from '../src/page.js';
@@ -160,4 +160,34 @@ test('스크립트가 없어도 폼으로 기운을 고르고, 뽑기는 따로 
   assert.match(one, /name="pa" value="geum"[^>]*aria-pressed="true"/);
   assert.match(one, /<input type="hidden" name="pa" value="geum">/);
   assert.match(page('/duel/?pb=su&p=jeonju-hankookjip&pa=geum').html, /표 두 장 한꺼번에 뽑기/);
+});
+
+test('식당 자료를 보여 주는 곳마다 그 식당의 GenRank 링크가 붙는다', () => {
+  const at = (p) => entityUrl(p.slug).replace(/&/g, '&#38;');
+  const all = REGIONS.flatMap((r) => fixed.regions[r.id].places);
+  for (const p of all) {
+    assert.ok(p.slug, p.name);
+    for (const path of [`/p/${placeKey(p)}/`, `/p/${placeKey(p)}/?e=geum`, `/?p=${placeKey(p)}`, `/pick/?r=${p.region}`, `/r/${p.region}/`, `/duel/?p=${placeKey(p)}`, `/g/?p=${placeKey(p)}&e=su&d=20261228`]) assert.ok(page(path).html.includes(`href="${at(p)}"`), `${path} ${p.name}`);
+  }
+  const rows = page('/found/').html.match(/<ul class="free">.*?<\/ul>/s)[0].match(/<li>/g).length;
+  const links = page('/found/').html.match(/<ul class="free">.*?<\/ul>/s)[0].match(/class="gr"/g).length;
+  assert.equal(links, rows);
+});
+
+test('자료를 못 받으면 첫 HTML과 자료 응답에 함께 알리고 저장하지 않는다', async () => {
+  const ask = (path, more, data = fixed) => respond(new URL(path, 'https://x.test'), data, { css: '', js: '', og: ['home'], version: 'v', now: new Date('2026-12-28T03:00:00Z'), ...more });
+  const kept = ask('/', { state: 'kept' });
+  assert.equal(kept.headers.get('cache-control'), 'no-store');
+  assert.match(await kept.text(), /새 자료를 못 읽었어요.*2026년 12월 27일 측정.*다시 받기/s);
+  assert.equal(ask('/data/live.json', { state: 'kept' }).headers.get('x-data-state'), 'kept');
+  assert.doesNotMatch(await ask('/', {}).text(), /class="state/);
+  assert.match(await ask('/', { now: new Date('2027-01-08T03:00:00Z') }).text(), /새 주 자료가 아직 안 왔어요/);
+  for (const [kind, say] of [['slow', '늦게 오고'], ['failed', '못 받았어요']]) assert.ok(stateNote(kind, '2026-12-27').includes(say));
+  assert.equal(stateNote('', '2026-12-27'), '');
+  const log = console.error; console.error = () => {};
+  const broken = ask('/', {}, { ...fixed, regions: {} });
+  console.error = log;
+  assert.equal(broken.status, 503);
+  assert.equal(broken.headers.get('cache-control'), 'no-store');
+  assert.match(await broken.text(), /화면을 못 만들었어요/);
 });

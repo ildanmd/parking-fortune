@@ -18,6 +18,14 @@ export function ogImage(screen, ctx, og) {
 }
 const CANONICAL = { home: () => '/', place: (c) => `/p/${c.placeKey}/`, region: (c) => `/r/${c.region.id}/`, found: () => '/found/', method: () => '/method/', help: () => '/help/' };
 
+/** 서버가 화면을 만들다 실패했을 때. 다른 모듈의 화면 코드를 쓰지 않는다 */
+export const errorPage = (css) => `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>화면을 못 만들었어요 | 오늘의 주차운</title><style>
+${css}</style></head><body><div id="app"><div class="sheet"><header class="top"><a class="logo" href="/"><span class="p" aria-hidden="true">P</span>오늘의 주차운</a></header>
+<main class="left" id="main"><h1>화면을 못 만들었어요</h1><p class="sub">자료를 읽다가 문제가 생겼어요. 잠시 뒤에 다시 열어 주세요. 급하면 카카오맵에서 가까운 주차장을 찾아보세요.</p>
+<a class="btn main" href="">다시 열기</a><a class="btn wide" href="https://map.kakao.com/link/search/%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">카카오맵에서 주차장 찾기</a></main></div></div></body></html>
+`;
+
 export function documentOf({ screen, ctx, page }, { css, og, origin, version }) {
   const image = `${origin}/og/${ogImage(screen, ctx, og)}.png`;
   const path = CANONICAL[screen]?.(ctx);

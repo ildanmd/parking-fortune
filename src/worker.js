@@ -5,25 +5,29 @@ import { css, js, og, version, bundled } from '../build/generated.js';
 
 const LIVE = 'https://raw.githubusercontent.com/ildanmd/parking-fortune/main/data/live.json';
 const TEN_MIN = 600000;
-let kept = { at: 0, live: bundled };
+const HOUR = 3600000;
+let kept = { at: 0, ok: 0, live: bundled };
 
 async function current() {
-  if (Date.now() - kept.at < TEN_MIN) return kept.live;
+  if (Date.now() - kept.at < TEN_MIN) return kept;
   try {
     const res = await fetch(LIVE, { signal: AbortSignal.timeout(2500), cf: { cacheTtl: 600, cacheEverything: true } });
     if (!res.ok) throw new Error(String(res.status));
-    kept = { at: Date.now(), live: newer(await res.json(), bundled) };
+    kept = { at: Date.now(), ok: Date.now(), live: newer(await res.json(), bundled) };
   } catch {
-    kept = { at: Date.now() - TEN_MIN + 60000, live: kept.live }; // 1분 뒤에 다시 해 본다
+    kept = { ...kept, at: Date.now() - TEN_MIN + 60000 }; // 1분 뒤에 다시 해 본다
   }
-  return kept.live;
+  return kept;
 }
+// 한 시간 넘게 새 자료를 못 읽었으면 화면에 알린다
+const stateNow = ({ ok }) => (Date.now() - ok > HOUR ? 'kept' : '');
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('GET만 받아요.', { status: 405, headers: { allow: 'GET, HEAD' } });
-    const answer = respond(url, await current(), { css, js, og, version });
+    const data = await current();
+    const answer = respond(url, data.live, { css, js, og, version, state: stateNow(data) });
     if (answer) return answer;
     const file = await env.ASSETS.fetch(request);
     if (file.status < 400) return file;
