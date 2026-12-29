@@ -102,6 +102,11 @@ export function meaning(f) {
 }
 const mean = (f) => `<p class="mean"><b>${f.grade}</b> ${FEELS[f.grade]}. ${meaning(f)}</p>`;
 /** "가운데"는 제일 가까운 곳이라는 뜻이라 그렇게 적는다 */
+/** 주차장 이름. 붙여 쓴 긴 이름은 '주차장' 앞에서만 줄을 바꾼다 */
+const lotText = (t) => esc(t).replace(/(\S{3,}?)((?:공영|유료|노상|지하|전용)*주차장)/g, '$1<wbr>$2');
+const lotName = (lot) => lotText(lot.name);
+/** 가운뎃점으로 잇는 말. 줄이 바뀌어도 점이 끝이나 처음에 홀로 남지 않는다 */
+const dots = (...list) => `<span class="dots"><span>${list.map((x) => `<span>${x}</span>`).join(' ')}</span></span>`;
 const dirName = (d) => (DIRECTIONS[d].angle === null ? '제일 가까운 곳' : DIRECTIONS[d].name);
 
 const car = '<svg class="car" viewBox="0 0 92 40" aria-hidden="true"><path fill="#0047ab" d="M4 20c0-4 2-6 6-6h9l9-10c2-2 4-3 7-3h20c3 0 6 1 8 3l9 10h10c5 0 7 3 7 7v9c0 2-1 3-3 3H7c-2 0-3-1-3-3z"/><path fill="#fafaf8" d="M27 14l7-8c1-1 2-1 3-1h8v9zM50 5h6c2 0 3 0 4 1l7 8H50z"/><circle cx="24" cy="32" r="8" fill="#111"/><circle cx="24" cy="32" r="3" fill="#fafaf8"/><circle cx="70" cy="32" r="8" fill="#111"/><circle cx="70" cy="32" r="3" fill="#fafaf8"/></svg>';
@@ -119,19 +124,19 @@ function spotBlock(f, tag = 'h2') {
       : `<p class="dir"><span aria-hidden="true">${dir.arrow}</span> ${dir.name}</p>`;
   return `<div class="spot"><${tag} class="label plain">오늘의 자리</${tag}>
 ${big}
-${f.spot ? `<p class="lot">${esc(f.spot.lot.name)}</p>` : ''}</div>`;
+${f.spot ? `<p class="lot">${lotName(f.spot.lot)}</p>` : ''}</div>`;
 }
 const movedNote = (f) => (f.moved ? '<div class="note"><strong>방향을 옮겼어요</strong><p>그 방향에 주차장이 없어 방향이 제일 가까운 곳으로 옮겼어요.</p></div>' : '');
 const twoFacts = (f) => (f.spot ? `<p class="two"><span>걷기 <b>${walk(f.spot.minutes)}</b></span><span>2시간 <b>${won(f.spot.won)}</b></span></p>` : '');
-const smallRows = (f) => rows(...(f.spot ? [row('등록된 운영 시간', hoursOn(f.spot.lot, f.date) || '확인 필요')] : []), row('재미로 보는 행운 번호', `${luckyNumbers(f.date).join(', ')}번 칸`));
+const smallRows = (f) => rows(...(f.spot ? [row('등록된 운영 시간', hoursOn(f.spot.lot, f.date) || '확인 필요')] : []), row('재미로 보는 행운 번호', `${luckyNumbers(f.date).join(', ')}번\u00a0칸`));
 const factRows = (f) => rows(
   ...(f.spot ? [
     row('걷는 시간', walk(f.spot.minutes)), row('2시간 요금', won(f.spot.won), true),
     row('등록된 운영 시간', hoursOn(f.spot.lot, f.date) || '확인 필요'),
   ] : []),
-  row('재미로 보는 행운 번호', `${luckyNumbers(f.date).join(', ')}번 칸`),
+  row('재미로 보는 행운 번호', `${luckyNumbers(f.date).join(', ')}번\u00a0칸`),
 );
-const nearLine = (x) => `<div class="near"><strong>${esc(x.lot.name)}</strong><b>${walk(x.minutes)} · ${won(x.won)}</b></div>`;
+const nearLine = (x) => `<div class="near"><strong>${lotName(x.lot)}</strong><b>${walk(x.minutes)} · ${won(x.won)}</b></div>`;
 /** 요금을 모르는 주차장의 전화번호 */
 const asks = (f) => (f.why !== 'no-fee' ? '' : [...new Set([f.nearest, f.spot].filter((x) => x.won === null).map((x) => x.lot))]
   .filter((x) => x.phone && !/123-?4567$|0000$/.test(x.phone)) // 자료에 섞인 가짜 번호는 뺀다
@@ -155,7 +160,7 @@ export function redFill(p, lots, today) {
   if (x) return { free: true, main: x.minutes < 1 ? '바로 앞이 무료 주차장!' : `걸어서 ${x.minutes}분, 무료 주차장!`, sub: x.lot.name };
   const near = lotsNear(p, lots, today)[0];
   if (!near) return { free: false, main: '근처에 등록된 주차장이 없어요', sub: '출발 전에 식당에 물어보세요' };
-  return { free: false, main: `주차는 걸어서 ${walk(near.minutes)}`, sub: `${near.lot.name}, 2시간 ${won(near.won)}` };
+  return { free: false, main: `주차는 걸어서 ${walk(near.minutes)}`, sub: `${near.lot.name}, 2시간\u00a0${won(near.won)}` };
 }
 /** 답 한 줄. 주차를 말했으면 그 말에 동그라미를 친다 */
 function quoteText(q, said) {
@@ -166,7 +171,7 @@ function quoteText(q, said) {
 }
 /** 주차가 된다고 한 줄에는 빠진 것(어디에, 얼마)을 채운다 */
 export const penWords = (fill, said) => (said ? ['주차 된다고 했어요! 그런데 어디에?', `${fill.main}, ${fill.sub}`] : [fill.main, fill.sub]);
-const pen = (fill, said) => { const [a, b] = penWords(fill, said).map(esc); return `<p class="pen">${caret}<span class="vh">빨간펜: </span><b>${a}</b> <span>${b}</span></p>`; };
+const pen = (fill, said) => { const [a, b] = penWords(fill, said).map(lotText); return `<p class="pen">${caret}<span class="vh">빨간펜: </span><b>${a}</b> <span>${b}</span></p>`; };
 /** 답안지에 몇 줄만 실을 때: 무료 주차장을 빠뜨린 줄부터, 그 안에서는 순위대로 */
 export const firstPicks = (picks, lots, n) => [...picks].sort((a, b) => Boolean(freeNear(b, lots)) - Boolean(freeNear(a, lots)) || a.rank - b.rank).slice(0, n);
 /** 그 지역에서 상위 10곳을 한 곳이라도 추천한 AI의 답들 */
@@ -200,7 +205,7 @@ function redBlock(c) {
   if (!a) return '';
   const H = c.live.found.here;
   return `<section class="redpen" id="redpen">${label('AI 답에 빨간펜')}
-<p class="big1">무료 주차장이 있는 집을 <b>${H.missed}번</b> 추천하면서, 그 말은 <b class="nb">${H.told ? '거의' : '한 번도'}</b> 안 했어요.</p>
+<p class="big1">무료 주차장이 있는 집을 <b>${H.missed}번</b> 추천하면서, <span class="nb">그 말은</span> <b class="nb">${H.told ? '거의' : '한 번도'}</b> 안 했어요.</p>
 ${redSheet(c, a, { max: 2, h: 'h3' })}
 ${link(c, paths.red(a.region.id, a.slug), `${esc(shortAi(a.ai))} 답 끝까지 보기 →`, 'btn wide')}</section>`;
 }
@@ -223,7 +228,7 @@ function lotTable(c, date) {
   const near = lotsNear(c.place, c.lots, date);
   if (near.length < 2) return '';
   const top = near.slice(0, 8);
-  return `<details class="all"><summary>${esc(c.place.short)} 둘레 주차장 ${near.length}곳${near.length > 8 ? ' 중 가까운 8곳' : ''} 모두 보기</summary><table><thead><tr><th scope="col">주차장</th><th scope="col">방향 · 걷기</th><th scope="col">2시간 요금</th></tr></thead><tbody>${top.map((x) => `<tr><th scope="row">${out(mapLink(x.lot), esc(x.lot.name), '')}</th><td>${compass(x.angle)} · ${walk(x.minutes)}</td><td>${won(x.won)}</td></tr>`).join('')}</tbody></table><p class="tiny">직선 700m 안, 10면 이상, ${when(date)}에 여는 곳이에요. 거주자우선 자리는 뺐어요.</p></details>`;
+  return `<details class="all"><summary>${esc(c.place.short)} 둘레 주차장 ${near.length}곳${near.length > 8 ? ' 중 가까운 8곳' : ''} 모두 보기</summary><table><thead><tr><th scope="col">주차장</th><th scope="col">방향, 걷기</th><th scope="col">2시간 요금</th></tr></thead><tbody>${top.map((x) => `<tr><th scope="row">${out(mapLink(x.lot), lotName(x.lot), '')}</th><td>${compass(x.angle)} <span class="nb">${walk(x.minutes)}</span></td><td>${won(x.won)}</td></tr>`).join('')}</tbody></table><p class="tiny">직선 700m 안, 10면 이상, ${when(date)}에 여는 곳이에요. 거주자우선 자리는 뺐어요.</p></details>`;
 }
 const compass = (angle) => ['북쪽', '동쪽', '남쪽', '서쪽'][Math.round(angle / 90) % 4];
 
@@ -245,7 +250,7 @@ function stampCard(c) {
   const saved = mine.reduce((t, x) => t + Math.max(0, x.saved || 0), 0);
   const old = c.log.filter((x) => x.d !== c.todayKey).slice(0, 3);
   return `<section id="stamps">${label('이번 주 도장판')}
-<ul class="bays week">${days.map((d, i) => { const x = of(d); return `<li class="${i === w ? 'today' : ''}${x ? ' got' : ''}"><b>${weekdayOf(d)}</b><span>${x ? esc(x.g) : i === w ? '오늘' : ''}</span></li>`; }).join('')}</ul>
+<ul class="bays week">${days.map((d, i) => { const x = of(d); return `<li class="${i === w ? 'today' : ''}${x ? ` got${x.g.length > 2 ? ' long' : ''}` : ''}"><b>${weekdayOf(d)}</b><span>${x ? esc(x.g).replace(' ', '<br>') : i === w ? '오늘' : ''}</span></li>`; }).join('')}</ul>
 <p class="sub">${mine.length ? `이번 주 ${mine.length}장 뽑았어요.${saved ? ` 표대로 댔다면 ${won(saved)} 아꼈어요.` : ''} 방향은 내일 또 바뀌어요.` : '방향과 행운 번호가 날마다 바뀌어요. 하루 한 장 뽑으면 도장이 찍히고, 이 브라우저에만 남아요.'}</p>
 ${old.length ? `<ul class="old">${old.map((x) => { const d = parseDate(x.d); return `<li><a href="${esc(paths.gift(x.p, x.e, x.d))}"><span>${d.m}.${two(d.d)}</span><strong>${esc(x.name)}</strong><b>${esc(x.g)}</b></a></li>`; }).join('')}</ul>` : ''}</section>`;
 }
@@ -253,8 +258,8 @@ ${old.length ? `<ul class="old">${old.map((x) => { const d = parseDate(x.d); ret
 /** 첫 화면의 작은 주차권 */
 function miniTicket(c, { place, f, region }, { title, note, acts }) {
   return `<section class="machine" id="slot"><h2 class="slot"><span>${title}</span><i aria-hidden="true"></i></h2>
-<div class="paper"><div class="headline"><div><p class="for">${region.name} ${esc(place.short)} · <span class="nb">${ELEMENTS[f.me].name} 기운</span></p><p class="dir">${DIRECTIONS[f.direction].angle === null ? '제일 가까운 곳' : `<span aria-hidden="true">${DIRECTIONS[f.direction].arrow}</span> ${DIRECTIONS[f.direction].name}`}</p></div>${gradeStamp(f)}</div>
-<p class="lot">${f.spot ? esc(f.spot.lot.name) : '자리를 못 골랐어요'}</p>
+<div class="paper"><div class="headline"><div><p class="for">${dots(`${region.name} ${esc(place.short)}`, `${ELEMENTS[f.me].name} 기운`)}</p>${!f.spot ? '<p class="dir words">자리를 못 골랐어요</p>' : DIRECTIONS[f.direction].angle === null ? '<p class="dir words">제일 <span class="nb">가까운 곳</span></p>' : `<p class="dir"><span aria-hidden="true">${DIRECTIONS[f.direction].arrow}</span> ${DIRECTIONS[f.direction].name}</p>`}</div>${gradeStamp(f)}</div>
+${f.spot ? `<p class="lot">${lotName(f.spot.lot)}</p>` : ''}
 ${twoFacts(f)}
 <p class="bar">${costText(f)}</p>
 <p class="sub">${f.moved ? '그 방향에 주차장이 없어 방향이 제일 가까운 곳으로 옮겼어요. ' : ''}${note}</p>
@@ -332,8 +337,8 @@ const screens = {
       const region = regionOf(s.place.region);
       slot = miniTicket(c, { ...s, region }, {
         title: '오늘의 본보기',
-        note: `${ELEMENTS[s.f.me].name} 기운인 사람이 ${when(c.today)}에 ${esc(s.place.short)}에 갈 때 나오는 진짜 결과예요.${s.f.why === 'nearest' ? '' : ` 제일 가까운 ${esc(s.f.nearest.lot.name)}에 대면 ${won(s.f.nearest.won)}이에요.`} 내 표는 내 기운을 고르면 나와요.`,
-        acts: `${out(mapLink(s.f.spot.lot), '길 찾기 →', 'btn main')}${button('share-sample', '이 표 보내기', 'btn', ` data-path="${esc(paths.gift(placeKey(s.place), s.f.me, c.todayKey))}" data-text="${esc(`${region.name} ${s.place.short} 갈 때는 ${s.f.spot.lot.name}. ${costText(s.f)}.`)}"`)}${link(c, paths.place(placeKey(s.place)), '여기로 내 표 뽑기')}`,
+        note: `${ELEMENTS[s.f.me].name} 기운인 사람이 ${when(c.today)}에 ${esc(s.place.short)}에 갈 때 나오는 진짜 결과예요.${s.f.why === 'nearest' ? '' : ` 제일 가까운 ${lotName(s.f.nearest.lot)}에 대면 ${won(s.f.nearest.won)}이에요.`} 내 표는 내 기운을 고르면 나와요.`,
+        acts: `${out(mapLink(s.f.spot.lot), '길 찾기 →', 'btn main')}${button('share-sample', '이 표 보내기', 'btn', ` data-path="${esc(paths.gift(placeKey(s.place), s.f.me, c.todayKey))}" data-text="${esc(`${region.name} ${s.place.short} 갈 때는 ${s.f.spot.lot.name}. ${costText(s.f)}.`)}"`)}${link(c, paths.place(placeKey(s.place)), '여기로 내\u00a0표 뽑기')}`,
       });
     }
     const F = live.found;
@@ -430,7 +435,7 @@ ${link(c, paths.pick(r.id), '식당 바꾸기', 'btn wide')}`,
     return {
       title: f.spot ? `${f.grade}! ${plain} 갈 때는 ${f.spot.lot.name} | ${NAME}` : `${plain} 주차, 어디에 댈까 | ${NAME}`, cls: c.animate ? 'printing' : '',
       description: f.spot ? `${ELEMENTS[me].name} 기운으로 뽑은 ${when(c.today)} 주차권이에요. 걸어서 ${walk(f.spot.minutes)}, 2시간 ${won(f.spot.won)}. ${costText(f)}.` : undefined,
-      left: `${gate(f)}<div class="headline"><div>${h1(`${name} <span class="nb">주차운</span>`)}<p class="date">${when(c.today)} · ${dayName(c.today)}</p><p class="sub">${gen(p, `AI 추천 ${p.rank}위 ↗`, 'inline')} · ${ELEMENTS[me].name} 기운</p></div><div class="only-m">${gradeStamp(f)}</div></div>
+      left: `${gate(f)}<div class="headline"><div>${h1(`${name} <span class="nb">주차운</span>`)}<p class="date">${dots(when(c.today), dayName(c.today))}</p><p class="sub">${gen(p, `AI 추천 ${p.rank}위 ↗`, 'inline')} · ${ELEMENTS[me].name} 기운</p></div><div class="only-m">${gradeStamp(f)}</div></div>
 <div class="print">${spotBlock(f)}${twoFacts(f)}${movedNote(f)}
 <p class="bar">${costText(f)}</p>
 ${none ? `<p class="sub">${f.why === 'no-place' ? '지점이 여러 곳이거나 이름이 비슷한 가게가 있어 아직 자리를 못 정했어요. 식당에 먼저 물어보세요.' : `${name} 근처 700m 안에 10면이 넘는 등록 주차장이 없어요. 식당에 먼저 물어보세요.`}</p>` : ''}
@@ -463,7 +468,7 @@ ${calendar(c)}
     const gap = best && win ? lose.spot.won - best.spot.won : 0;
     const title2 = !both ? '누구 운으로 댈까?' : win === null ? '못 겨뤄요' : win === 0 ? '비겼어요!' : `${who} 운으로!`;
     const card = (f, name, w) => `<div class="duelcard${w ? ' win' : ''}"><p class="sub">${name}, ${ELEMENTS[f.me].name}</p>${w ? `<span class="badge">${name} 승</span>` : ''}
-<div class="in">${gradeStamp(f)}<div><strong>${f.spot ? esc(f.spot.lot.name) : '자리 없음'}</strong><p class="cost">${f.spot ? `${walk(f.spot.minutes)} · ${won(f.spot.won)}` : costText(f)}</p></div></div></div>`;
+<div class="in">${gradeStamp(f)}<div><strong>${f.spot ? lotName(f.spot.lot) : '자리 없음'}</strong><p class="cost">${f.spot ? `${walk(f.spot.minutes)} · ${won(f.spot.won)}` : costText(f)}</p></div></div></div>`;
     const cards = both ? `<div class="duels${c.animate ? ' printing' : ''}">${card(a, '운전자', win < 0)}${card(b, '동승자', win > 0)}</div>
 <p class="bar">${win === null ? '이 식당에서는 견줄 수 없어요' : win === 0 ? '돈도 걷는 시간도 같아요' : gap ? `${who} 운이 ${won(gap)} 아껴 줬어요` : `${who} 운이 덜 걸어요`}</p>` : '<div class="duels wait2"><p>두 사람 기운을 고르고 버튼을 누르면<br>표 두 장이 한꺼번에 나와요.</p></div>';
     const invited = c.a !== null && c.b === null;
@@ -493,7 +498,7 @@ ${pa !== null && pb === null ? button('share-invite', '동승자에게 보내서
       title: f.spot ? `${f.grade}! ${r.name} ${p.short} 갈 때는 ${f.spot.lot.name} | ${NAME}` : `받은 주차권 | ${NAME}`,
       description: `${when(c.date)}, ${ELEMENTS[c.me].name} 기운으로 뽑은 주차권이에요. ${costText(f)}. 내 표도 뽑아 보세요.`,
       left: `${h1(`${esc(p.short)} 갈 때 쓸 <span class="nb">주차권을 받았어요</span>`)}
-<div class="card giftcard"><div class="headline"><div><p class="sub">${when(c.date)}, ${dayName(c.date)}</p><p><b>${name}, ${ELEMENTS[c.me].name} 기운</b></p></div><div class="only-m">${gradeStamp(f)}</div></div>
+<div class="card giftcard"><div class="headline"><div><p class="sub">${dots(when(c.date), dayName(c.date))}</p><p><b>${dots(name, `${ELEMENTS[c.me].name} 기운`)}</b></p></div><div class="only-m">${gradeStamp(f)}</div></div>
 ${mean(f)}
 ${old ? `<p class="note">${when(c.date)}에 뽑은 표예요. 오늘은 방향이 달라요.</p>` : ''}${spotBlock(f)}${movedNote(f)}<div class="only-m">${f.spot ? factRows(f) : ''}</div><p class="bar">${costText(f)}</p></div>
 <div class="acts one">${f.spot ? out(mapLink(f.spot.lot), '이 자리로 길 찾기', 'btn main') : ''}${link(c, paths.place(c.placeKey), '나도 뽑아 보기')}${link(c, paths.duel(c.placeKey, c.me), '이 사람이랑 겨루기')}</div>
@@ -511,7 +516,7 @@ ${srcLine(p)}
     const line = (p) => {
       const x = lotsNear(p, c.lots, c.today)[0];
       const none = p.lat === null ? '위치 확인 중' : '등록된 곳 없음';
-      return `<tr><th scope="row"><a href="${esc(paths.place(placeKey(p)))}">${p.rank}위 ${esc(p.short)}</a>${gen(p)}</th><td>${x ? esc(x.lot.name) : none}</td><td>${x ? `<span class="nb">${walk(x.minutes)}</span> · <span class="nb">${won(x.won)}</span>` : '-'}</td></tr>`;
+      return `<tr><th scope="row"><a href="${esc(paths.place(placeKey(p)))}">${p.rank}위 ${esc(p.short)}</a>${gen(p)}</th><td>${x ? lotName(x.lot) : none}</td><td>${x ? `<span class="nb">${walk(x.minutes)}</span><i> · </i><span class="nb">${won(x.won)}</span>` : '-'}</td></tr>`;
     };
     return {
       title: `${r.name} 맛집 주차, 차는 어디에 댈까 | ${NAME}`,
@@ -560,7 +565,7 @@ ${penRule}<div class="only-m">${missTable(live.found)}<p class="links">${link(c,
       title: `AI가 추천한 맛집 ${H.located}곳 중 ${H.free}곳은 10분 안에 무료 주차장이 있어요 | ${NAME}`,
       description: `전주·대구·청주 맛집을 추천한 AI 답 ${H.answers}개는 그 무료 주차장을 한 번도 말하지 않았어요. 전국 ${K.regions}개 지역 답 ${K.answers}개도 세어 봤어요.`,
       left: `${h1('AI가 말해 주지 않은 <span class="nb">무료 주차장</span>')}
-<p class="big1"><b>${H.located}곳 중 ${H.free}곳</b>은 걸어서 10분 안에 무료 주차장이 있어요.</p>
+<p class="big1"><b class="nb">${H.located}곳 중 ${H.free}곳</b>은 걸어서 10분 안에 무료 주차장이 있어요.</p>
 <p>전주·대구·청주에서 AI가 추천한 맛집 30곳 가운데 위치를 확인한 ${H.located}곳을 등록된 주차장과 맞춰 봤어요. 그 맛집을 추천한 AI 답 ${H.answers}개 중 이 무료 주차장을 말한 답은 0개였어요.</p>
 ${bayMap(H)}
 <p class="sub">칸 하나가 AI가 말한 가게 하나예요. ${H.names}곳 중 주차가 된다고 한 파란 칸은 ${H.said.length}곳이에요.</p>
@@ -624,11 +629,11 @@ ${box('그 방향에 없을 때', '방향을 옮겼어요', '그 방향에 주�
 };
 
 /** 순위에서 빠진 식당은 화면이 없으므로 링크 없이 적는다 */
-const freeRows = (c, list) => `<ul class="free">${list.map((x) => { const on = c.live.regions[x.p.split('-')[0]]?.places.find((p) => placeKey(p) === x.p); const t = `<strong>${esc(x.name)}</strong><span>${esc(x.lot)}</span><b>${walk(x.minutes)}</b>`; return `<li>${on ? `<a href="${esc(paths.place(x.p))}">${t}</a>` : `<div>${t}</div>`}${gen(on)}</li>`; }).join('')}</ul>`;
+const freeRows = (c, list) => `<ul class="free">${list.map((x) => { const on = c.live.regions[x.p.split('-')[0]]?.places.find((p) => placeKey(p) === x.p); const t = `<strong>${esc(x.name)}</strong><span>${lotText(x.lot)}</span><b>${walk(x.minutes)}</b>`; return `<li>${on ? `<a href="${esc(paths.place(x.p))}">${t}</a>` : `<div>${t}</div>`}${gen(on)}</li>`; }).join('')}</ul>`;
 /** 첫 화면에 보이는 발견 */
 function foundBlock(c, { here: H, korea: K, week }) {
   return `<section class="found" id="found">${label('AI가 말해 주지 않은 것')}
-<p class="big1">AI가 고른 맛집 <b>${H.located}곳 중 ${H.free}곳</b>은 걸어서 10분 안에 무료 주차장이 있어요. AI 답 ${H.answers}개는 한 번도 말하지 않았어요.</p>
+<p class="big1">AI가 고른 맛집 <b class="nb">${H.located}곳 중 ${H.free}곳</b>은 걸어서 10분 안에 무료 주차장이 있어요. <span class="nb">AI 답 ${H.answers}개는</span> 한 번도 말하지 않았어요.</p>
 ${bayMap(H)}
 <p class="sub">칸 하나가 AI가 말한 가게 하나예요. ${H.names}곳 중 주차가 된다고 한 파란 칸은 ${H.said.length}곳뿐이에요. 전국 ${K.regions}개 지역으로 넓혀도 ${count(K.names)}곳 중 ${K.said}곳이고, 요금을 원으로 말한 곳은 ${only(K.won.length)}이었어요.</p>
 <p class="tiny">${weekText(week)} 주 GenRank.com 답을 우리가 직접 셌어요. 질문에서 주차를 묻지는 않았어요.</p>
@@ -639,12 +644,14 @@ const NUMBERS = { home: 1, regions: 2, pick: 3, birthday: 4, place: 5, duel: 6, 
 export const ticketNo = (today, screen) => `${today.y}-${two(today.m)}${two(today.d)}-${two(NUMBERS[screen] || 0)}`;
 
 /** 화면 하나를 만든다. { title, description, html } */
+/** 화살표와 말줄임표가 다음 줄에 홀로 떨어지지 않게 */
+const tight = (html) => html.replace(/ (?=[→↗…](?:<|$))/g, '\u00a0');
 export function render(screen, ctx) {
   const c = { ui: {}, log: [], ...ctx, no: ticketNo(ctx.today, screen) };
   const s = screens[screen](c);
   return {
     title: s.title,
     description: s.description || 'AI가 추천한 맛집에 갈 때 차를 어디에 댈지, 실제 주차장 자료와 오늘의 운으로 한 곳을 뽑아 주는 주차권이에요.',
-    html: s.bare ? `<div class="sheet ${s.cls}">${top(c)}${s.body}</div>` : frame(c, { stub: sourceStub(c), ...s }),
+    html: tight(s.bare ? `<div class="sheet ${s.cls}">${top(c)}${s.body}</div>` : frame(c, { stub: sourceStub(c), ...s })),
   };
 }

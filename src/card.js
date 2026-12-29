@@ -35,9 +35,10 @@ export async function drawCard({ f, place, region, no }) {
   g.save(); // 도장
   g.translate(835, 350); g.rotate(0.07); g.strokeStyle = RED; g.lineWidth = 8; g.fillStyle = PAPER;
   g.fillRect(-125, -100, 250, 200); g.strokeRect(-125, -100, 250, 200);
-  text(f.grade, 0, 28, `700 ${f.grade.length > 2 ? 58 : 96}px ${SANS}`, RED, 'center');
+  const mid = (t, y, font) => { g.font = font; const m = g.measureText(t); text(t, 0, y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2, font, RED, 'center'); }; // 글자 모양의 한가운데를 y에 맞춘다
+  mid(f.grade, -25, `700 ${f.grade.length > 2 ? 62 : 96}px ${SANS}`);
   g.lineWidth = 3; g.beginPath(); g.moveTo(-110, 48); g.lineTo(110, 48); g.stroke();
-  text(FEELS[f.grade], 0, 84, `700 30px ${SANS}`, RED, 'center');
+  mid(FEELS[f.grade], 72, `700 30px ${SANS}`);
   g.restore();
 
   g.lineWidth = 2; g.strokeStyle = '#b9b9b4';

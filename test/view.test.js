@@ -251,3 +251,15 @@ test('빨간펜: 지역과 AI마다 주소와 공유 제목이 있고, 자료가
   for (const r of REGIONS) { delete old.regions[r.id].talks; for (const p of old.regions[r.id].places) delete p.quotes; }
   for (const path of ['/', '/red/?r=daegu&ai=none', '/p/jeonju-hankookjip/']) assert.doesNotMatch(page(path, {}, {}, old).html, /undefined|NaN/, path);
 });
+
+test('긴 주차장 이름은 주차장 앞에서만 줄이 바뀌고, 글자는 그대로다', () => {
+  const { html } = page('/p/daegu-kkangine/?e=su');
+  assert.match(html, /앞산맛둘레길제3<wbr>공영주차장/);
+  assert.match(html.replaceAll('<wbr>', ''), /<p class="lot">앞산맛둘레길제3공영주차장<\/p>/);
+});
+
+test('첫 화면 표는 방향 대신 말이 올 때 줄을 바꿀 수 있어 도장과 겹치지 않는다', () => {
+  const at = (p, e, g) => page('/', { log: [{ d: '20261228', p, e, g, name: 'x', saved: 0 }] }).html;
+  assert.match(at('daegu-hyomokgol', 0, '빈 점괘'), /<p class="dir words">자리를 못 골랐어요<\/p>/);
+  assert.match(at('daegu-hyomokgol', 0, '빈 점괘'), /got long"><b>월<\/b><span>빈<br>점괘/);
+});
