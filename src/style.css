@@ -1,12 +1,9 @@
-/*! 오늘의 주차운: 종이 주차권과 답안지. 직각 모서리, 절취선, 도장, 빨간펜 손글씨. 그러데이션, 그림자, 이모지, 색 띠 카드 없음.
+/*! 오늘의 주차운: 종이 주차권과 답안지. 직각 모서리, 절취선, 도장, 빨간펜 글씨. 그러데이션, 그림자, 이모지, 색 띠 카드 없음.
    색: 종이 #fafaf8, 먹 #111, 주차장 파랑 #0047ab(방향과 버튼), 도장과 빨간펜 #c43a2b.
    글자: 본문 15px, 설명 14px, 뽑은 방향 50px, 제일 작은 글자 12px. 버튼 높이 48~56px, 누르는 곳 44px 이상 */
-/* 손글씨 글꼴이 늦게 와도 자리가 크게 안 바뀌게, 기다리는 동안 쓸 글꼴을 손글씨 크기로 줄여 둔다 */
-@font-face { font-family: "Pen Stand-in"; src: local("Apple SD Gothic Neo"), local("AppleSDGothicNeo-Regular"), local("Malgun Gothic"), local("Noto Sans KR"), local("Noto Sans CJK KR"), local("IBM Plex Sans KR Regular"), local("IBMPlexSansKR-Regular"); size-adjust: 66%; }
 :root { --paper: #fafaf8; --ink: #111; --soft: #5a5a55; --line: #b9b9b4; --blue: #0047ab; --red: #c43a2b; --off: #ecece6; --pad: 16px;
   --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: "IBM Plex Mono", "IBM Plex Sans KR", "Apple SD Gothic Neo", monospace;
-  --pen: "Nanum Pen Script", "Pen Stand-in", "IBM Plex Sans KR", sans-serif;
   --stub: "Orbit", "IBM Plex Sans KR", sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -192,8 +189,8 @@ tbody td { padding-top: 12px; }
 .notch.r { right: -13px; }
 
 /* 첫 화면 */
-.lead { font-size: 16px; line-height: 1.6; }
-.lead b { white-space: nowrap; }
+.lead { font-size: 17px; line-height: 1.6; }
+.lead, .quick .sub { text-wrap: balance; }
 .machine { margin-top: 20px; }
 .slot { position: relative; display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 14px 6px; background: var(--ink); color: #fff; font: 700 15px var(--sans); }
 .slot i { position: absolute; left: 8px; right: 8px; bottom: 5px; height: 6px; background: #000; border: 1px solid #55554f; }
@@ -216,6 +213,24 @@ tbody td { padding-top: 12px; }
 .cell:not(.now) small { display: block; }
 button.cell { flex-direction: column; }
 button.cell[aria-pressed="true"] small { color: #fff; }
+/* 고르지 않고 바로 뽑는 버튼, 어제와 오늘 */
+.quick { margin-top: 12px; }
+.paper .srcline { margin: 4px 0 -8px; }
+.quick .btn.main { margin: 0; min-height: 62px; font-size: 20px; }
+.quick .sub { margin-top: 8px; font-size: 15px; }
+.pair { display: flex; gap: 8px; margin-top: 10px; }
+.pair > div { flex: 1 1 0; min-width: 0; padding: 10px; border: 1.5px solid var(--ink); background: #fff; }
+.pair .now1 { padding: 9px; border: 2.5px solid var(--blue); }
+.pair .none1 { border-style: dashed; }
+.pair .t { font-size: 14px; color: var(--soft); }
+.pair .t b { margin-right: 2px; color: var(--ink); font-size: 16px; }
+.pair .where { font-size: 14px; font-weight: 700; }
+.pair .d { display: block; min-height: 36px; margin: 6px 0; font-size: 23px; line-height: 36px; font-weight: 700; letter-spacing: -.02em; }
+.pair .d.long { font-size: 18px; letter-spacing: -.04em; }
+.pair .now1 .d { color: var(--blue); }
+.pair .m { font-size: 14px; line-height: 1.5; }
+.pair .m b { display: block; color: var(--red); font-size: 16px; }
+.paper .bar + .pair, .paper .sub + .pair { margin-top: 14px; }
 .found { margin-top: 36px; }
 .big1 { font-size: 20px; line-height: 1.5; font-weight: 700; letter-spacing: -.01em; }
 .big1 b { color: var(--blue); }
@@ -225,8 +240,8 @@ button.cell[aria-pressed="true"] small { color: #fff; }
 .inline { color: var(--blue); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
 .foot { margin: 30px calc(var(--pad) * -1) calc(var(--pad) * -1); padding: 18px var(--pad); border-top: 1.5px dashed #6d6d67; font-family: var(--stub); }
 
-/* AI 답에 빨간펜. 검은 인쇄 글씨는 AI가 한 말, 빨간 손글씨는 우리가 채운 말 */
-h1 .hand { display: inline-block; font: 400 1.86em/.9 var(--pen); color: var(--red); letter-spacing: -.01em; -webkit-text-stroke: .5px; transform: rotate(-1.5deg); transform-origin: 0 100%; }
+/* AI 답에 빨간펜. 검은 글씨는 AI가 한 말, 굵은 빨간 글씨는 우리가 채운 말 */
+h1 .fill { color: var(--red); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .redpen { margin-top: 32px; }
 .redpen .exam { margin-top: 14px; }
@@ -245,21 +260,18 @@ h1 .hand { display: inline-block; font: 400 1.86em/.9 var(--pen); color: var(--r
 .exam blockquote { flex: 0 0 100%; margin: 0; font-size: 15px; line-height: 1.6; }
 .exam .none { color: var(--soft); }
 .exam mark { margin: 0 -5px; padding: 1px 5px; border: 2px solid var(--red); border-radius: 50%; background: none; color: inherit; white-space: nowrap; }
-.pen { position: relative; flex: 0 0 100%; margin-top: 4px; padding-left: 30px; color: var(--red); font: 400 25px/1.05 var(--pen); transform: rotate(-1deg); transform-origin: 0 50%; }
-.pen b { margin-right: 6px; font-weight: 400; font-size: 32px; -webkit-text-stroke: .3px; }
-.pen span { display: inline-block; }
-.pen .caret { position: absolute; left: 0; top: 2px; width: 24px; height: 19px; }
+.pen { flex: 0 0 100%; margin-top: 6px; color: var(--red); font-size: 17px; line-height: 1.45; font-weight: 700; }
+.pen b, .pen .to { display: block; }
 .exam.one { margin-top: 14px; }
 .exam.one li { padding: 2px 14px 10px; }
 .exam.one li::before { content: none; }
 .exam.one .who { flex-basis: 100%; }
 .exam.one + .sub { margin-top: 12px; }
 .exam.one li + li { border-top-style: dashed; }
-.exam.one > .pen { margin: 0; padding: 12px 14px 16px 44px; border-top: 1.5px solid var(--ink); transform: none; }
+.exam.one > .pen { margin: 0; padding: 12px 14px 14px; border-top: 1.5px solid var(--ink); }
 .exam.one > .pen:only-child { border-top: 0; }
-.exam.one > .pen .caret { left: 14px; top: 14px; }
 .pickai .cells + .cells { border-top: 0; }
-.pickai .cell { min-height: 46px; font-size: 14px; }
+.pickai .cell { min-height: 46px; padding: 4px 2px; font-size: 14px; letter-spacing: -.02em; }
 .pickai .cell::before { left: 4px !important; top: 4px !important; }
 .pickai .n6 .cell::before { content: none; }
 .miss caption { padding-bottom: 6px; text-align: left; font-size: 13px; color: var(--soft); }
@@ -386,9 +398,8 @@ h1 .hand { display: inline-block; font: 400 1.86em/.9 var(--pen); color: var(--r
   .home .steps1 { grid-column: 1; }
   .home .steps1 .label { margin-top: 24px; }
   .home .found { grid-column: 1; grid-row: 3; margin-top: 0; }
-  .home .redpen { grid-column: 2; grid-row: 3; margin-top: 0; }
-  .home .freebies { grid-column: 1; grid-row: 4; }
-  .home #stamps { grid-column: 2; grid-row: 4; }
+  .home .redpen { grid-column: 2; grid-row: 3 / span 2; margin-top: 0; }
+  .home #stamps { grid-column: 1; grid-row: 4; }
   .stub .ais { font-family: var(--sans); }
   .stub .ais .label { margin-top: 10px; }
   .stub .ais + .src, .stub .ais + .fun { margin-top: 20px; }
@@ -448,9 +459,6 @@ h1 .hand { display: inline-block; font: 400 1.86em/.9 var(--pen); color: var(--r
   .home h1 { font-size: 25px; }
   .pickai .cell { font-size: 13px; }
   .exam li { padding: 4px 10px 12px 34px; }
-  .pen { padding-left: 24px; font-size: 22px; }
-  .pen b { font-size: 27px; }
-  .pen .caret { width: 20px; }
   .exam li::before { left: 10px; }
   .headline h1 { font-size: 22px; }
   .paper { margin: -7px 8px 0; padding: 16px 12px 14px; }

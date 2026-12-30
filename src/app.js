@@ -126,6 +126,8 @@ function locate() {
 }
 
 const acts = {
+  /** 고르지 않고 바로 뽑는다. 생일을 넣은 적이 있으면 그 기운, 뽑은 적이 있으면 지난번 기운, 둘 다 없으면 다섯 가운데 하나를 골라 준다 */
+  quick(el) { go(paths.place(el.dataset.p, readBirthday(ui.birthday).element ?? memory.log[0]?.e ?? Math.floor(Math.random() * 5))); },
   element(el) {
     ui.element = Number(el.dataset.id);
     patch('picker');

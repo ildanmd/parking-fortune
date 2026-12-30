@@ -54,14 +54,14 @@ export async function drawCard({ f, place, region, no }) {
   return new Promise((ok, no2) => canvas.toBlob((b) => (b ? ok(b) : no2(new Error('blob'))), 'image/png'));
 }
 
-/** AI 답 한 장에 빨간펜을 넣은 그림(1080x1350). 검은 글씨는 AI 답 그대로, 빨간 손글씨는 우리가 채운 말 */
+/** AI 답 한 장에 빨간펜을 넣은 그림(1080x1350). 검은 글씨는 AI 답 그대로, 굵은 빨간 글씨는 우리가 채운 말 */
 export async function drawRed({ answer, region, lots, today, week }) {
-  const W = 1080, H = 1350, L = 104, R = W - 104, PEN = `"Nanum Pen Script", ${SANS}`;
+  const W = 1080, H = 1350, L = 104, R = W - 104;
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const g = canvas.getContext('2d');
   const list = firstPicks(answer.picks, lots, 3).map((p) => ({ p, q: (p.quotes || []).find((x) => x.ai === answer.ai), words: penWords(redFill(p, lots, today), saidOf(p, answer.ai)) }));
   const all = list.map((x) => `${x.p.short}${x.q?.text || ''}${x.words.join('')}`).join('') + '주차가 빠졌어요!채워 봤어요질문답맛집 추천해 줘';
-  await Promise.all(['700 40px "IBM Plex Sans KR"', '400 40px "IBM Plex Sans KR"', '400 60px "Nanum Pen Script"'].map((x) => document.fonts.load(x, all).catch(() => {})));
+  await Promise.all(['700 40px "IBM Plex Sans KR"', '400 40px "IBM Plex Sans KR"'].map((x) => document.fonts.load(x, all).catch(() => {})));
   const text = (t, x, y, font, color = INK, align = 'left') => { g.font = font; g.fillStyle = color; g.textAlign = align; g.fillText(t, x, y); };
   const fit = (t, max, size, face, weight = 700) => { let s = size; do { g.font = `${weight} ${s}px ${face}`; s -= 2; } while (g.measureText(t).width > max && s > 24); return `${weight} ${s + 2}px ${face}`; };
   /** 낱말 사이에서 줄을 바꾸고, n줄을 넘으면 …로 끝낸다 */
@@ -83,7 +83,7 @@ export async function drawRed({ answer, region, lots, today, week }) {
   const quiet = !answer.said && !answer.talks;
   const head = `${shortAi(answer.ai)}의 ${region.name} 맛집 답,`;
   text(head, L, 238, fit(head, R - L, 62, SANS));
-  g.save(); g.translate(L, 348); g.rotate(-0.025); text(quiet ? '주차가 빠졌어요!' : '주차를 채워 봤어요', 0, 0, `400 116px ${PEN}`, RED); g.restore();
+  text(quiet ? '주차가 빠졌어요!' : '주차를 채워 봤어요', L, 332, `700 78px ${SANS}`, RED);
   g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(L, 380, R - L, 58);
   text(`질문  ${region.name} 맛집 추천해 줘`, L + 20, 419, `400 29px ${SANS}`); text(`답  ${shortAi(answer.ai)}`, R - 20, 419, `400 29px ${SANS}`, INK, 'right');
   list.forEach(({ p, q, words }, i) => {
@@ -91,10 +91,8 @@ export async function drawRed({ answer, region, lots, today, week }) {
     text(`${i + 1}. ${p.short}`, L, y, `700 34px ${SANS}`);
     g.font = `400 27px ${SANS}`;
     wrap(q?.text ? q.text + (q.cut ? ' …' : '') : '이름만 나왔어요', R - L - 40, 2).forEach((t, k) => text(t, L + 40, y + 43 + k * 36, `400 27px ${SANS}`));
-    g.save(); g.translate(L + 40, y + 134); g.rotate(-0.012);
-    g.strokeStyle = RED; g.lineWidth = 5; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(12, -16, 20, -34); g.quadraticCurveTo(30, -14, 44, -4); g.stroke();
-    text(words[0], 60, 2, fit(words[0], R - L - 110, 62, PEN, 400), RED);
-    text(words[1], 60, 38, fit(words[1], R - L - 110, 44, PEN, 400), RED); g.restore();
+    text(words[0], L + 40, y + 124, fit(words[0], R - L - 40, 38, SANS), RED);
+    text(words[1], L + 40, y + 162, fit(words[1], R - L - 40, 30, SANS), RED);
     if (i < list.length - 1) { g.strokeStyle = '#b9b9b4'; g.lineWidth = 2; g.beginPath(); g.moveTo(L, y + 182); g.lineTo(R, y + 182); g.stroke(); }
   });
   const sum = answer.free ? `${answer.picks.length}곳 중 ${answer.free}곳, 10분 안에 무료 주차장` : `${answer.picks.length}곳에 가까운 주차장을 채웠어요`;

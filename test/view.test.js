@@ -73,6 +73,34 @@ test('지난번에 뽑은 사람에게는 오늘 표를, 오늘 뽑은 사람에
   assert.match(page('/', log('20261228')).html, /오늘 뽑은 표/);
 });
 
+test('첫 화면에서 아무것도 안 골라도 한 번 눌러 진짜 표로 간다', () => {
+  const { html } = page('/');
+  const [, path] = html.match(/<a class="btn main" href="([^"]+)" data-act="quick"[^>]*>내 운 바로 뽑기/);
+  assert.equal(page(path).screen, 'place');
+  assert.match(page(path).html, /다른 기운으로 다시 뽑기[\s\S]*식당 바꾸기/); // 뽑은 뒤에 기운과 식당을 바꿀 수 있다
+  assert.match(page('/?p=jeonju-sambaekjip').html, /data-p="jeonju-sambaekjip">내 운 바로 뽑기/); // 고른 식당이 있으면 그 식당으로 뽑는다
+});
+
+test('다시 온 사람에게 어제 운과 오늘 운을 나란히 보여 주고, 오늘 것은 뽑기 전에 알려 주지 않는다', () => {
+  const x = (d, e, g, saved, p = 'jeonju-hankookjip') => ({ d, p, e, g, name: p === 'jeonju-hankookjip' ? '한국집' : '삼백집', saved });
+  const pairOf = (log) => page('/', { region: 'jeonju', place: log[0].p, log }).html.match(/<div class="pair">.*?<\/div><\/div>/s)?.[0] || '';
+  const mon = { y: 2026, m: 12, d: 27 };
+  const f = drawFortune(fixed.regions.jeonju.places[0], fixed.regions.jeonju.lots, 4, mon);
+  const before = pairOf([x('20261227', 4, f.grade, 1200)]);
+  assert.match(before, /어제<\/b> <span class="nb">12월 27일[\s\S]*1,200원 아껴요[\s\S]*오늘<\/b>[\s\S]*<b class="d">\?<\/b>/);
+  assert.match(pairOf([x('20261225', 4, '길', 0)]), /지난번<\/b>/);
+  const both = pairOf([x('20261228', 3, '대길', 2000, 'jeonju-sambaekjip'), x('20261227', 4, '길', 0)]);
+  assert.match(both, /한국집[\s\S]*삼백집[\s\S]*2,000원 아껴요/);
+  assert.doesNotMatch(both, /\?<\/b>/);
+  assert.equal(pairOf([x('20261228', 3, '대길', 2000)]), ''); // 처음 뽑은 날에는 견줄 것이 없다
+});
+
+test('손글씨 글꼴을 쓰지 않고, 우리가 채운 말은 굵은 빨간 글씨다', async () => {
+  const all = ['src/style.css', 'src/page.js', 'src/card.js', 'src/view.js', 'tools/og.mjs'].map((f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).join('');
+  assert.doesNotMatch(all, /Nanum|\bcursive|손글씨/);
+  assert.match(all, /\.pen \{[^}]*color: var\(--red\)[^}]*font-weight: 700/);
+});
+
 test('겨루기는 두 사람이 다 고르고 버튼을 눌러야 결과가 나온다', () => {
   const half = page('/duel/?p=jeonju-hankookjip&a=geum');
   assert.doesNotMatch(half.html, /class="duelcard/);

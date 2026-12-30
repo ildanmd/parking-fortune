@@ -1,7 +1,7 @@
 // 화면 글자를 HTML 문서 하나로 감싼다. 꾸밈 규칙은 문서 안에 바로 넣는다.
 import { answersOf, esc, paths } from './view.js';
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=Nanum+Pen+Script&family=Orbit&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=Orbit&display=swap';
 // 스크립트를 받는다. 못 받으면 주소를 바꿔 두 번 더 받아 보고, 그래도 안 되면 다시 받기를 보여 준다
 export const LOADER = `(function(){var src=document.currentScript.getAttribute('data-src'),html=document.documentElement,n=0;
 function get(){var s=document.createElement('script'),done=false,timer;function miss(){if(done||html.dataset.app)return;done=true;clearTimeout(timer);n++;if(n<3){setTimeout(get,n*1000);return}
